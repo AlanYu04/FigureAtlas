@@ -1,0 +1,18 @@
+# Personal workspaces and local-only material
+.DS_Store
+.env
+.env.*
+!.env.example
+.private/
+private/
+data/
+library/
+outputs/
+exports/
+logs/
+work/
+*.db
+*.sqlite*
+*.fig
+*.key
+*.pem
