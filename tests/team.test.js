@@ -61,3 +61,11 @@ test('unrelated metadata and invalid text are blocked before model review or dow
   c.scene.nodes[0].meta={};
   assert.throws(()=>S.validate(c.scene));
 });
+test('multiline attribution must remain valid XML in exported and imported scenes',()=>{
+  const scene=T.execute(T.examples[0].plan);
+  scene.notices=['Author & Team\n\tLicense <permitted>'];
+  assert.match(S.svg(scene),/<metadata>Author &amp; Team\n\tLicense &lt;permitted&gt;<\/metadata>/);
+  for(const ch of ['\0','\x08','\x0b','\x0c','\x1f','\ufffe','\uffff','\ud800']){
+    assert.throws(()=>S.validate({...scene,notices:['License'+ch]}),/notices/);
+  }
+});

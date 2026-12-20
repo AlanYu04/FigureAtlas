@@ -17,6 +17,22 @@
 
 这些命令由 atlas.js 单独分发。网页及 Node 模块可调用 AtlasTeam.run、AtlasPapers.search、AtlasPPTX.encode 和 AtlasTemplate.fromDesign。direct 仅供 Node 使用。下文的 run 接口覆盖旧版同步命令。
 
+## 在现有图稿上换色和移动
+
+网页使用 `AtlasVariants`，Node.js 通过 `require('./variations.js')` 调用。两个操作都返回新场景，原始场景保持不变。比较配色时请始终传入同一个原始场景。`apply(scene, 0)` 复制传入的图稿。
+
+```js
+const variants = require('./variations.js')
+const team = require('./team.js')
+const scene = team.execute(require('./samples/recall.json').plan)
+const colored = variants.apply(scene, variants.names.indexOf('青松与玫瑰'))
+const legend = colored.nodes.findIndex(node => node.name === 'Legend')
+const moved = variants.move(colored, legend, -8, 0)
+console.log(require('./scene.js').svg(moved))
+```
+
+`move` 使用顶层节点数组的下标，目标必须是分组。横向向右为正，纵向向下为正。移动会同时更新子图层、文字框和曲线控制点，越界会抛出异常。
+
 ## 从一张草图开始
 
 在项目根目录运行下面的命令。所有输出都写到标准输出，示例中用重定向存成新文件。

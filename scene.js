@@ -15,7 +15,8 @@
     const allowed=(obj,keys)=>Object.keys(obj).every(key=>keys.includes(key));
     check(allowed(scene,['version','name','width','height','nodes','notices']),'scene keys');
     if(scene.notices!==undefined)check(Array.isArray(scene.notices)&&scene.notices.length<=64&&
-      scene.notices.every(v=>typeof v==='string'&&v.length<=40000&&v.isWellFormed()),'notices');
+      scene.notices.every(v=>typeof v==='string'&&v.length<=40000&&v.isWellFormed()&&
+        !/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/.test(v)),'notices');
     const geometry=['x','y','w','h'];
     const extra={group:['children'],path:['d','dash'],text:[...geometry,'text','size','bold','align'],rect:[...geometry,'r'],ellipse:geometry};
     let total=0,chars=0;

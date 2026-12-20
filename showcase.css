@@ -18,3 +18,25 @@
 #sc-tabs button[aria-pressed=true]{background:#d7eee7}
 @media(max-width:1120px){.mast .wide{flex-wrap:wrap}.mast nav{gap:9px;flex-wrap:wrap}}
 @media(max-width:840px){.sc-work{grid-template-columns:1fr;gap:10px}.sc-side{padding:15px}.sc-toolbar{gap:14px}.mast nav button{padding:10px 4px}#sc-tabs{gap:3px}}
+.sc-paintbox,#sc-palettes,#sc-palettes button,.sc-chips{display:flex;gap:8px;align-items:center}
+.sc-paintbox{margin-top:14px;justify-content:space-between;color:var(--sub);font-size:13px;flex-wrap:wrap}
+#sc-palettes{flex-wrap:wrap}
+#sc-palettes button{padding:6px 10px;font-size:13px}
+.sc-chips{gap:0}
+.sc-chips i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px white}
+.sc-chips i+i{margin-left:-3px}
+#sc-stage{width:100%;max-width:100%;min-width:0;touch-action:pan-y;user-select:none}
+#sc-stage svg{width:100%;height:auto;display:block}
+#sc-stage g[data-index]{cursor:grab;touch-action:none}
+#sc-stage g[data-index]:active{cursor:grabbing}
+#sc-stage text{cursor:text}
+#sc-stage text:hover,#sc-stage .sc-picked{fill:#006db9;text-decoration:underline;text-decoration-thickness:1.5px}
+#sc-arrows{margin-top:5px}
+#sc-arrows button{padding:3px 11px}
+#sc-board{background:#fff;align-self:center;grid-template-columns:minmax(0,1fr)}
+.sc-side{padding:16px;gap:8px}
+.sc-side label{gap:1px}
+.sc-side button,.sc-side select,.sc-side input{padding:6px 10px}
+#showcase{padding-top:20px}
+.sc-work{margin-top:12px}
+@media(max-width:520px){.sc-paintbox{font-size:12px}#sc-palettes button{font-size:12px}.mast nav{gap:6px;justify-content:space-between}.mast nav button{font-size:12px;padding:10px 1px}.sc-side{padding:13px}}
