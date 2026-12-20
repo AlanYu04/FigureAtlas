@@ -24,3 +24,12 @@ work/
 /relabeled/
 /my-figure/
 /FigureAtlas.html
+
+# Author-confirmed references, draft checklists and learned word associations
+selection.json
+selection-*.json
+FigureAtlas-draft.json
+FigureAtlas-selection.json
+BRIEF.md
+preference.json
+memory.json

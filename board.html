@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>FigureAtlas · 选材工作台</title>
+<link rel="stylesheet" href="src/styles/board.css">
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 34 36" width="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>FigureAtlas</div><span class="crumb">选材工作台</span><span id="state" role="status"></span><button id="done" class="primary" disabled>确认选材</button></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>为这张图挑参考</h1><p>按主题挑图，点开预览。勾选采用带点的推荐项，或直接多选标签。</p></div><button id="add">＋ 补充素材</button></section>
+<div class="columns"><section class="catalog">
+<nav id="tabs" aria-label="来源"></nav>
+<div id="topics" aria-label="按主题挑选"></div><div class="filters"><input id="q" type="search" placeholder="搜索论文、角色、画法…" aria-label="搜索选材"><select id="group" aria-label="筛选用途"><option value="">全部用途</option><option>宣传首图</option><option>动机</option><option>方法</option><option>实验</option><option>其他</option></select><button id="mix" title="按当前主题往后换一批，不改变勾选">换一批 ↻</button><button id="view">看大图</button><span id="found"></span></div>
+<div class="sheet"><div class="head"><span></span><span>预览</span><span>参考来源与建议</span><span>想借鉴的部分</span></div><div id="rows"></div><button id="more" hidden>再看 16 项 ↓</button></div>
+</section>
+<aside><div class="brief"><h2>这次要画什么</h2>
+<label>用途<select id="purpose"><option>宣传首图</option><option>方法</option><option>动机</option><option>实验</option></select></label>
+<label>画面想传达的事<textarea id="brief" rows="3" maxlength="1500">用一张 GitHub 首页图，讲清 FigureAtlas 如何学习作者的偏好，让多个智能体协作改同一张图。</textarea></label>
+<label>特别要求<textarea id="notes" rows="2" maxlength="1500" placeholder="想保留或希望避开的细节…"></textarea></label>
+<div class="basket"><h2 id="count">已选 0 项</h2><button id="only" class="link">查看已选</button></div>
+<div id="list"></div>
+<div class="tools"><button id="json">导出清单</button><button id="undo" disabled>撤销</button><button id="restore">导入</button></div>
+<input id="load" type="file" accept=".json" hidden>
+<p class="fine" id="privacy"></p></div></aside></div>
+</main>
+<dialog id="zoom"><div class="bar"><h2 id="ztitle"></h2><button data-close>关闭 ×</button></div><div id="large"></div><p id="zdesc"></p><div class="bar"><button id="prev">← 上一张</button><button id="zpick" class="primary">选这张</button><button id="next">下一张 →</button></div></dialog>
+<dialog id="confirm"><div class="bar"><h2>确认本次选材</h2><button data-close>返回</button></div><p id="confirmText"></p><div id="summary"></div><p class="fine" id="explain"></p><button id="save" class="primary">确认并保存</button></dialog>
+<dialog id="custom"><div class="bar"><h2>补充一项</h2><button data-close>关闭</button></div>
+<label>元素名或论文名<input maxlength="200" id="ctitle" placeholder="例如，同一处批注的前后对比"></label>
+<label>文章链接（选填）<input type="url" id="curl" placeholder="https://" maxlength="800"></label>
+<label>具体想借鉴什么<textarea maxlength="480" id="cnote" rows="4"></textarea></label><button id="insert" class="primary">加入已选</button></dialog>
+<div id="notice" role="status" hidden></div>
+<script id="board-data" type="application/json">null</script>
+<script src="src/board.js"></script>
+</body></html>

@@ -89,11 +89,21 @@
   }
 
   function fromDesign(input){
-    const spec=D.readDesign(input),notices=[];
-    const svg=D.draw(spec).replace(/<metadata>([\s\S]*?)<\/metadata>/g,(_,notice)=>{
+    const spec=D.readDesign(input);
+    return convert(D.draw(spec),spec.title.toWellFormed().replace(/[\x00-\x1f\ufffe\uffff]/g,' ')||D.types[spec.type],800,400);
+  }
+  // iconSVG wraps a 32-unit glyph with four units of padding on each side.
+  function fromIcon(id,paint,x,y,size){
+    if(!globalThis.AtlasVectors.get(id)?.nativeReady||![x,y,size].every(Number.isFinite)||size<=0)unsupported();
+    const k=size/32;
+    return convert(D.iconSVG(id,paint),id,Math.max(16,x+size),Math.max(16,y+size),x-4*k,y-4*k,k);
+  }
+  function convert(markup,name,width,height,tx=0,ty=0,k=1){
+    const notices=[];
+    const svg=markup.replace(/<metadata>([\s\S]*?)<\/metadata>/g,(_,notice)=>{
       notices.push(plain(notice));return '';
     });
-    const root={children:[],x:0,y:0,k:1,fill:'#000000',stroke:'none',sw:1};
+    const root={children:[],x:tx,y:ty,k,fill:'#000000',stroke:'none',sw:1};
     const stack=[root];
     // The renderer escapes all label text. Only trusted bundled shapes can introduce tags.
     for(const [,end,tag,attrs,body] of svg.matchAll(/<(\/?)(\w+)\b([^>]*)>([^<]*)/g)){
@@ -155,11 +165,10 @@
       p.children.push(shape);
     }
     if(stack.length!==1||root.children.length!==1)unsupported();
-    const scene={version:1,name:spec.title.toWellFormed().replace(/[\x00-\x1f\ufffe\uffff]/g,' ')||D.types[spec.type],
-      width:800,height:400,nodes:root.children[0].children};
+    const scene={version:1,name,width,height,nodes:root.children[0].children};
     if(notices.length)scene.notices=notices;
     return S.validate(scene);
   }
-  globalThis.AtlasTemplate={fromDesign};
+  globalThis.AtlasTemplate={fromDesign,fromIcon};
   if(typeof module!=='undefined')module.exports=globalThis.AtlasTemplate;
 })();

@@ -28,3 +28,7 @@ jobs:
         run: node bundle.js > "$RUNNER_TEMP/FigureAtlas.html"
       - name: 验证示例导出
         run: node tools/deliver.js samples/orbit.json "$RUNNER_TEMP/atlas-sample"
+      - name: 构建选材工作台
+        run: node tools/build-board.js > "$RUNNER_TEMP/board.html"
+      - name: 离线生成两份可编辑草图
+        run: echo '海岸调查：读取卫星图 → 标注地图 → 乘船勘察' | node tools/create.js - "$RUNNER_TEMP/drafts"

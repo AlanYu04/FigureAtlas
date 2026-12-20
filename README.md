@@ -2,13 +2,19 @@
 
 **让智能体画科研插图，自己接着改。** 从文字和手选的参考风格出发，把图稿带到 PowerPoint、Figma 或矢量编辑器里。文字、路径和对象分组分别保留。
 
-[下载项目](https://github.com/AlanYu04/FigureAtlas/archive/refs/heads/main.zip) · [给智能体的指南](docs/AGENT_GUIDE.md) · [可编辑示例](docs/GALLERY.md) · [文档](docs/README.md) · [更新记录](docs/CHANGELOG.md)
+[下载项目](https://github.com/AlanYu04/FigureAtlas/archive/refs/heads/main.zip) · [先选参考](docs/BOARD.md) · [给智能体的指南](docs/AGENT_GUIDE.md) · [可编辑示例](docs/GALLERY.md) · [文档](docs/README.md) · [更新记录](docs/CHANGELOG.md)
 
 ![FigureAtlas 工作流程。小熊根据需求与手选参考提出构图，松鼠分层绘制，翠鸟检查两条航线，作者接手修改。](media/figureatlas-team.png)
 
 [下载可编辑 PowerPoint](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/coast.pptx) · [预览 SVG](samples/coast.svg) · [获取图层 JSON](samples/coast.json) · [导入 Figma](figma/README.md)
 
 <sub>上图是 AI 绘制的流程插画。右侧海图另用 FigureAtlas 分层重绘，船、岛、灯塔和航线可分别编辑。</sub>
+
+## 先选参考，再出稿
+
+下载项目，打开 `board.html`。可以只借鉴一张图的构图、另一张图的配色，再给角色和反馈方式分别留备注。确认后，把清单交给绘图智能体。个人参考不随项目分发。
+
+[选材工作台与出稿指南](docs/BOARD.md) · [让规划、绘制和三位评审协作](docs/BOARD.md#接入模型) · [从采纳的改稿中学习](docs/BOARD.md#只从采纳的版本学习)
 
 ## 试着只改一条航线
 
