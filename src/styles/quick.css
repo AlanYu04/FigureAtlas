@@ -141,3 +141,26 @@ body.fast{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax
   #profile textarea{font-size:16px}
 }
 @media(max-width:420px){header .brand{display:none}.mode-tabs button{white-space:nowrap}.mode-tabs{padding:2px}header .bar{gap:4px}}
+
+/* Compare the same architecture without committing a reference. */
+#starter-open{white-space:nowrap;padding:6px 12px}
+#starters{width:min(1520px,97vw);max-width:none;padding:16px 22px;max-height:96dvh}
+#starters .bar{font-size:13px;color:#496257}
+#starters h2,#starter-task{color:#183d30}
+#starters .bar>div,#starter-reason{flex:1;min-width:0}
+#starters button{white-space:nowrap;flex-shrink:0}
+.starter-line,#starter-tabs,#starter-swatches{display:flex;align-items:center;gap:6px}
+.starter-line{flex-wrap:wrap;gap:6px 12px;margin:8px 0}
+#starter-tabs button[aria-pressed=true]{background:var(--g);color:white;border-color:var(--g)}
+#starter-swatches span{width:18px;height:18px;border-radius:50%}
+#starter-zoom{display:block;width:100%;margin:12px 0;border:0;padding:0;cursor:zoom-in;background:white}
+#starter-art{display:block;width:100%;height:clamp(260px,min(50vw,100dvh - 224px),780px);object-fit:contain}
+#starter-task{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+@media(max-width:730px){
+  #starter-open{padding:6px;font-size:12px}
+  #starters{padding:12px}
+  .starter-line{font-size:13px}
+  #starter-tip{width:100%}
+  #starter-art{height:51vw}
+}
+@media(max-width:375px){header .bar{gap:2px}#starter-open,#profile-open,#done,.mode-tabs button{padding-inline:3px}}

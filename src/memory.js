@@ -2,14 +2,14 @@
 (() => {
   'use strict';
   if(typeof module!=='undefined'){
-    require('./groups');require('./scene');require('./taste');require('./vectors');
+    require('./groups');require('./scene');require('./taste');require('./vectors');require('./starter-icons');
   }
   const G=globalThis.AtlasGroups,S=globalThis.AtlasScene,V=globalThis.AtlasVectors;
   const fonts=['Arial','Georgia','Chalkboard SE'],layouts=['flow','arc','fold'];
   const defaults=['#267e78','#d65836','#42679a','#daa237','#8170a5'];
   const hex=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
   const swatches=colors=>Array.from(new Set(colors.filter(hex).map(x=>x.toLowerCase()))).slice(0,8);
-  const id=x=>typeof x==='string'&&!!V.get(x)?.nativeReady;
+  const id=x=>typeof x==='string'&&(!!V.get(x)?.nativeReady||!!globalThis.AtlasStarterIcons?.has(x));
   const range=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
   const roles=Object.values(G.names);
   function check(ok){if(!ok)throw Error('请检查图稿、用途、快筛偏好或本地记忆格式');}
@@ -30,7 +30,7 @@
       if(n.name==='Ground 1')layout='flow';
       if(label&&n.type==='text')labels[label[1]-1]=n;
       if(icon&&id(icon[2]))icons[icon[1]-1]=icon[2];
-      if(/^Accent [1-5]$/.test(n.name))accents.push(n.fill,n.stroke);
+      if(/^Accent [1-5]$/.test(n.name))accents.push(hex(n.fill)?n.fill:n.stroke);
       if(n.type==='text')centers.push(n);
       else{paint(n.fill);paint(n.stroke);}
     });

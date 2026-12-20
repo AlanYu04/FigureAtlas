@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="src/styles/quick.css">
 </head>
 <body class="fast">
-<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 34 36" width="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>FigureAtlas</div><span class="crumb">选材工作台</span><div class="mode-tabs"><button id="single" aria-pressed="true">单张快选</button><button id="table" aria-pressed="false">清单</button></div><button id="profile-open" disabled>我的偏好</button><span id="state" role="status"></span><button id="done" class="primary" disabled>确认选材</button></div></header>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 34 36" width="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>FigureAtlas</div><span class="crumb">选材工作台</span><div class="mode-tabs"><button id="single" aria-pressed="true">单张快选</button><button id="table" aria-pressed="false">清单</button></div><button id="starter-open" disabled>试画风</button><button id="profile-open" disabled>我的偏好</button><span id="state" role="status"></span><button id="done" class="primary" disabled>确认选材</button></div></header>
 <main class="quick" id="quick" aria-label="单张快选">
   <div class="qbar">
     <div class="qfilters">
@@ -40,6 +40,18 @@
   </div>
   <div class="q-help" id="q-hint">点击图片左半边选入，右半边跳过　·　也可左右滑动或按方向键　·　空格放大，Z 撤销</div>
 </main>
+<dialog id="starters" aria-labelledby="starter-title">
+  <div class="bar"><h2 id="starter-title">试画风</h2><span id="starter-reason"></span><button data-close aria-label="关闭画风">关闭 ×</button></div>
+  <div class="starter-line">
+    <div id="starter-tabs" role="group" aria-label="用左右键切换画风"></div>
+    <div id="starter-swatches"></div><b id="starter-font"></b><span id="starter-tip" aria-live="polite"></span>
+  </div>
+  <button id="starter-zoom" aria-label="放大画风示例" title="点击放大，左右键切换画风"><img id="starter-art" alt=""></button>
+  <div class="bar">
+    <div><strong id="starter-task"></strong><div>上图为精修示例。离线出稿请在清单写标题和 3–5 步，例如「问答流程：提问 → 检索 → 回答」。</div></div>
+    <button class="primary" id="starter-save">下载任务</button>
+  </div>
+</dialog>
 <dialog id="profile" aria-labelledby="profile-title">
   <div class="bar"><h2 id="profile-title">我的偏好</h2><button data-close aria-label="关闭偏好">关闭 ×</button></div>
   <div class="profile-scroll">
@@ -99,5 +111,7 @@
 <script src="src/author.js"></script>
 <script src="src/board-profile.js"></script>
 <script src="src/board-gestures.js"></script>
+<script src="src/starter.js"></script>
+<script src="src/board-starters.js"></script>
 <script src="src/board.js"></script>
 </body></html>

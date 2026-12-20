@@ -2,6 +2,34 @@
 
 [项目首页](../README.md) · [智能体绘图指南](AGENT_GUIDE.md) · [其他接口](API.md)
 
+## 试画风
+
+在 `board.html` 打开「清单」，选用途并写下任务，例如「问答流程：提问 → 检索 → 重排 → 回答」。点「试画风」后可用左右键比较三个版本，点击画面放大。工作台的三张架构图经过单独排版。自动出稿会按你的步骤生成两份可编辑草图。
+
+| 画风 | 图面特点 | 优先试用的构图 | 参数 |
+| --- | --- | --- | --- |
+| [自然图谱](../samples/styles/field.svg) | 青绿与赭橙、Chalkboard SE、描边插图 | 弧形、折返 | `field` |
+| [期刊版画](../samples/styles/press.svg) | 酒红与松绿、Georgia、圆章 | 横向、弧形 | `press` |
+| [工程轴测](../samples/styles/studio.svg) | 钴蓝与橘红、Arial、立体底座 | 折返、横向 | `studio` |
+
+没有匹配记录时首先展示自然图谱。「我的偏好」中启用了当前用途的样本后，工作台按已选的字体和配色推荐。浏览与切换不写入偏好，也不确认选材。下载的 `FigureAtlas-task.json` 只含本次任务描述、用途、所选画风，任务文字仍应妥善保管。
+
+将任务文件放在项目根目录，用 Node.js 22 执行以下命令。纯离线任务需有 3–5 个步骤，每步最多 34 个字符。有完整自然语言需求时也可以按下文配置模型。
+
+```sh
+node tools/create.js FigureAtlas-task.json drafts
+```
+
+打开 `drafts/index.html` 比较两稿。也可以用下面的命令直接试画，输出目录需为新目录。
+
+```sh
+printf '%s\n' 'Evidence QA: Query → Retrieve → Rerank → Answer' | node tools/create.js - qa --style field
+```
+
+`--style` 优先于任务中的 `starter`，只对这次绘图指定字体、配色和布局顺序。省略这两项可继续按个人样本、参考图或采纳记录生成。采纳后可用 `--memory` 延续配色、字体、布局及图标关联。若还要固定圆章或底座，继续指定相同画风。缺少示例字体的设备会用本机字体替代。
+
+三套画风都能匹配 12 个原创分层图标。你可以在步骤里用 `{"label":"规划","icon":"atlas-planner"}` 指定猫头鹰，或指定 `atlas-author` 画作者。其余编号有 `atlas-brief`、`atlas-picks`、`atlas-outline`、`atlas-layers`、`atlas-review`、`atlas-memory`、`atlas-query`、`atlas-retrieve`、`atlas-rerank`、`atlas-answer`。显式指定的图标优先，其次是已采纳的关联。匹配不到时继续查找原有素材库。
+
 ## 方法图逐项审核
 
 先收集有出处的候选，再让作者逐项决定借鉴范围。举例说，你可以只借第一篇论文的分支结构，只借第二篇的回边，再挑一个能在 20 像素下看清的评审标记。三次选择彼此独立。

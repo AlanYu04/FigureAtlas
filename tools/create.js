@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const Pilot=require('../src/pilot'),S=require('../src/scene'),P=require('../src/pptx');
 const Memory=require('../src/memory');
-const usage='node tools/create.js <任务.json|文字.txt|-> <新目录> [--preference 文件] [--memory 文件] [--reference 文件] [--profile 文件 | --models]\n'+
+const usage='node tools/create.js <任务.json|文字.txt|-> <新目录> [--style field|press|studio] [--preference 文件] [--memory 文件] [--reference 文件] [--profile 文件 | --models]\n'+
   'node tools/create.js accept <候选目录> <新记忆.json> [--memory 文件]';
 const json=x=>JSON.stringify(x,null,2)+'\n';
 const ids=['A','B'];
@@ -25,7 +25,7 @@ async function read(file,task=false){
   return data;
 }
 function flags(args,accept){
-  const names=accept?['memory']:['memory','reference','preference','profile','models'];
+  const names=accept?['memory']:['memory','reference','preference','profile','models','style'];
   const opts={};
   for(let i=0;i<args.length;i++){
     const flag=args[i],k=flag.slice(2);
@@ -67,7 +67,7 @@ function summary(run){
     mode==='models'?'本地检查数量相同，按三位评审的多数意见推荐。':
       index===1?'缩小预览时，B 稿最小文字更清晰。':'本地检查数量相同，优先采用当前风格排序。';
   return {version,mode,approval,role,index,selected,sources,reviews,
-    style:{font,colors,aspect,whitespace,kept,skipped,examples,layouts},candidates,reason};
+    style:{font,colors,aspect,whitespace,kept,skipped,examples,layouts,starter:run.style.starter},candidates,reason};
 }
 function page(run,title){
   const {style,mode,reviews,candidates,selected,reason,role}=run;
@@ -120,6 +120,7 @@ async function main(){
   if(fs.existsSync(dest))throw Error('目标已存在，请使用新路径');
   if(accept)return acceptDraft(input,dest,opts);
   const request=await read(input,true);
+  if(opts.style)request.starter=opts.style;
   for(const key of ['preference','memory','reference'])if(opts[key])request[key]=await read(opts[key]);
   const notes=opts.profile?await applyProfile(opts.profile,request):null;
   if(opts.models&&Array.isArray(request.steps)&&!request.brief?.trim()){

@@ -38,3 +38,6 @@ memory.json
 profile.json
 FigureAtlas-profile*.json
 author-notes.txt
+
+# Private task briefs downloaded from the style picker
+FigureAtlas-task*.json

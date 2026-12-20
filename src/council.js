@@ -1,7 +1,7 @@
 // Explicit online option. Only a new task, aggregate style and schematic summaries leave the machine.
 'use strict';
 const {transport}=require('./director');
-const S=require('./scene'),V=require('./vectors');
+const S=require('./scene'),V=require('./vectors'),art=require('./starter-icons');
 const layouts=['arc','flow','fold'];
 const prompts={
   outline:'Outline a scientific illustration in the language of brief. Return {"title":"...","steps":[{"label":"...","icon":"..."}]}. Write a title of at most 60 characters and 3 to 5 ordered steps with single-line labels of at most 34 characters. Include each required phrase verbatim in a single label or the title. Only use supplied facts and numbers, preserve uncertainty and never invent results or causation. Optional icon is a concrete noun or a Fluent emoji ID.',
@@ -39,6 +39,7 @@ function cleanStory(input){
   return {title:input.title,steps:input.steps.map(({label,icon})=>{
     // Unrecognised IDs must not resolve to unrelated substrings (fluent-map → maple leaf).
     const key=line(icon,64)?icon.trim():'';
+    if(/^atlas-/i.test(key))return art.has(key)?{label,icon:key}:{label};
     const item=key&&(/^(?:fluent|lucide)-/i.test(key)?V.get(key.toLowerCase()):V.search(key,'',true)[0]);
     return item?.nativeReady?{label,icon:item.id}:{label};
   })};

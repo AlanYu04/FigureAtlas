@@ -3,8 +3,9 @@
 // Never scan a workspace. A private catalogue must be supplied by its owner.
 const fs=require('node:fs'),path=require('node:path');
 const read=file=>fs.readFileSync(path.join(__dirname,'..',file));
+const styles=Object.fromEntries(require('../src/starter').list.map(({id})=>[id,'samples/styles/'+id+'.svg']));
 const assets={};
-for(const [key,file] of Object.entries({team:'media/figureatlas-team.png',map:'samples/coast.svg',atlas:'media/atlas.png',orbit:'media/figureatlas.png'})){
+for(const [key,file] of Object.entries({...styles,team:'media/figureatlas-team.png',map:'samples/coast.svg',atlas:'media/atlas.png',orbit:'media/figureatlas.png'})){
   assets[key]='data:image/'+(file.endsWith('.png')?'png':'svg+xml')+';base64,'+read(file).toString('base64');
 }
 function catalogue(file){
@@ -36,6 +37,6 @@ const board={assets,...(args.length?catalogue(args[1]):{})};
 const page=read('board.html').toString()
   .replace('<link rel="stylesheet" href="src/styles/board.css">',()=>'<style>'+read('src/styles/board.css')+'</style>')
   .replace('<link rel="stylesheet" href="src/styles/quick.css">',()=>'<style>'+read('src/styles/quick.css')+'</style>')
-  .replace(/<script src="(src\/(?:board(?:-gestures|-profile)?|author|preference)\.js)"><\/script>/g,(_,file)=>'<script>'+read(file).toString().replace(/<\/script/gi,'<\\/script')+'</script>')
+  .replace(/<script src="(src\/(?:board(?:-gestures|-profile|-starters)?|author|preference|starter)\.js)"><\/script>/g,(_,file)=>'<script>'+read(file).toString().replace(/<\/script/gi,'<\\/script')+'</script>')
   .replace('id="board-data" type="application/json">null</script>',()=>'id="board-data" type="application/json">'+JSON.stringify(board).replaceAll('<','\\u003c')+'</script>');
 process.stdout.write(page);

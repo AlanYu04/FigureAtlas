@@ -4,7 +4,7 @@
   if(typeof module!=='undefined'){
     require('./vectors.js');
     require('./design.js');
-    require('./scene.js');
+    require('./scene.js');require('./starter-icons');
   }
   const D=globalThis.AtlasDesign,S=globalThis.AtlasScene;
   const unsupported=()=>{throw Error('此图标或图形暂不支持原生导出，请换用内置图标或导出 SVG');};
@@ -93,8 +93,11 @@
     return convert(D.draw(spec),spec.title.toWellFormed().replace(/[\x00-\x1f\ufffe\uffff]/g,' ')||D.types[spec.type],800,400);
   }
   // iconSVG wraps a 32-unit glyph with four units of padding on each side.
-  function fromIcon(id,paint,x,y,size){
-    if(!globalThis.AtlasVectors.get(id)?.nativeReady||![x,y,size].every(Number.isFinite)||size<=0)unsupported();
+  function fromIcon(id,paint,x,y,size,starter){
+    if(![x,y,size].every(Number.isFinite)||size<=0)unsupported();
+    const kit=globalThis.AtlasStarterIcons;
+    if(kit?.has(id))return convert(kit.svg(id,starter),id,Math.max(16,x+size),Math.max(16,y+size),x,y,size/100);
+    if(!globalThis.AtlasVectors.get(id)?.nativeReady)unsupported();
     const k=size/32;
     return convert(D.iconSVG(id,paint),id,Math.max(16,x+size),Math.max(16,y+size),x-4*k,y-4*k,k);
   }

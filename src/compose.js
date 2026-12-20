@@ -1,7 +1,7 @@
 // Each edition uses the same ordered story and native, independently editable layers.
 (()=>{
   'use strict';
-  if(typeof module!=='undefined'){require('./scene');require('./template');}
+  if(typeof module!=='undefined'){require('./scene');require('./template');require('./starter');}
   const S=globalThis.AtlasScene,T=globalThis.AtlasTemplate;
   const ink='#193938',paper='#FFFFFF',fallback=['#23857D','#F3A23A','#D35737','#4B76AD','#AD7198'];
   const clamp=(v,min,max,otherwise)=>Number.isFinite(v)?Math.max(min,Math.min(v,max)):otherwise;
@@ -20,6 +20,21 @@
   }
   const valid=(s,n)=>typeof s==='string'&&s.trim()&&Array.from(s).length<=n;
   const pt=(x,y)=>S.round(x)+' '+S.round(y);
+  function frame(b,starter,id,x,y,r,point,color,dark){
+    const {path,oval}=b;
+    if(starter==='field'){
+      path('Accent'+id,'M '+point(-.54,.93)+' Q '+point(0,.86)+' '+point(.54,.93)+
+        ' L '+point(.5,.98)+' Q '+point(0,.94)+' '+point(-.52,1)+' Z',color);
+    }else if(starter==='press'){
+      oval('Accent'+id,x,y,r,r,'none',color,7);
+      oval('Inner rim'+id,x,y,.92*r,.92*r,'none',color,3);
+    }else{
+      const l=point(-1,.57),c=point(0,.96),right=point(1,.57),base=point(0,1.12);
+      path('Accent'+id,'M '+l+' L '+c+' L '+base+' L '+point(-1,.73)+' Z',color,dark,3);
+      path('Side'+id,'M '+c+' L '+right+' L '+point(1,.73)+' L '+base+' Z',mix(color,dark,.55),dark,3);
+      path('Deck'+id,'M '+l+' L '+point(0,.18)+' L '+right+' L '+c+' Z',mix(color,paper,.68),dark,3);
+    }
+  }
   function draw(story,style={},layout='flow'){
     const {title,steps}=story||{};
     if(!valid(title,60)||!Array.isArray(steps)||steps.length<3||steps.length>5||
@@ -28,19 +43,21 @@
     const colors=Array.isArray(style.colors)?style.colors.filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)):[];
     if(!colors.length)colors.push(...fallback);
     const arc=layout==='arc',fold=layout==='fold';
+    const {starter}=style,press=starter==='press',studio=starter==='studio',field=starter==='field';
+    if(starter!==undefined&&!field&&!press&&!studio)throw Error('未知起始风格');
     const W=1600,H=Math.round(W/clamp(style.aspect,1.45,2.25,arc?1.83:fold?1.75:2.12));
     const air=clamp(style.whitespace,0,1,.55),n=steps.length,gap=(W-80)/n;
     const radius=Math.min(gap*(.355-air*.05),H*(fold ? .126:.179));
     const b=S.canvas(title,W,H),{scene,path,line,oval,group,rect,text}=b;
     scene.font=style.font||'Georgia';
     rect('Paper',0,0,W,H,paper);
-    const center=arc||fold,dark=mix(ink,colors[0],.24);
+    const center=arc||fold,dark=field?'#182E32':press?'#362631':studio?'#202B44':mix(ink,colors[0],.24);
     const size=Math.min(arc?72:76,Math.floor((center?1430:1290)/span(title)));
     const titleY=H*(arc ? .856:.142);
     text('Title',title,center?85:77,titleY-size*.61,center?1430:1290,size,dark,true,center?'center':'left');
 
     // The small registration mark repeats the palette without adding another legend.
-    group('Printer mark',()=>{
+    if(!starter)group('Printer mark',()=>{
       const cx=arc?800:fold?800:1448,cy=H*(arc ? .944:fold ? .216:.14);
       const spread=arc||fold?18:28,r=spread*.38;
       if(center){
@@ -54,9 +71,9 @@
     });
     const positions=steps.map((step,i)=>{
       const t=i/(n-1),rise=Math.sin(t*Math.PI);
-      let y=.515-.063*Math.sin(t*Math.PI*1.75);
+      let y=press ? .51:.515-.063*Math.sin(t*Math.PI*1.75);
       if(arc)y=.458-.221*rise;
-      if(fold)y=i%2 ? .692:.537;
+      if(fold)y=i%2 ? .692:(starter ? .485:.537);
       return {x:40+(i+.5)*gap,y:H*y,r:radius*(arc ? .85+.15*rise:1)};
     });
 
@@ -68,24 +85,37 @@
         const k=fold ? .95:.64;
         const edge=(o,dir)=>[o.x+dir*(o.r+24)*Math.cos(k*u),o.y+dir*(o.r+24)*Math.sin(k*u)];
         const [x,y]=edge(a,1),[ex,ey]=edge(z,-1);
-        const bend=arc?-Math.min(36,(ex-x)*.28):fold?0:i%2?-31:26;
+        const bend=arc?-Math.min(36,(ex-x)*.28):fold||press?0:i%2?-31:26;
         const dx=(ex-x)*.42,dy=fold?0:(ey-y)*.4;
         const c1=pt(x+dx,y+dy+bend),c2=pt(ex-dx,ey-dy+bend);
-        const theta=Math.atan2(dy-bend,dx);
+        const theta=studio?0:Math.atan2(dy-bend,dx);
         const side=f=>pt(ex-19*Math.cos(theta+f),ey-19*Math.sin(theta+f));
-        path('Connector '+s,'M '+pt(x,y)+' C '+c1+' '+c2+' '+pt(ex,ey),'none',dark,3.5,arc);
-        path('Arrow '+s,'M '+side(-.43)+' L '+pt(ex,ey)+' L '+side(.43),'none',dark,4);
+        if(studio){
+          const mid=(x+ex)/2;
+          path('Connector '+s,'M '+pt(x,y)+' L '+pt(mid,y)+' L '+pt(mid,ey)+' L '+pt(ex,ey),'none',dark,5);
+        }else{
+          path('Connector '+s,'M '+pt(x,y)+' C '+c1+' '+c2+' '+pt(ex,ey),'none',dark,starter?5:3.5,!starter&&arc);
+        }
+        const head='M '+side(-.43)+' L '+pt(ex,ey)+' L '+side(.43);
+        if(starter)path('Arrow '+s,head+' Z',dark,dark,2);
+        else path('Arrow '+s,head,'none',dark,4);
       }
     });
+    // Reuse accepted icon inks without overriding the author's new layout or frame.
+    const iconInk=starter??globalThis.AtlasStarter?.list.find(p=>p.font===style.font&&
+      p.colors.slice(0,3).every((c,i)=>c===colors[i]?.toUpperCase()))?.id;
     const notices=new Set();
-    const glyphSize=Math.min(38,...steps.map(s=>Math.floor((gap-22)/span(s.label))));
+    const glyphSize=Math.min(starter?44:38,...steps.map(s=>Math.floor((gap-22)/span(s.label))));
     for(const [i,step] of steps.entries()){
       const {x,y,r}=positions[i],index=i+1,id=' '+index;
       const color=colors[i%colors.length],wash=mix(color,paper,.7+air*.18);
-      const accent=mix(color,ink,.67),above=fold&&!(i%2),dir=above?-1:1;
+      const accent=field&&color==='#F3B64A'?'#995212':starter?mix(color,dark,.12):mix(color,ink,.67),above=fold&&!(i%2),dir=above?-1:1;
       const point=(a,b)=>pt(x+a*r,y+b*r);
       group('Step'+id,()=>{
-        if(arc){
+        if(starter){
+          // Memory identifies the layout from the original decoration names.
+          group((arc?'Orbit':fold?'Crease':'Ground')+id,()=>frame(b,starter,id,x,y,r,point,color,dark));
+        }else if(arc){
           oval('Wash'+id,x,y,r,r,wash);
           path('Orbit'+id,'M '+point(-1.08,0)+' C '+point(-1.08,-1.44)+' '+point(1.08,-1.44)+' '+point(1.08,0),'none',color,3);
           for(let j=-2;j<=2;j++){
@@ -107,10 +137,12 @@
           }
         }
         const iy=y+dir*(r*1.12+20);
-        oval('Accent'+id,x,iy,19,19,color);
-        oval('Medallion'+id,x,iy,16,16,paper);
-        text('Index'+id,String(index),x-16,iy-13.42,32,22,accent,true,'center');
-        text('Label'+id,step.label,x-gap/2+10,iy+dir*47-glyphSize*.61,gap-20,glyphSize,dark,true,'center');
+        if(!starter){
+          oval('Accent'+id,x,iy,19,19,color);
+          oval('Medallion'+id,x,iy,16,16,paper);
+          text('Index'+id,String(index),x-16,iy-13.42,32,22,accent,true,'center');
+        }
+        text('Label'+id,step.label,x-gap/2+10,iy+dir*(starter?15:47)-glyphSize*.61,gap-20,glyphSize,dark,true,'center');
         if(!step.icon){
           // A neutral rosette avoids implying an object that the author never named.
           group('Rosette'+id,()=>{
@@ -126,8 +158,8 @@
         }
       });
       if(step.icon){
-        const side=r*(step.icon.startsWith('lucide-')?1.17:1.64);
-        const icon=T.fromIcon(step.icon,accent,x-side/2,y-side/2-(arc||fold?0:r*.08),side);
+        const side=r*(field?1.72:press?1.31:studio?1.54:step.icon.startsWith('lucide-')?1.17:1.64);
+        const icon=T.fromIcon(step.icon,accent,x-side/2,y-side/2-(studio?r*.18:starter||arc||fold?0:r*.08),side,iconInk);
         for(const notice of icon.notices||[])notices.add(notice);
         let children=icon.nodes,part=0;
         while(children.length===1&&children[0].type==='group')children=children[0].children;

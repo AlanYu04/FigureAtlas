@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   if(typeof module!=='undefined'){
-    require('./team');require('./memory');require('./compose');
+    require('./team');require('./memory');require('./compose');require('./starter');
   }
   const S=globalThis.AtlasScene,M=globalThis.AtlasMemory,V=globalThis.AtlasVectors;
   const roles=['方法','动机','宣传首图','实验'];
@@ -47,7 +47,7 @@
     const steps=Array.from(raw.steps,s=>{
       const label=typeof s==='string'?s:s?.label;
       if(!check(label,34))throw Error('每一步需要 1–34 个字符，请简写长句。');
-      if(s?.icon!=null&&!V.get(s.icon)?.nativeReady)throw Error('请选择支持原生图层的图标 ID');
+      if(s?.icon!=null&&!V.get(s.icon)?.nativeReady&&!globalThis.AtlasStarterIcons?.has(s.icon))throw Error('请选择支持原生图层的图标 ID');
       return {label:label.trim(),...(s?.icon?{icon:s.icon}:{})};
     });
     const story={title:raw.title.trim(),steps};
@@ -79,7 +79,11 @@
     if(!roles.includes(role)||typeof brief!=='string'||brief.length>6000||!brief.isWellFormed()||
       !Array.isArray(required)||required.length>40||!required.every(v=>check(v,60)))
       throw Error('请检查用途、任务或必保留文字。');
-    const prior=M.learn({role,preference,memory,reference});
+    const learn=steps=>{
+      const style=M.learn({role,preference,memory,reference,steps});
+      return request.starter===undefined?style:globalThis.AtlasStarter.apply(style,request.starter);
+    };
+    const prior=learn();
     const task={brief,role,required,style:prior};
     const supplied=Array.isArray(request.steps);
     const draft=supplied?{title:request.title||role,steps:request.steps}:agents?
@@ -91,11 +95,11 @@
       const allowed=new Set(numbers(brief+' '+required.join(' ')));
       if(numbers(phrases.join(' ')).some(n=>!allowed.has(n)))throw Error('模型引入了未提供的数值，请核对原文。');
     }
-    const style=M.learn({role,preference,memory,reference,steps:story.steps});
+    const style=learn(story.steps);
     const sources=[];
     story.steps.forEach((s,i)=>{
       const known=style.icons[i];
-      const suggested=match(s.label);
+      const suggested=(style.starter&&globalThis.AtlasStarterIcons?.match(s.label))||match(s.label);
       sources.push(supplied&&s.icon?'指定':known?'记忆':s.icon?'模型':suggested?'匹配':'抽象');
       const icon=(supplied&&s.icon)||known||s.icon||suggested;
       if(icon)s.icon=icon;

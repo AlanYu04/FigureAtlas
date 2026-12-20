@@ -86,6 +86,17 @@ test('ATLAS_JSON_SCHEMA=1 constrains only review votes; default requests remain 
     }
   }finally{process.env=env;}
 });
+test('review summaries preserve local illustration IDs without copying shapes',async()=>{
+  const a=candidate('arc'),b=candidate('fold');
+  a.story=b.story={title:'Edit',steps:[{label:'Ship',icon:'atlas-author'},{label:'QA',icon:'atlas-invalid'},{label:'Save'}]};
+  const council=create({url,model:'local',send:async(_,opts)=>{
+    const data=JSON.parse(JSON.parse(opts.body).messages[1].content);
+    assert.deepEqual(data.candidates[0].story.steps,[{label:'Ship',icon:'atlas-author'},{label:'QA'},{label:'Save'}]);
+    assert.doesNotMatch(opts.body,/<path|<svg/);
+    return response({choice:0,reason:'OK'});
+  }});
+  await council.evaluate({...request,candidates:[a,b]});
+});
 test('unknown catalogue IDs fall back to label matching instead of substring search',async()=>{
   const council=create({url,model:'local',send:async()=>response({...story,steps:[
     {label:'Ship',icon:'fluent-map'},{label:'Map',icon:'lucide-ma'},{label:'Port',icon:'bear'}
