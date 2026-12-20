@@ -6,7 +6,7 @@ FigureAtlas 是一套面向研究者和绘图智能体的本地科研绘图工�
 
 [第一次使用](START.md) · [接口与智能体指南](API.md) · [选图与排序](PREFERENCE.md) · [模板手册](LAYOUTS.md) · [矢量素材](VECTORS.md) · [字体调研](FONTS.md) · [路线图](#路线图)
 
-> **0.5 · 本地试用版**　解压项目包，双击 `FigureAtlas.html`。从源码运行可直接打开 [index.html](index.html)。离线使用无需 SkyDive、Figma 会员或模型密钥。项目包包含 533 个扩展 SVG、12 个内置图标、12 种绘图模板和 72 张合成练习卡。个人论文图库单独管理。
+> **0.5 · 本地试用版**　[下载源码 ZIP](https://github.com/AlanYu04/FigureAtlas/archive/refs/heads/main.zip)，解压后双击 `index.html`。如果拿到的是单文件版，直接打开 `FigureAtlas.html`。离线使用无需 SkyDive、Figma 会员或模型密钥。项目包包含 533 个扩展 SVG、12 个内置图标、12 种绘图模板和 72 张合成练习卡。个人论文图库单独管理。
 
 ## 按用途建立自己的参考图库
 
@@ -246,7 +246,7 @@ flowchart TD
 
 ## 开源边界与相关工作
 
-[GitHub 仓库](https://github.com/AlanYu04/FigureAtlas) 已创建。许可证尚未选定，软件尚未发布。计划开放通用工具、原创示例、可分发组件和测试方法。图库原图、私人选择、未公开稿件、会话、密钥与设备配置不随仓库发布。对外分享偏好或将反馈用于训练前，需由用户明确选择范围。使用云端模型或编辑器时，应说明将发送哪些内容。
+[GitHub 仓库](https://github.com/AlanYu04/FigureAtlas) 提供通用工具、原创示例、可分发组件和测试方法。项目自身的许可证尚未选定，第三方素材的许可说明见 [licenses](licenses/)。图库原图、私人选择、未公开稿件、会话、密钥与设备配置不随仓库发布。对外分享偏好或将反馈用于训练前，需由用户明确选择范围。使用云端模型或编辑器时，应说明将发送哪些内容。
 
 - [PaperBanana-Interact](https://arxiv.org/abs/2608.30241) 研究科研图的多轮人类反馈，[Edit-R2](https://arxiv.org/abs/2606.05950) 关注多轮图像编辑的强化学习。FigureAtlas 先把动作限制在明确、可撤销的属性上。
 - [Learning What to Ask for Tomorrow](https://arxiv.org/abs/2610.31107) 和 [RegretBench](https://arxiv.org/abs/2607.21143) 提供跨任务偏好获取、追问成本和停止决定的研究对照。
