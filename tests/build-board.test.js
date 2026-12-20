@@ -12,6 +12,11 @@ test('the standalone selection board embeds only explicitly requested references
   const pub=run();
   assert.equal(pub.status,0);
   assert.doesNotMatch(pub.stdout,/private.*marker|<script src=|<link rel="stylesheet"/);
+  const mixer=run('--mix');
+  assert.equal(mixer.status,0);
+  assert.match(mixer.stdout,/<body class="fast" data-start="mix">/);
+  assert.match(mixer.stdout,/id="mx-feedback"/);
+  assert.doesNotMatch(mixer.stdout,/<script src=|<link rel="stylesheet"/);
   const privateBoard=run('--catalog','data.json');
   assert.equal(privateBoard.status,0);
   assert.doesNotMatch(privateBoard.stdout,/private<\/script>marker/);

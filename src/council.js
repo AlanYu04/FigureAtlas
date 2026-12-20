@@ -51,7 +51,12 @@ function compact({story,layout,scene,issues}){
   S.walk(scene.nodes,n=>{
     if(n.type==='text'&&boxes.length<20)boxes.push([n.x,n.y,n.w,n.h,n.size]);
   });
-  return {story:cleanStory(story),layout,issues,canvas:[scene.width,scene.height],boxes};
+  const content=cleanStory(story);
+  if(story.parallel===true)content.parallel=true;
+  story.steps.forEach(({detail},i)=>{
+    if(line(detail,24))content.steps[i].detail=detail.trim();
+  });
+  return {story:content,layout,issues,canvas:[scene.width,scene.height],boxes};
 }
 function create(config){
   const send=transport(config);
@@ -70,7 +75,9 @@ function create(config){
     const candidates=request.candidates.map(compact);
     const input={...task(request),candidates};
     const reviews=await Promise.all(critics.map(async role=>{
-      const prompt=prompts[role]+' Use only supplied summaries. Return {"choice":0,"reason":"..."}. Pick index 0 or 1. Give a concrete reason in the language of brief in one line under 240 characters. On a tie prefer index 0.';
+      const prompt=prompts[role]+(candidates[0].story.parallel?
+        ' Middle steps are independent branches from the first step and converge at the last.':'')+
+        ' Use only supplied summaries. Return {"choice":0,"reason":"..."}. Pick index 0 or 1. Give a concrete reason in the language of brief in one line under 240 characters. On a tie prefer index 0.';
       const reply=await send(role,input,prompt,config.jsonSchema===true?voteFormat:undefined);
       if(![0,1].includes(reply?.choice)||!line(reply.reason,240))throw Error('评审投票格式有误 · '+role);
       return {role,choice:reply.choice,reason:reply.reason};

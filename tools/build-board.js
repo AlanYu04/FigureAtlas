@@ -32,11 +32,14 @@ function catalogue(file){
   return {personal:true,rows,picks};
 }
 const args=process.argv.slice(2);
-if(args.length&&!(args.length===2&&args[0]==='--catalog'))throw Error('用法 node tools/build-board.js [--catalog entries.json]');
+const mixer=args[0]==='--mix';
+if(mixer)args.shift();
+if(args.length&&!(args.length===2&&args[0]==='--catalog'))throw Error('用法 node tools/build-board.js [--mix] [--catalog entries.json]');
 const board={assets,...(args.length?catalogue(args[1]):{})};
 const page=read('board.html').toString()
   .replace('<link rel="stylesheet" href="src/styles/board.css">',()=>'<style>'+read('src/styles/board.css')+'</style>')
   .replace('<link rel="stylesheet" href="src/styles/quick.css">',()=>'<style>'+read('src/styles/quick.css')+'</style>')
-  .replace(/<script src="(src\/(?:board(?:-gestures|-profile|-starters)?|author|preference|starter)\.js)"><\/script>/g,(_,file)=>'<script>'+read(file).toString().replace(/<\/script/gi,'<\\/script')+'</script>')
+  .replace(/<link rel="stylesheet" href="(src\/styles\/board-(?:icons|mix)\.css)">/g,(_,file)=>'<style>'+read(file)+'</style>')
+  .replace(/<script src="(src\/[a-z-]+\.js)"><\/script>/g,(_,file)=>'<script>'+read(file).toString().replace(/<\/script/gi,'<\\/script')+'</script>')
   .replace('id="board-data" type="application/json">null</script>',()=>'id="board-data" type="application/json">'+JSON.stringify(board).replaceAll('<','\\u003c')+'</script>');
-process.stdout.write(page);
+process.stdout.write(mixer?page.replace('<body class="fast">','<body class="fast" data-start="mix">'):page);

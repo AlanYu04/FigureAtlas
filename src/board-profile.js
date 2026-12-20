@@ -134,7 +134,7 @@
     $('p-replace').onchange=preview;
     $('p-clear').onclick=()=>save(true);
     $('p-save').onclick=()=>save(false);
-    return {load,badge,scores:items=>A.scores(profile,purpose(),items,topics),revision:()=>profile.revision};
+    return {load,badge,preference:role=>A.preference(profile,role),scores:items=>A.scores(profile,purpose(),items,topics),revision:()=>profile.revision};
   }
   globalThis.AtlasBoardProfile={bind};
 })();

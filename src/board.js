@@ -497,7 +497,7 @@
     }catch{notice('暂未恢复上次的清单，可从 JSON 导入。');}
     await author.load();
     initQuick();
-    AtlasBoardStarters.bind(author,assets);
+    AtlasBoardStarters.bind(author,assets,key);
   }
   init();
 })();

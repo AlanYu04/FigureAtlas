@@ -15,7 +15,7 @@
     });
     return {best,reason:scores.get(list[best].id)?.reason};
   }
-  function bind(author,assets){
+  function bind(author,assets,key){
     const $=id=>document.getElementById(id),dialog=$('starters'),image=$('starter-art');
     const list=globalThis.AtlasStarter.list;
     let current=0;
@@ -74,9 +74,17 @@
       show(current+(e.key==='ArrowLeft'?-1:1));
       buttons[current].focus({preventScroll:true});
     };
+    const mix=globalThis.AtlasBoardMix.bind(author,key,id=>show(list.findIndex(o=>o.id===id)));
+    $('starter-custom').onclick=()=>mix(list[current].id);
+    $('mx-back').onclick=()=>$('mixer').close();
     $('starter-open').onclick=open;
     $('starter-open').disabled=false;
-    const followLink=()=>{if(location.hash==='#styles'&&!document.querySelector('dialog[open]'))open();};
+    const followLink=()=>{
+      const view=location.hash||(document.body.dataset.start==='mix'?'#mix':'');
+      if(!['#styles','#mix'].includes(view)||document.querySelector('dialog[open]'))return;
+      open();
+      if(view==='#mix')mix(list[current].id);
+    };
     window.addEventListener('hashchange',followLink);
     followLink();
   }

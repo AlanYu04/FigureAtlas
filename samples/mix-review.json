@@ -1,0 +1,41 @@
+{
+  "role": "方法",
+  "starter": "field",
+  "title": "Parallel review",
+  "parallel": true,
+  "mix": {
+    "layout": "flow",
+    "palette": "press",
+    "icons": "field",
+    "font": "Georgia",
+    "density": "compact",
+    "title": "hide"
+  },
+  "steps": [
+    {
+      "label": "Drafts",
+      "detail": "Two layouts",
+      "icon": "atlas-outline"
+    },
+    {
+      "label": "Content",
+      "detail": "Required terms",
+      "icon": "atlas-planner"
+    },
+    {
+      "label": "Layout",
+      "detail": "Reading order",
+      "icon": "atlas-layers"
+    },
+    {
+      "label": "Style",
+      "detail": "Selected references",
+      "icon": "atlas-picks"
+    },
+    {
+      "label": "Author",
+      "detail": "Final decision",
+      "icon": "atlas-author"
+    }
+  ]
+}

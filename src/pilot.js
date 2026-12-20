@@ -7,6 +7,7 @@
   const S=globalThis.AtlasScene,M=globalThis.AtlasMemory,V=globalThis.AtlasVectors;
   const roles=['方法','动机','宣传首图','实验'];
   const names={flow:'横向展开',arc:'弧线构图',fold:'折返构图'};
+  const branchNames={flow:'横向并行',arc:'弧线并行',fold:'纵向并行'};
   const check=(s,n)=>typeof s==='string'&&s.trim()&&s.length<=n&&s.isWellFormed()&&!/[\x00-\x1f]/.test(s);
   const words={
     satellite:'卫星|satellites?', 'world-map':'地图|制图|海图|maps?|mapping',sailboat:'帆船|乘船|行船|船舶|航行|boats?|sail(ing|boats?)?',
@@ -41,19 +42,17 @@
     if(steps.length<3)steps=steps.flatMap(s=>s.split(/，|,(?=\s)/)).map(s=>s.trim()).filter(Boolean);
     return {title,steps};
   }
-  function normalize(raw,required){
+  function normalize(raw){
     if(!check(raw?.title,60)||!Array.isArray(raw.steps)||raw.steps.length<3||raw.steps.length>5)
       throw Error('请写一个标题和 3–5 个步骤，用冒号分隔标题，用箭头或句号分隔步骤。');
     const steps=Array.from(raw.steps,s=>{
       const label=typeof s==='string'?s:s?.label;
       if(!check(label,34))throw Error('每一步需要 1–34 个字符，请简写长句。');
       if(s?.icon!=null&&!V.get(s.icon)?.nativeReady&&!globalThis.AtlasStarterIcons?.has(s.icon))throw Error('请选择支持原生图层的图标 ID');
-      return {label:label.trim(),...(s?.icon?{icon:s.icon}:{})};
+      if(s?.detail!==undefined&&!check(s.detail,24))throw Error('步骤说明需要 1–24 个字符');
+      return {label:label.trim(),...(s?.icon?{icon:s.icon}:{}),...(s?.detail?{detail:s.detail.trim()}:{})};
     });
-    const story={title:raw.title.trim(),steps};
-    const all=[story.title,...steps.map(s=>s.label)];
-    if(required.some(r=>!all.some(t=>t.includes(r))))throw Error('提纲缺少指定原文，请检查 required 或缩短任务。');
-    return story;
+    return {title:raw.title.trim(),steps};
   }
   function measure(c){
     let min=Infinity;
@@ -61,7 +60,7 @@
     return Math.round(min*1000);
   }
   function localReview(candidates){
-    const [a,b]=candidates;
+    const [a,b]=candidates,layoutNames=a.story.parallel?branchNames:names;
     const readability=candidates.map(measure);
     const legible=readability[1]>readability[0]?1:0;
     const reviews=[
@@ -69,7 +68,7 @@
         reason:'逐项核对原文、图层与版面。两稿分别有 '+a.issues+'、'+b.issues+' 条待复查项。'},
       {role:'composition',choice:readability[0]===readability[1]?null:legible,
         reason:'缩至 1000 像素宽时，最小字号分别约 '+readability.join('、')+' 像素。'},
-      {role:'taste',choice:0,reason:'当前构图排序优先采用'+names[a.layout]+'。'}
+      {role:'taste',choice:0,reason:'当前构图排序优先采用'+layoutNames[a.layout]+'。'}
     ];
     const index=a.issues===b.issues?(readability[0]<12&&legible===1?1:0):+(b.issues<a.issues);
     return {index,reviews};
@@ -81,19 +80,24 @@
       throw Error('请检查用途、任务或必保留文字。');
     const learn=steps=>{
       const style=M.learn({role,preference,memory,reference,steps});
-      return request.starter===undefined?style:globalThis.AtlasStarter.apply(style,request.starter);
+      return globalThis.AtlasStarter.settings(style,request.starter,request.mix);
     };
     const prior=learn();
     const task={brief,role,required,style:prior};
     const supplied=Array.isArray(request.steps);
+    if(request.parallel!==undefined&&typeof request.parallel!=='boolean')throw Error('并行选项需要布尔值');
+    if(request.parallel&&(!supplied||![4,5].includes(request.steps.length)))throw Error('并行构图需要明确提供 4–5 个步骤');
     const draft=supplied?{title:request.title||role,steps:request.steps}:agents?
       await agents.outline(structuredClone(task)):parse(brief.trim(),role);
-    const story=normalize(draft,required);
-    const phrases=[story.title,...story.steps.map(s=>s.label)];
+    const story=normalize(draft);
+    if(request.parallel)story.parallel=true;
+    const lines=story.steps.flatMap(s=>s.detail?[s.label,s.detail]:[s.label]);
+    const phrases=prior.title==='hide'?lines:[story.title,...lines];
+    if(required.some(r=>!phrases.some(t=>t.includes(r))))throw Error('画面缺少指定原文，请检查 required、标题可见性和步骤。');
     if(agents&&!supplied){
       const numbers=s=>s.match(/[+-]?\d+(?:[.]\d+)?%?/g)||[];
       const allowed=new Set(numbers(brief+' '+required.join(' ')));
-      if(numbers(phrases.join(' ')).some(n=>!allowed.has(n)))throw Error('模型引入了未提供的数值，请核对原文。');
+      if(numbers([story.title,...lines].join(' ')).some(n=>!allowed.has(n)))throw Error('模型引入了未提供的数值，请核对原文。');
     }
     const style=learn(story.steps);
     const sources=[];
@@ -115,7 +119,7 @@
     return {version:1,role,story,style,sources,mode:agents?'models':'offline',approval:'pending',
       candidates,index,reviews:vote.reviews};
   }
-  const api={run,roles,names};
+  const api={run,roles,names,branchNames,parse};
   globalThis.AtlasPilot=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

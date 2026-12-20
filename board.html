@@ -7,6 +7,8 @@
 <title>FigureAtlas · 选材工作台</title>
 <link rel="stylesheet" href="src/styles/board.css">
 <link rel="stylesheet" href="src/styles/quick.css">
+<link rel="stylesheet" href="src/styles/board-icons.css">
+<link rel="stylesheet" href="src/styles/board-mix.css">
 </head>
 <body class="fast">
 <header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 34 36" width="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>FigureAtlas</div><span class="crumb">选材工作台</span><div class="mode-tabs"><button id="single" aria-pressed="true">单张快选</button><button id="table" aria-pressed="false">清单</button></div><button id="starter-open" disabled>试画风</button><button id="profile-open" disabled>我的偏好</button><span id="state" role="status"></span><button id="done" class="primary" disabled>确认选材</button></div></header>
@@ -49,7 +51,58 @@
   <button id="starter-zoom" aria-label="放大画风示例" title="点击放大，左右键切换画风"><img id="starter-art" alt=""></button>
   <div class="bar">
     <div><strong id="starter-task"></strong><div>上图为精修示例。离线出稿请在清单写标题和 3–5 步，例如「问答流程：提问 → 检索 → 回答」。</div></div>
-    <button class="primary" id="starter-save">下载任务</button>
+    <button id="starter-save">下载任务</button>
+    <button class="primary" id="starter-custom">自由组合</button>
+  </div>
+</dialog>
+<dialog id="mixer" aria-labelledby="mx-heading">
+  <div class="mx-head">
+    <button id="mx-back">← 三张示例</button>
+    <h2 id="mx-heading">自由组合</h2>
+    <span id="mx-status" role="status"></span>
+    <button data-close aria-label="关闭自由组合">关闭 ×</button>
+  </div>
+  <div class="mx-body">
+    <section class="mx-work" aria-label="图稿">
+      <div class="mx-line">
+        <div id="mx-versions" class="mx-options" role="group" aria-label="对比两稿"><button></button><button></button></div>
+        <span id="mx-check"></span>
+        <button id="mx-zoom" class="link">放大 ↗</button>
+      </div>
+      <div id="mx-preview"><img id="mx-art" alt="绘图预览"><span id="mx-error" role="alert" hidden></span></div>
+      <div class="mx-line"><strong>图中内容</strong><span id="mx-help"></span>
+        <button id="mx-add" class="link">＋ 加一步</button></div>
+      <div id="mx-steps"></div>
+    </section>
+    <section class="mx-controls" aria-label="画风设置">
+      <div class="mx-line"><b>任务</b><button id="mx-import" class="link">打开任务</button><input id="mx-file" type="file" accept=".json" hidden><select id="mx-role" aria-label="用途"></select></div>
+      <div class="mx-line"><input id="mx-title" aria-label="图名" maxlength="60" placeholder="图名"><label><input type="checkbox" id="mx-visible">显示图名</label></div>
+      <div class="mx-options" id="mx-mode" role="group" aria-label="步骤关系">
+        <button value="sequence">依次进行</button><button value="parallel">分支并行</button>
+      </div>
+      <div class="mx-line"><b>构图</b><button class="link" id="mx-restore">按示例重置画风</button></div>
+      <div class="mx-options" id="mx-layout" role="group" aria-label="构图"></div>
+      <div class="mx-line"><b>配色</b><span id="mx-color-name"></span></div>
+      <div class="mx-options" id="mx-palette" role="group" aria-label="配色"></div>
+      <div class="mx-line"><b>图标外形</b></div>
+      <div class="mx-options" id="mx-icons" role="group" aria-label="图标外形"></div>
+      <div class="mx-line"><label>字体<select id="mx-font"></select></label><label>密度<select id="mx-density">
+        <option value="compact">紧凑</option><option value="regular">舒展</option>
+      </select></label></div>
+      <div class="mx-line"><button id="mx-pref" class="link">从我的偏好推荐</button><button id="mx-pin">记住这套</button></div>
+      <div class="mx-feedback">
+        <label>用一句话改画风<input id="mx-feedback" maxlength="300" autocomplete="off" placeholder="换个排版，保留配色，去掉标题"></label>
+        <div id="mx-proposal" aria-live="polite"></div>
+        <div class="mx-line"><button id="mx-apply" disabled>预览改动</button><button class="link" id="mx-undo" hidden>撤回反馈</button></div>
+      </div>
+      <div class="mx-line" id="mx-saved" hidden><button id="mx-load" class="link">用上次组合</button><button id="mx-clear" class="link">清除组合</button></div>
+    </section>
+  </div>
+  <div class="mx-foot">
+    <span>仅本机出稿 · 导出当前构图</span>
+    <button class="link" id="mx-notices" hidden>图标许可</button>
+    <button id="mx-task">任务 JSON</button><button id="mx-scene">Figma 图层</button>
+    <button id="mx-svg">SVG</button><button id="mx-ppt" class="primary">PowerPoint</button>
   </div>
 </dialog>
 <dialog id="profile" aria-labelledby="profile-title">
@@ -112,6 +165,23 @@
 <script src="src/board-profile.js"></script>
 <script src="src/board-gestures.js"></script>
 <script src="src/starter.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/vectors.js"></script>
+<script src="src/groups.js"></script>
+<script src="src/taste.js"></script>
+<script src="src/design.js"></script>
+<script src="src/starter-icons.js"></script>
+<script src="src/template.js"></script>
+<script src="src/coast.js"></script>
+<script src="src/team.js"></script>
+<script src="src/memory.js"></script>
+<script src="src/parallel.js"></script>
+<script src="src/compose.js"></script>
+<script src="src/pilot.js"></script>
+<script src="src/pptx.js"></script>
+<script src="src/board-icons.js"></script>
+<script src="src/feedback.js"></script>
+<script src="src/board-mix.js"></script>
 <script src="src/board-starters.js"></script>
 <script src="src/board.js"></script>
 </body></html>

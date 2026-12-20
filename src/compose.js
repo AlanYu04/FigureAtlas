@@ -1,7 +1,7 @@
 // Each edition uses the same ordered story and native, independently editable layers.
 (()=>{
   'use strict';
-  if(typeof module!=='undefined'){require('./scene');require('./template');require('./starter');}
+  if(typeof module!=='undefined'){require('./scene');require('./template');require('./starter');require('./parallel');}
   const S=globalThis.AtlasScene,T=globalThis.AtlasTemplate;
   const ink='#193938',paper='#FFFFFF',fallback=['#23857D','#F3A23A','#D35737','#4B76AD','#AD7198'];
   const clamp=(v,min,max,otherwise)=>Number.isFinite(v)?Math.max(min,Math.min(v,max)):otherwise;
@@ -35,29 +35,64 @@
       path('Deck'+id,'M '+l+' L '+point(0,.18)+' L '+right+' L '+c+' Z',mix(color,paper,.68),dark,3);
     }
   }
+  // Reserve caption space before positioning the icon centres. A compact row
+  // trims unused canvas, while a folded row needs text above and below it.
+  function measureRows(steps,style,layout,gap,height,size){
+    const compact=style.density==='compact',fold=layout==='fold',arc=layout==='arc';
+    const margin=compact?22:40;
+    const heading=style.title==='hide'?0:Math.ceil(1.22*size)+20;
+    const fit=(value,limit)=>Math.min(limit,Math.floor((gap-26)/span(value)));
+    const labels=steps.map(s=>fit(s.label,compact?50:44));
+    const details=steps.map((s,i)=>s.detail?fit(s.detail,Math.min(compact?32:29,labels[i])):0);
+    const pad=style.starter?18:48;
+    const caption=Math.ceil(Math.max(...labels.map((v,i)=>1.22*(v+details[i])+(details[i]?6:0))))+pad;
+    const fixed=2*margin+heading+caption*(fold?2:1);
+    const lift=fold ? .32:arc ? .29:0;
+    // Leave room for an 80px radius even with two full rows of captions.
+    height=Math.max(height,Math.ceil((fixed+2.24*80)/(1-lift*.66)));
+    const radius=Math.min(gap*(compact ? .382:.339),(height-fixed-height*lift*.66)/2.24);
+    const h=compact?Math.min(height,Math.ceil((fixed+2.24*radius)/(1-lift))):height;
+    const spread=Math.min(h*lift,h-fixed-2.24*radius);
+    const top=margin+(arc?0:heading)+(fold?caption:0)+(h-fixed-spread)/2;
+    const peak=steps.length%2?1:Math.cos(Math.PI/(2*(steps.length-1)));
+    const positions=steps.map((_,i)=>{
+      const t=i/(steps.length-1);
+      const row=fold?i%2:arc?1-Math.sin(t*Math.PI)/peak:0;
+      return {x:40+(i+.5)*gap,y:top+spread*row,r:radius};
+    });
+    return {h,positions,labels,details,pad,titleY:arc?h-margin-size*.61:margin+size*.61};
+  }
   function draw(story,style={},layout='flow'){
     const {title,steps}=story||{};
     if(!valid(title,60)||!Array.isArray(steps)||steps.length<3||steps.length>5||
-       steps.some(step=>!valid(step?.label,34)))throw Error('需要标题与 3 至 5 个步骤，请检查文字长度');
+       steps.some(step=>!valid(step?.label,34)||(step.detail!==undefined&&!valid(step.detail,24))))throw Error('需要标题与 3 至 5 个步骤，请检查文字长度');
     if(!['flow','arc','fold'].includes(layout))throw Error('未知构图');
+    if(story.parallel===true)return globalThis.AtlasParallel.draw(story,style,layout);
     const colors=Array.isArray(style.colors)?style.colors.filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)):[];
     if(!colors.length)colors.push(...fallback);
     const arc=layout==='arc',fold=layout==='fold';
-    const {starter}=style,press=starter==='press',studio=starter==='studio',field=starter==='field';
+    // Colour and font choices must never change the composition or icon frames.
+    const adaptive=style.title==='hide'||style.density!==undefined||steps.some(s=>s.detail);
+    const {starter}=style;
+    const press=starter==='press',studio=starter==='studio',field=starter==='field';
     if(starter!==undefined&&!field&&!press&&!studio)throw Error('未知起始风格');
-    const W=1600,H=Math.round(W/clamp(style.aspect,1.45,2.25,arc?1.83:fold?1.75:2.12));
+    const W=1600,height=Math.round(W/clamp(style.aspect,1.45,2.25,arc?1.83:fold?1.75:2.12));
     const air=clamp(style.whitespace,0,1,.55),n=steps.length,gap=(W-80)/n;
+    const center=arc||fold||adaptive;
+    const size=Math.min(arc?72:76,Math.floor((center?1430:1290)/span(title)));
+    const rows=adaptive?measureRows(steps,style,layout,gap,height,size):null;
+    const H=rows?.h??height;
     const radius=Math.min(gap*(.355-air*.05),H*(fold ? .126:.179));
     const b=S.canvas(title,W,H),{scene,path,line,oval,group,rect,text}=b;
     scene.font=style.font||'Georgia';
     rect('Paper',0,0,W,H,paper);
-    const center=arc||fold,dark=field?'#182E32':press?'#362631':studio?'#202B44':mix(ink,colors[0],.24);
-    const size=Math.min(arc?72:76,Math.floor((center?1430:1290)/span(title)));
-    const titleY=H*(arc ? .856:.142);
-    text('Title',title,center?85:77,titleY-size*.61,center?1430:1290,size,dark,true,center?'center':'left');
+    const palette=style.palette??starter;
+    const dark=palette==='field'?'#182E32':palette==='press'?'#362631':palette==='studio'?'#202B44':mix(ink,colors[0],.24);
+    const titleY=rows?.titleY??H*(arc ? .856:.142);
+    if(style.title!=='hide')text('Title',title,center?85:77,titleY-size*.61,center?1430:1290,size,dark,true,center?'center':'left');
 
     // The small registration mark repeats the palette without adding another legend.
-    if(!starter)group('Printer mark',()=>{
+    if(!starter&&!rows)group('Printer mark',()=>{
       const cx=arc?800:fold?800:1448,cy=H*(arc ? .944:fold ? .216:.14);
       const spread=arc||fold?18:28,r=spread*.38;
       if(center){
@@ -69,7 +104,7 @@
         oval('Pigment '+(i+1),x,cy,r,r,color,dark,.7);
       });
     });
-    const positions=steps.map((step,i)=>{
+    const positions=rows?.positions??steps.map((step,i)=>{
       const t=i/(n-1),rise=Math.sin(t*Math.PI);
       let y=press ? .51:.515-.063*Math.sin(t*Math.PI*1.75);
       if(arc)y=.458-.221*rise;
@@ -81,6 +116,17 @@
     group('Reading order',()=>{
       for(let i=1;i<n;i++){
         const a=positions[i-1],z=positions[i],s=i+' → '+(i+1);
+        if(rows){
+          // Keep the connecting lane clear of each frame, including wide plinths.
+          const left=a.x+a.r+13,right=z.x-z.r-13,mid=(left+right)/2;
+          const end=pt(right,z.y);
+          const d=a.y===z.y?' L '+end:studio?
+            ' L '+pt(mid,a.y)+' L '+pt(mid,z.y)+' L '+end:
+            ' C '+pt(mid,a.y)+' '+pt(mid,z.y)+' '+end;
+          path('Connector '+s,'M '+pt(left,a.y)+d,'none',dark,6);
+          path('Arrow '+s,'M '+pt(right-18,z.y-9)+' L '+end+' L '+pt(right-18,z.y+9)+' Z',dark,dark,2);
+          continue;
+        }
         const u=Math.atan2(z.y-a.y,z.x-a.x);
         const k=fold ? .95:.64;
         const edge=(o,dir)=>[o.x+dir*(o.r+24)*Math.cos(k*u),o.y+dir*(o.r+24)*Math.sin(k*u)];
@@ -102,14 +148,14 @@
       }
     });
     // Reuse accepted icon inks without overriding the author's new layout or frame.
-    const iconInk=starter??globalThis.AtlasStarter?.list.find(p=>p.font===style.font&&
+    const iconInk=style.palette??style.starter??globalThis.AtlasStarter?.list.find(p=>
       p.colors.slice(0,3).every((c,i)=>c===colors[i]?.toUpperCase()))?.id;
     const notices=new Set();
     const glyphSize=Math.min(starter?44:38,...steps.map(s=>Math.floor((gap-22)/span(s.label))));
     for(const [i,step] of steps.entries()){
       const {x,y,r}=positions[i],index=i+1,id=' '+index;
       const color=colors[i%colors.length],wash=mix(color,paper,.7+air*.18);
-      const accent=field&&color==='#F3B64A'?'#995212':starter?mix(color,dark,.12):mix(color,ink,.67),above=fold&&!(i%2),dir=above?-1:1;
+      const accent=palette==='field'&&color.toUpperCase()==='#F3B64A'?'#995212':starter?mix(color,dark,.12):mix(color,ink,.67),above=fold&&!(i%2),dir=above?-1:1;
       const point=(a,b)=>pt(x+a*r,y+b*r);
       group('Step'+id,()=>{
         if(starter){
@@ -142,7 +188,12 @@
           oval('Medallion'+id,x,iy,16,16,paper);
           text('Index'+id,String(index),x-16,iy-13.42,32,22,accent,true,'center');
         }
-        text('Label'+id,step.label,x-gap/2+10,iy+dir*(starter?15:47)-glyphSize*.61,gap-20,glyphSize,dark,true,'center');
+        if(rows){
+          const label=rows.labels[i],detail=rows.details[i];
+          const top=above?y-1.12*r-rows.pad-label*1.22-(detail?6+detail*1.22:0):y+1.12*r+rows.pad;
+          text('Label'+id,step.label,x-gap/2+10,top,gap-20,label,dark,true,'center');
+          if(detail)text('Message'+id,step.detail,x-gap/2+10,top+1.22*label+6,gap-20,detail,dark,false,'center');
+        }else text('Label'+id,step.label,x-gap/2+10,iy+dir*(starter?15:47)-glyphSize*.61,gap-20,glyphSize,dark,true,'center');
         if(!step.icon){
           // A neutral rosette avoids implying an object that the author never named.
           group('Rosette'+id,()=>{
@@ -170,6 +221,6 @@
     if(notices.size)scene.notices=[...notices];
     return S.validate(scene);
   }
-  globalThis.AtlasCompose={draw};
+  globalThis.AtlasCompose={draw,frame,span};
   if(typeof module!=='undefined')module.exports=globalThis.AtlasCompose;
 })();

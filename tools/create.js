@@ -58,6 +58,9 @@ async function applyProfile(file,request){
     '主题\n'+(entry.topics.join('、')||'未填写')
   ].join('\n\n')+'\n';
 }
+function settings({starter,palette,density,title,mix}){
+  return {starter,palette,density,title,mix};
+}
 function summary(run){
   const {version,mode,approval,role,index,sources,reviews}=run;
   const {font,colors,aspect,whitespace,kept,skipped,examples,layouts}=run.style;
@@ -66,13 +69,14 @@ function summary(run){
   const reason=candidates[0].issues!==candidates[1].issues?'本地检查发现的待复核项更少。':
     mode==='models'?'本地检查数量相同，按三位评审的多数意见推荐。':
       index===1?'缩小预览时，B 稿最小文字更清晰。':'本地检查数量相同，优先采用当前风格排序。';
-  return {version,mode,approval,role,index,selected,sources,reviews,
-    style:{font,colors,aspect,whitespace,kept,skipped,examples,layouts,starter:run.style.starter},candidates,reason};
+  return {version,mode,approval,role,index,selected,sources,reviews,parallel:run.story.parallel,
+    style:{font,colors,aspect,whitespace,kept,skipped,examples,layouts,...settings(run.style)},candidates,reason};
 }
 function page(run,title){
   const {style,mode,reviews,candidates,selected,reason,role}=run;
+  const names=run.parallel?Pilot.branchNames:Pilot.names;
   const panels=candidates.map(({id,layout,issues})=>`
-    <article><h2>${id}　${Pilot.names[layout]}${id===selected?'　<small>推荐</small>':''}</h2>
+    <article><h2>${id}　${names[layout]}${id===selected?'　<small>推荐</small>':''}</h2>
     <a href="${id}/figure.svg"><img src="${id}/figure.svg" alt="放大 ${id} 稿"></a>
     <nav><a href="${id}/figure.pptx">PowerPoint</a><a href="${id}/figure.svg" download>SVG</a>
     <a href="${id}/figure.scene.json" download>Figma 图层</a><a href="${id}/review.json">复核 ${issues} 项</a></nav></article>`).join('');
@@ -133,10 +137,10 @@ async function main(){
     for(const note of scene.notices||[])notices.add(note);
     const {colors,font,aspect,whitespace}=style;
     return {'figure.svg':S.svg(scene),'figure.pptx':P.encode(scene),'figure.scene.json':json(scene),
-      'proposal.json':json({role,story,layout,style:{colors,font,aspect,whitespace}}),
+      'proposal.json':json({role,story,layout,style:{colors,font,aspect,whitespace,...settings(style)}}),
       'review.json':json({approval:run.approval,issues,rounds})};
   });
-  const html=page(trace,run.story.title);
+  const html=page(trace,trace.style.title==='hide'?'候选图对照':run.story.title);
   fs.mkdirSync(dest,{mode:0o700});
   for(const [i,set] of files.entries()){
     const dir=path.join(dest,ids[i]);

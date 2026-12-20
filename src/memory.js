@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   if(typeof module!=='undefined'){
-    require('./groups');require('./scene');require('./taste');require('./vectors');require('./starter-icons');
+    require('./groups');require('./scene');require('./taste');require('./vectors');require('./starter-icons');require('./starter');
   }
   const G=globalThis.AtlasGroups,S=globalThis.AtlasScene,V=globalThis.AtlasVectors;
   const fonts=['Arial','Georgia','Chalkboard SE'],layouts=['flow','arc','fold'];
@@ -68,11 +68,12 @@
   function entries(memory){
     if(memory==null)return [];
     check(memory.version===1&&Array.isArray(memory.entries)&&memory.entries.length<=32);
-    return memory.entries.map(({role,layout,colors,font,aspect,whitespace,pairs})=>{
+    return memory.entries.map(({role,layout,colors,font,aspect,whitespace,pairs,mix})=>{
       check(roles.includes(role)&&layouts.includes(layout)&&fonts.includes(font)&&
         range(aspect,.001,2048)&&range(whitespace,0,1)&&Array.isArray(colors)&&colors.length<=8&&colors.every(hex)&&
         Array.isArray(pairs)&&pairs.length<=5);
-      return {role,layout,colors:[...colors],font,aspect,whitespace,pairs:pairs.map(({terms,icon})=>{
+      const choices=mix===undefined?{}:{mix:globalThis.AtlasStarter.validateMix(mix)};
+      return {role,layout,colors:[...colors],font,aspect,whitespace,...choices,pairs:pairs.map(({terms,icon})=>{
         check(id(icon)&&Array.isArray(terms)&&terms.length<=24&&terms.every(t=>
           typeof t==='string'&&/^(?:[a-z]{2,32}|\p{Script=Han}{2})$/u.test(t)));
         return {terms:[...terms],icon};
@@ -85,8 +86,15 @@
     const pairs=story.steps.map(({label,icon},i)=>({
       terms:words(ref.labels?.[i]?.text??label),icon:ref.icons?.[i]??icon
     })).filter(p=>p.icon!=null);
-    const row={role,layout,pairs,colors:ref.colors?.length?ref.colors:style.colors||defaults,
+    const row={role,layout:ref.layout||layout,pairs,colors:ref.colors?.length?ref.colors:style.colors||defaults,
       font:ref.font||style.font||fonts[0],aspect:ref.aspect??style.aspect??1.9,whitespace:style.whitespace??.58};
+    // Keep accepted presentation choices only. Geometry and typography come from the edited scene.
+    if(style.mix!==undefined)globalThis.AtlasStarter.validateMix(style.mix);
+    if(style.palette||style.density||style.title){
+      row.mix={};
+      for(const key of ['palette','density','title'])if(style[key]!==undefined)row.mix[key]=style[key];
+      if(style.starter!==undefined)row.mix.icons=style.starter;
+    }
     return {version:1,entries:entries({version:1,entries:[row,...prior.slice(0,31)]})};
   }
 
@@ -162,13 +170,18 @@
     const colors=swatches(explicit&&profile.colors.length?rank(profile.colors):[...priorColors,...rank(profile.colors)]);
     if(colors.length<3)colors.push(...defaults.filter(c=>!colors.includes(c)).slice(0,3-colors.length));
     const concepts=ref.pairs?.length?[ref,...history]:history;
-    return {colors,font:explicit&&keep.some(font)?rank(fonts)[0]:ref.font||latest?.font||rank(fonts)[0],
+    const accepted=latest?.mix,render={};
+    if(accepted?.icons)render.starter=accepted.icons;
+    if(accepted?.palette)render.palette=accepted.palette;
+    if(accepted?.density)render.density=accepted.density;
+    if(accepted?.title)render.title=accepted.title;
+    return {...render,colors,font:explicit&&keep.some(font)?rank(fonts)[0]:ref.font||latest?.font||rank(fonts)[0],
       aspect:ref.aspect??latest?.aspect??(range(profile.aspect,.1,10)?profile.aspect:1.9),
       whitespace:latest?.whitespace??profile.whitespace??.58,
       layouts:[top,...order.filter(l=>l!==top)],kept:keep.length,skipped:skip.length,
       examples:history.length,icons:steps.map(step=>preferredIcon(step,concepts))};
   }
-  const api={learn,remember};
+  const api={learn,remember,layoutHint:vote,fontHint:font};
   globalThis.AtlasMemory=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

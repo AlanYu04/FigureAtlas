@@ -104,3 +104,17 @@ test('unknown catalogue IDs fall back to label matching instead of substring sea
   const result=await council.outline(request);
   assert.deepEqual(result.steps,[{label:'Ship'},{label:'Map'},{label:'Port',icon:'fluent-bear'}]);
 });
+
+test('optional reviewers see the parallel structure and bounded step captions only',async()=>{
+  const agents=create({url,model:'local',send:async(_target,opts)=>{
+    const {messages}=JSON.parse(opts.body);
+    const {candidates}=JSON.parse(messages[1].content);
+    assert.ok(candidates.every(c=>c.story.parallel&&c.story.steps[1].detail==='Spacing'));
+    assert.match(messages[0].content,/independent branches/);
+    assert.doesNotMatch(opts.body,/private/);
+    return response({choice:0,reason:'OK'});
+  }});
+  const inputs=[candidate('flow'),candidate('arc')];
+  for(const c of inputs)c.story={...story,parallel:true,steps:[story.steps[0],{label:'Layout',detail:'Spacing',raw:'private'},...story.steps.slice(1)]};
+  await agents.evaluate({...request,candidates:inputs});
+});
