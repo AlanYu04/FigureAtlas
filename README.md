@@ -1,14 +1,31 @@
-# FigureAtlas
+![FigureAtlas · 作者挑选两条航线的画法，规划、绘制和评审围绕同一份分层海图协作。](media/motivation.png)
 
-**让智能体画科研插图，自己接着改。** 从文字和手选的参考风格出发，把图稿带到 PowerPoint、Figma 或矢量编辑器里。文字、路径和对象分组分别保留。
+**FigureAtlas 让智能体画科研插图，你可以接着改。** 比如把上方航线换成紫色，保留下方航线、岛屿和标注。打开图稿就能选中要改的路径。
 
 [下载项目](https://github.com/AlanYu04/FigureAtlas/archive/refs/heads/main.zip) · [先选参考](docs/BOARD.md) · [给智能体的指南](docs/AGENT_GUIDE.md) · [可编辑示例](docs/GALLERY.md) · [文档](docs/README.md) · [更新记录](docs/CHANGELOG.md)
 
-![FigureAtlas 工作流程。小熊根据需求与手选参考提出构图，松鼠分层绘制，翠鸟检查两条航线，作者接手修改。](media/figureatlas-team.png)
+## 智能体怎样协作
 
-[下载可编辑 PowerPoint](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/coast.pptx) · [预览 SVG](samples/coast.svg) · [获取图层 JSON](samples/coast.json) · [导入 Figma](figma/README.md)
+![智能体协作架构。规划器结合任务与风格记忆生成提纲，本地绘图程序绘制 A、B 两稿。内容、布局和风格评审分别给出选择与理由，作者采纳的修改可供下次使用。](media/method.png)
 
-<sub>上图是 AI 绘制的流程插画。右侧海图另用 FigureAtlas 分层重绘，船、岛、灯塔和航线可分别编辑。</sub>
+上图是用图像生成工具绘制的 PNG 示意图。想自己改图层，见[可编辑的技术版](docs/GALLERY.md#可编辑架构图)。
+
+[PowerPoint 源稿](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/architecture.pptx) · [SVG](samples/architecture.svg) · [Figma 插件用的图层 JSON](samples/architecture.json)
+
+规划器先把任务整理成提纲，本地绘图程序据此排出两稿，默认在本机检查。接入模型后，内容、布局和风格评审会并行比较两稿的摘要，分别给出选择和理由。两稿都能导出。你用 `accept` 确认后，系统才把采纳的修改记在本机，供下次绘图参考。
+
+<details>
+<summary>展开查看各模块传递的消息</summary>
+
+| 环节 | 传递的内容 |
+| --- | --- |
+| [选材](tools/brief.js) | 确认的清单生成绘图说明和风格提示。只选配色时，构图和字体不会跟着进入提示。 |
+| [规划](src/pilot.js) | 任务 `brief`、用途 `role`、必留文字 `required` 和风格摘要生成标题 `title` 与步骤 `steps`。已有步骤时直接绘制。 |
+| [绘制与检查](src/team.js) | 两套布局分别生成具名图层，检查文字、边界、对比度和分组。 |
+| [并行评审](src/council.js) | 评审读取提纲、画布、文字框位置和问题数等摘要，各自返回 `choice` 与 `reason`。本地问题较少的一稿优先，问题数相同再按多数票推荐。 |
+| [作者采纳](tools/create.js) | 作者选择并修改图稿后，用 `accept` 把布局、色彩和图标关联留给下次同类任务。 |
+
+</details>
 
 ## 先选参考，再出稿
 
@@ -19,6 +36,8 @@
 [选材工作台与出稿指南](docs/BOARD.md) · [让规划、绘制和三位评审协作](docs/BOARD.md#接入模型) · [从采纳的改稿中学习](docs/BOARD.md#只从采纳的版本学习)
 
 ## 试着只改一条航线
+
+[下载海图 PowerPoint](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/coast.pptx) · [预览 SVG](samples/coast.svg) · [获取图层 JSON](samples/coast.json) · [导入 Figma](figma/README.md)
 
 把项目目录交给 Codex、Gemini 或其他能读写文件的智能体，发出这条指令。
 
