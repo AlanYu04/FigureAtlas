@@ -34,7 +34,11 @@
     group.innerHTML='<label>分组<select id="sc-group"></select></label>'+
       '<div id="sc-arrows" class="sc-tools"></div>';
     $('count').after(group);
-    const current=state=>state.palette?V.apply(state.scene,state.palette):state.scene;
+    const current=state=>state.palette?.colors?V.recolor(state.scene,state.palette.colors):
+      state.palette?V.apply(state.scene,state.palette):state.scene;
+    const mine=document.createElement('div');
+    mine.id='sc-mine';mine.hidden=true;
+    controls.after(mine);
     for(const [symbol,dx,dy] of [['←',-8,0],['↑',0,-8],['↓',0,8],['→',8,0]]){
       const arrow=document.createElement('button');
       arrow.title='平移分组 '+symbol;arrow.textContent=symbol;
@@ -118,12 +122,12 @@
       };
       svg.onpointercancel=()=>{if(drag)drag.el.removeAttribute('transform');drag=null;};
     }
-    V.names.forEach((name,index)=>{
+    function paletteButton(name,colors,palette){
       const btn=document.createElement('button');
-      btn.type='button';btn.dataset.palette=index;
+      btn.type='button';btn.dataset.palette=String(palette.key??palette);
       const icon=document.createElement('span');
       icon.className='sc-chips';
-      for(const color of V.swatches[index]){
+      for(const color of colors.slice(0,3)){
         const dot=document.createElement('i');
         dot.style.backgroundColor=color;
         icon.append(dot);
@@ -131,10 +135,38 @@
       btn.append(icon,document.createTextNode(name));
       btn.onclick=()=>{
         const state=states[active];
-        if((state.palette||0)!==index)edit(state.scene,state.hint,index);
+        if(btn.getAttribute('aria-pressed')!=='true')edit(state.scene,state.hint,palette);
       };
-      $('palettes').append(btn);
-    });
+      return btn;
+    }
+    function markPalette(){
+      const palette=states[active].palette||0;
+      for(const b of root.querySelectorAll('[data-palette]')){
+        b.setAttribute('aria-pressed',String(b.dataset.palette===String(palette.key??palette)));
+      }
+    }
+    V.names.forEach((name,index)=>$('palettes').append(paletteButton(name,V.swatches[index],index)));
+    // Store the palette with the edit. New votes may change the buttons, never an open draft.
+    function refresh(rows){
+      const G=AtlasGroups;
+      mine.replaceChildren('我的手选');
+      const kept=rows.filter(r=>r.decision==='keep');
+      for(const group of [...G.keys,'']){
+        const selected=kept.filter(r=>G.assigned(r)===group);
+        if(!selected.length)continue;
+        const style=AtlasTaste.profile({rows:selected,votes:G.votes(selected)});
+        const colors=V.personal(style.colors);
+        if(!colors)continue;
+        const name=(G.names[group]||'未分组')+' · '+style.kept;
+        const key=name+'-'+colors.join('');
+        const btn=paletteButton(name,colors,{name,key,colors});
+        btn.dataset.collection=group||'other';
+        btn.title='按本机手选的代表色调整明暗。缺失的冷色或暖色用默认色补足。';
+        mine.append(btn);
+      }
+      mine.hidden=!mine.children.length;
+      markPalette();
+    }
 
     window.addEventListener('beforeunload',e=>{
       if(states.some(s=>s.dirty)){e.preventDefault();e.returnValue=true;}
@@ -142,7 +174,7 @@
     function show(){
       const state=states[active],s=current(state);
       draw(s);
-      for(const b of $('palettes').children)b.setAttribute('aria-pressed',String(Number(b.dataset.palette)===(state.palette||0)));
+      markPalette();
       $('image').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(S.svg(s));
       $('image').alt=s.name;
       $('name').textContent=s.name;
@@ -160,7 +192,8 @@
       $('label').selectedIndex=state.index;
       $('text').value=texts[state.index]?.text||'';
       $('change').disabled=$('text').disabled=$('label').disabled=!texts.length;
-      $('hint').textContent=state.hint||'导入偏好 JSON，调整浅色填充。';
+      $('hint').textContent=state.palette?.name?'已按手选换色 · '+state.palette.name+' 张。点「原色」还原。':
+        state.hint||'导入偏好 JSON，调整浅色填充。';
       const issues=Object.values(T.reviews(s)).flat();
       $('status').textContent=issues.length?issues.length+' 条排版提示':'自动检查未发现问题';
       $('notes').replaceChildren(...(issues.length?issues.slice(0,12).map(i=>(i.layer||'图稿')+' · '+i.issue):
@@ -233,6 +266,7 @@
       document.getElementById('lightbox').showModal();
     };
     show();
+    return {refresh};
   }
   function output(key,scene,download){
     const name='FigureAtlas-'+scene.name.replace(/[^\p{L}\p{N}-]+/gu,'-').slice(0,50);

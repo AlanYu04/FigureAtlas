@@ -269,7 +269,7 @@
     };
     download(JSON.stringify(trace,null,2), 'figureatlas-trace.json', 'application/json');
   };
-  let galleryPromise,screen,explore,desk,visible;
+  let galleryPromise,screen,explore,desk,visible,showcase;
   const designer=()=>desk??=AtlasDesk.init({namespace,download,toast,reviewTheme:()=>A.theme(paper().look)});
   function onPalette(colors){
     tab('desk');
@@ -308,7 +308,7 @@
       $('storage').textContent=personal?'个人版 · 仅本机使用':'本机运行';
       $('storage').classList.remove('warn');
     }
-    if(name==='showcase'&&!$('showcase').children.length)AtlasShowcase.init($('showcase'),{toast,download,go:tab});
+    if(name==='showcase')showcase??=AtlasShowcase.init($('showcase'),{toast,download,go:tab});
     if(name==='papers')AtlasPaperDesk.init($('papers'),{toast,download});
     if(name==='desk')designer();
     if(name==='shelf'&&!$('shelf').children.length){
@@ -318,11 +318,12 @@
         window.scrollTo(0,0);
       }});
     }
-    if(['screen','gallery','explore'].includes(name)){
+    if(['screen','gallery','explore','showcase'].includes(name)){
       try{
         const store=await(galleryPromise??=gallery().catch(e=>{galleryPromise=null;throw e;}));
         if(visible!==name)return;
-        if(name==='gallery')store.show();
+        if(name==='showcase')showcase.refresh(store.rows());
+        else if(name==='gallery')store.show();
         else{
           screen??=AtlasScreen.init($('screen'),{gallery:store,personal,download,toast,go:tab});
           screen.resume();

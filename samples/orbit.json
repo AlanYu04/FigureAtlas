@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "name": "Orbital illustration",
+  "width": 560,
+  "height": 428,
+  "nodes": [
+    {
+      "type": "rect",
+      "name": "Paper",
+      "x": 0,
+      "y": 0,
+      "w": 560,
+      "h": 428,
+      "fill": "#FFFFFF",
+      "r": 0,
+      "stroke": "none",
+      "sw": 1
+    },
+    {
+      "type": "group",
+      "name": "Sky",
+      "children": [
+        {
+          "type": "path",
+          "name": "Star",
+          "d": "M 81.52 99.63 Q 82.69 113.61 94.34 114.78 Q 82.69 115.95 81.52 129.93 Q 80.35 115.95 68.7 114.78 Q 80.35 113.61 81.52 99.63 Z",
+          "fill": "#FFBC39",
+          "stroke": "#18363E",
+          "sw": 1.86,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Star",
+          "d": "M 125.92 341.06 Q 126.79 351.45 135.44 352.32 Q 126.79 353.19 125.92 363.58 Q 125.05 353.19 116.4 352.32 Q 125.05 351.45 125.92 341.06 Z",
+          "fill": "#FFBC39",
+          "stroke": "#18363E",
+          "sw": 1.39,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Star",
+          "d": "M 443.38 264.63 Q 444.49 277.95 455.59 279.06 Q 444.49 280.17 443.38 293.49 Q 442.27 280.17 431.17 279.06 Q 442.27 277.95 443.38 264.63 Z",
+          "fill": "#FFBC39",
+          "stroke": "#18363E",
+          "sw": 1.78,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Star",
+          "d": "M 395.65 330.92 Q 396.27 338.38 402.49 339 Q 396.27 339.62 395.65 347.08 Q 395.03 339.62 388.81 339 Q 395.03 338.38 395.65 330.92 Z",
+          "fill": "#FFBC39",
+          "stroke": "#18363E",
+          "sw": 0.99,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Star",
+          "d": "M 121.48 71.22 Q 122.01 77.62 127.34 78.15 Q 122.01 78.68 121.48 85.08 Q 120.95 78.68 115.62 78.15 Q 120.95 77.62 121.48 71.22 Z",
+          "fill": "#FFBC39",
+          "stroke": "#18363E",
+          "sw": 0.85,
+          "dash": false
+        },
+        {
+          "type": "ellipse",
+          "name": "Distant star",
+          "x": 50.661999999999985,
+          "y": 173.832,
+          "w": 6.216,
+          "h": 6.216,
+          "fill": "#18363E",
+          "stroke": "none",
+          "sw": 1
+        },
+        {
+          "type": "ellipse",
+          "name": "Distant star",
+          "x": 121.70199999999997,
+          "y": 134.98199999999997,
+          "w": 6.216,
+          "h": 6.216,
+          "fill": "#18363E",
+          "stroke": "none",
+          "sw": 1
+        },
+        {
+          "type": "ellipse",
+          "name": "Distant star",
+          "x": 464.692,
+          "y": 305.92199999999997,
+          "w": 6.216,
+          "h": 6.216,
+          "fill": "#18363E",
+          "stroke": "none",
+          "sw": 1
+        },
+        {
+          "type": "ellipse",
+          "name": "Distant star",
+          "x": 401.42199999999997,
+          "y": 283.722,
+          "w": 6.216,
+          "h": 6.216,
+          "fill": "#18363E",
+          "stroke": "none",
+          "sw": 1
+        },
+        {
+          "type": "ellipse",
+          "name": "Distant star",
+          "x": 63.98199999999998,
+          "y": 338.112,
+          "w": 6.216,
+          "h": 6.216,
+          "fill": "#18363E",
+          "stroke": "none",
+          "sw": 1
+        },
+        {
+          "type": "ellipse",
+          "name": "Distant star",
+          "x": 220.492,
+          "y": 62.832,
+          "w": 6.216,
+          "h": 6.216,
+          "fill": "#18363E",
+          "stroke": "none",
+          "sw": 1
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Earth",
+      "children": [
+        {
+          "type": "ellipse",
+          "name": "Atmosphere",
+          "x": 142.57,
+          "y": 102.57,
+          "w": 250.86,
+          "h": 250.86,
+          "fill": "#C7EDF7",
+          "stroke": "#18363E",
+          "sw": 4.22
+        },
+        {
+          "type": "path",
+          "name": "Ocean shade",
+          "d": "M 163.66 294.6 C 228.04 358.98 350.14 319.02 370.12 204.69 Q 376.78 160.29 336.82 124.77 C 421.18 180.27 405.64 303.48 316.84 342.33 Q 220.27 375.63 163.66 294.6 Z",
+          "fill": "#91C9E8",
+          "stroke": "none",
+          "sw": 3.33,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Meridians",
+          "d": "M 268 103.68 C 192.52 133.65 182.53 314.58 268 351.21 M 268 103.68 C 336.82 121.44 364.57 280.17 268 351.21 M 151.45 186.93 Q 263.56 222.45 385.66 185.82 M 150.34 269.07 Q 271.33 304.59 386.77 267.96",
+          "fill": "none",
+          "stroke": "#70B7D8",
+          "sw": 2.22,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Western coast",
+          "d": "M 147.01 201.36 Q 157 150.3 206.95 120.33 L 226.93 125.88 L 221.38 139.2 L 245.8 141.42 L 251.35 160.29 L 235.81 168.06 L 241.36 178.05 L 231.37 189.15 L 213.61 190.26 L 206.95 204.69 L 186.97 201.36 L 182.53 211.35 L 200.29 232.44 L 195.85 242.43 L 172.54 228 L 162.55 208.02 Z",
+          "fill": "#83D3AC",
+          "stroke": "#087664",
+          "sw": 2.66,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Southern coast",
+          "d": "M 199.18 240.21 L 224.71 236.88 L 244.69 252.42 L 262.45 256.86 L 258.01 274.62 L 243.58 282.39 L 240.25 299.04 L 223.6 307.92 L 215.83 327.9 L 204.73 307.92 L 206.95 282.39 L 192.52 264.63 Z",
+          "fill": "#83D3AC",
+          "stroke": "#087664",
+          "sw": 2.66,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Eastern coast",
+          "d": "M 285.76 160.29 L 304.63 139.2 L 317.95 142.53 L 329.05 130.32 L 349.03 136.98 Q 365.68 151.41 374.56 168.06 L 357.91 188.04 L 352.36 211.35 L 344.59 208.02 L 330.16 190.26 L 314.62 195.81 L 299.08 181.38 L 284.65 184.71 L 277.99 173.61 Z",
+          "fill": "#83D3AC",
+          "stroke": "#087664",
+          "sw": 2.66,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Central coast",
+          "d": "M 279.1 202.47 L 297.97 196.92 L 321.28 205.8 L 327.94 223.56 L 349.03 232.44 L 332.38 254.64 L 330.16 275.73 L 305.74 297.93 L 294.64 285.72 L 289.09 253.53 L 268 249.09 L 258.01 234.66 L 264.67 215.79 Z",
+          "fill": "#83D3AC",
+          "stroke": "#087664",
+          "sw": 2.66,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Islands",
+          "d": "M 343.48 274.62 L 357.91 259.08 L 365.68 267.96 L 354.58 282.39 L 344.59 284.61 Z M 260.23 123.66 L 282.43 119.22 L 276.88 138.09 L 266.89 144.75 Z",
+          "fill": "#83D3AC",
+          "stroke": "#087664",
+          "sw": 2.22,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Polar light",
+          "d": "M 168.1 166.95 Q 194.74 120.33 250.24 114.78 M 157 189.15 L 159.22 182.49",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 5.55,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Eastern cloud",
+          "d": "M 302.41 161.4 Q 311.29 150.3 324.61 158.07 Q 335.71 142.53 347.92 156.96 L 354.58 161.4 Z",
+          "fill": "#FFFFFF",
+          "stroke": "#FFFFFF",
+          "sw": 3.33,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Coastal cloud",
+          "d": "M 179.2 185.82 Q 189.19 171.39 199.18 178.05 Q 209.17 168.06 219.16 184.71 L 226.93 188.04 L 176.98 188.04 Z",
+          "fill": "#FFFFFF",
+          "stroke": "#FFFFFF",
+          "sw": 2.22,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cloud trail",
+          "d": "M 212.5 195.81 L 234.7 195.81 M 309.07 169.17 L 327.94 169.17",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 3.33,
+          "dash": false
+        },
+        {
+          "type": "ellipse",
+          "name": "Planet edge",
+          "x": 142.57,
+          "y": 102.57,
+          "w": 250.86,
+          "h": 250.86,
+          "fill": "none",
+          "stroke": "#18363E",
+          "sw": 4.22
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Trajectory",
+      "children": [
+        {
+          "type": "path",
+          "name": "Paper clearance",
+          "d": "M 153.67 179.16 C -39.47 257.97 -1.73 367.86 240.25 303.48 C 437.83 251.31 614.32 54.84 362.35 144.75",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 17.76,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Orbit",
+          "d": "M 153.67 179.16 C -39.47 257.97 -1.73 367.86 240.25 303.48 C 437.83 251.31 614.32 54.84 362.35 144.75",
+          "fill": "none",
+          "stroke": "#215CA0",
+          "sw": 8.88,
+          "dash": false
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Satellite",
+      "children": [
+        {
+          "type": "path",
+          "name": "Truss",
+          "d": "M 377.83 125.42 L 516.28 79.54 L 518.32 85.7 L 379.87 131.58 Z",
+          "fill": "#B8D9D4",
+          "stroke": "#18363E",
+          "sw": 2.59,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Solar panel",
+          "d": "M 417.34 95.26 L 365.81 112.33 L 377.28 146.95 L 428.81 129.87 Z",
+          "fill": "#397FB3",
+          "stroke": "#18363E",
+          "sw": 2.84,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Reflected light",
+          "d": "M 417.85 96.79 L 395.55 104.19 L 419.84 131.13 L 428.3 128.33 Z",
+          "fill": "#6BAFDD",
+          "stroke": "none",
+          "sw": 2.43,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cell seam",
+          "d": "M 404.97 101.06 L 415.42 132.6",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 1.34,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cell seam",
+          "d": "M 392.09 105.33 L 402.54 136.87",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 1.34,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cell seam",
+          "d": "M 379.2 109.6 L 389.65 141.14",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 1.34,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cell row",
+          "d": "M 421.67 113.46 L 373.21 129.51",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 1.34,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Solar panel",
+          "d": "M 466.57 78.94 L 518.1 61.86 L 529.58 96.48 L 478.04 113.56 Z",
+          "fill": "#397FB3",
+          "stroke": "#18363E",
+          "sw": 2.84,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Reflected light",
+          "d": "M 467.08 80.48 L 489.39 73.09 L 485.99 109.21 L 477.53 112.02 Z",
+          "fill": "#6BAFDD",
+          "stroke": "none",
+          "sw": 2.43,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cell seam",
+          "d": "M 479.96 76.21 L 490.41 107.75",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 1.34,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cell seam",
+          "d": "M 492.85 71.94 L 503.3 103.48",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 1.34,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cell seam",
+          "d": "M 505.73 67.67 L 516.18 99.21",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 1.34,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Cell row",
+          "d": "M 473.97 96.12 L 522.43 80.07",
+          "fill": "none",
+          "stroke": "#FFFFFF",
+          "sw": 1.34,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Instrument case",
+          "d": "M 423.76 91.42 L 446.83 83.78 L 461.94 88.16 L 472.39 119.69 L 447.01 128.11 L 434.46 123.73 Z",
+          "fill": "#FFBC39",
+          "stroke": "#18363E",
+          "sw": 2.84,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Lit face",
+          "d": "M 424.78 91.94 L 447.09 84.55 L 461.17 88.41 L 437.33 96.32 Z",
+          "fill": "#FFE8AC",
+          "stroke": "#18363E",
+          "sw": 2.03,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Side face",
+          "d": "M 425.04 92.71 L 437.33 96.32 L 447.52 127.08 L 435.23 123.47 Z",
+          "fill": "#F67E38",
+          "stroke": "#18363E",
+          "sw": 2.03,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Antenna",
+          "d": "M 446.32 84.8 L 440.2 66.34 M 452.65 127.09 L 449.81 141.69",
+          "fill": "none",
+          "stroke": "#18363E",
+          "sw": 3.24,
+          "dash": false
+        },
+        {
+          "type": "ellipse",
+          "name": "Beacon",
+          "x": 436.1485,
+          "y": 62.288500000000006,
+          "w": 8.103,
+          "h": 8.103,
+          "fill": "#ED7452",
+          "stroke": "#18363E",
+          "sw": 2.11
+        },
+        {
+          "type": "ellipse",
+          "name": "Lens",
+          "x": 447.99760000000003,
+          "y": 100.3676,
+          "w": 12.9648,
+          "h": 12.9648,
+          "fill": "#FFFFFF",
+          "stroke": "#18363E",
+          "sw": 2.27
+        },
+        {
+          "type": "ellipse",
+          "name": "Lens glass",
+          "x": 451.2388,
+          "y": 103.60879999999999,
+          "w": 6.4824,
+          "h": 6.4824,
+          "fill": "#215CA0",
+          "stroke": "none",
+          "sw": 1.62
+        },
+        {
+          "type": "path",
+          "name": "Dish",
+          "d": "M 429.82 138.07 Q 440.88 117.33 461.33 142.99 Q 449.54 146.05 429.82 138.07 Z",
+          "fill": "#FFFFFF",
+          "stroke": "#18363E",
+          "sw": 2.43,
+          "dash": false
+        },
+        {
+          "type": "path",
+          "name": "Feed arm",
+          "d": "M 444.68 141.68 L 442.1 151.93",
+          "fill": "none",
+          "stroke": "#18363E",
+          "sw": 2.43,
+          "dash": false
+        },
+        {
+          "type": "ellipse",
+          "name": "Feed",
+          "x": 439.50704,
+          "y": 149.33704,
+          "w": 5.18592,
+          "h": 5.18592,
+          "fill": "#FFBC39",
+          "stroke": "#18363E",
+          "sw": 1.46
+        },
+        {
+          "type": "path",
+          "name": "Radio waves",
+          "d": "M 433.13 153.19 Q 437.48 158.58 443.37 158.34 M 428 158.31 Q 434.65 165.5 443.87 165",
+          "fill": "none",
+          "stroke": "#087664",
+          "sw": 3.08,
+          "dash": false
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Caption",
+      "children": [
+        {
+          "type": "text",
+          "name": "Label",
+          "x": 105,
+          "y": 375,
+          "w": 350,
+          "h": 36.6,
+          "text": "Earth orbit",
+          "size": 30,
+          "fill": "#18363E",
+          "bold": true,
+          "align": "center"
+        }
+      ]
+    }
+  ],
+  "font": "Chalkboard SE"
+}

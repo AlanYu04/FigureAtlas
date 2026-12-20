@@ -17,7 +17,7 @@ node -e "const t=require('./template.js'); console.log(JSON.stringify(t.fromDesi
 node --test tests/figma.test.js
 ```
 
-输入为 [scene.js](../scene.js) 的 v1 场景或场景数组。智能体执行报告请先取其中的 `scene` 字段。图层使用画布绝对坐标，路径可以含 M、L、Q、C、Z。每批最多 30 张、10,000 层，单张最多 3,500 层。文件选择器限制 8 MB。字体优先 Arial，无法加载时尝试 Inter。字体替换可能导致字宽变化。单元测试使用模拟 Figma API 验证结构和错误恢复，不涵盖桌面字体渲染。
+输入为 [scene.js](../scene.js) 的 v1 场景或场景数组。智能体执行报告请先取其中的 `scene` 字段。图层使用画布绝对坐标，路径可以含 M、L、Q、C、Z。每批最多 30 张、10,000 层，单张最多 3,500 层。文件选择器限制 8 MB。图稿指定 Georgia 或 Chalkboard SE 时会优先加载它。默认字体为 Arial，无法加载时尝试 Inter。字体替换可能导致字宽变化。单元测试使用模拟 Figma API 验证结构和错误恢复，不涵盖桌面字体渲染。
 
 插件没有联网权限。Figma 本身可能会同步设计文件，请自行决定哪些内容可以导入。有开发 ID 时，场景中的 `notices` 会存为画框的插件数据。若宿主允许无 ID 运行，插件只在本次会话内记住新建的文字层，许可说明保留在源 JSON 中。原生图层始终可以直接修改。在 Figma 外分享作品时另附相应的 [素材许可](../licenses/)，不要假设导出文件包含插件数据。插件修改不会自动写回原 JSON。
 

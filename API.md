@@ -2,6 +2,14 @@
 
 0.6 提供 Node.js 22 模块、命令行和浏览器接口，本地绘制和筛选共用 [api.js](api.js)，无需服务端和模型密钥。只有主动调用联网检索或模型规划时需要外部服务。公开项目包不含任何人的快筛结果。
 
+## 改一层并导出一组文件
+
+[命令示例](AGENT_GUIDE.md#在对话中协作) · [可编辑示例](samples/orbit.json)
+
+- `node tools/edit.js 文件 图层名 属性 值` 输出修改后的 v1 场景 JSON。颜色使用六位十六进制。未命中唯一对象时返回非零状态。
+- `node tools/deliver.js 文件 新目录` 接受单张场景、含 scene 的报告、plan 或模板。文件名为 `-` 时读标准输入。生成 SVG、PPTX、场景 JSON 和评审报告，已有目录不会被覆盖。
+- `node tools/orbit.js hero | node tools/deliver.js - cover` 重建局部改色图。首页星环横幅由 `node tools/plate.js` 生成场景 JSON。
+
 ## 绘制、评审与交付
 
 [文字规划、模型配置和图层协议](AGENT_GUIDE.md) · [在线论文检索](PAPERS.md) · [导入 Figma](figma/README.md)

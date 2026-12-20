@@ -72,13 +72,38 @@
   }
   function apply(scene,index){
     if(!Number.isInteger(index)||index<0||index>=names.length)throw Error('未知配色');
+    return index?recolor(scene,palettes[index]):structuredClone(S.validate(scene));
+  }
+  // Keep the hue of a selected reference while fitting its range to each role.
+  // Reserve two contrasting hues for annotations and a lighter highlight.
+  const hex=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
+  function personal(colors){
+    const candidates=colors.filter(hex).map(rgb).filter(c=>Math.max(...c)-Math.min(...c)>=22);
+    if(!candidates.length)return null;
+    function scale(c,lo,hi){
+      const min=Math.min(...c),span=Math.max(...c)-min;
+      return '#'+c.map(v=>Math.round(lo+(hi-lo)*(v-min)/span).toString(16).padStart(2,'0')).join('').toUpperCase();
+    }
+    // Prefer chromatic accents to very faint backgrounds of equal hue.
+    function select(match,fallback){
+      const hits=candidates.filter(match);
+      return hits.find(c=>Math.max(...c)-Math.min(...c)>=65)||hits[0]||rgb(fallback);
+    }
+    const cool=select(([r,g,b])=>Math.max(g,b)>r+12,'#007568');
+    const warm=select(([r,g,b])=>r>=Math.max(g,b)-12,'#D94732');
+    const secondary=cool[1]>=cool[2]?'#4256B4':'#16877C';
+    return [scale(cool,21,57),scale(cool,24,147),scale(warm,48,212),
+      scale(warm,123,250),secondary,scale(warm,24,131),scale(cool,14,96)];
+  }
+  function recolor(scene,palette){
+    if(!Array.isArray(palette)||palette.length!==7||!palette.every(hex))throw Error('无效的配色');
     const next=structuredClone(S.validate(scene));
-    if(index)S.walk(next.nodes,node=>{
+    S.walk(next.nodes,node=>{
       for(const key of ['fill','stroke']){
-        if(node[key]&&node[key]!=='none')node[key]=paint(node[key],palettes[index],node.type==='text');
+        if(node[key]&&node[key]!=='none')node[key]=paint(node[key],palette,node.type==='text');
       }
     });
-    if(index)chartColors(next.nodes,palettes[index]);
+    chartColors(next.nodes,palette);
     return S.validate(next);
   }
 
@@ -115,6 +140,6 @@
     return S.validate(next);
   }
 
-  globalThis.AtlasVariants={names,swatches,apply,move};
+  globalThis.AtlasVariants={names,swatches,apply,move,personal,recolor};
   if(typeof module!=='undefined')module.exports=globalThis.AtlasVariants;
 })();

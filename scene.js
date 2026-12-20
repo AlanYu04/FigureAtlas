@@ -13,7 +13,8 @@
     const check=(ok,item)=>{if(!ok)throw Error('无效的图层数据 · '+item);};
     check(scene?.version===1 && str(scene.name,160)&&[scene.width,scene.height].every(x=>finite(x)&&x>=16),'canvas');
     const allowed=(obj,keys)=>Object.keys(obj).every(key=>keys.includes(key));
-    check(allowed(scene,['version','name','width','height','nodes','notices']),'scene keys');
+    check(allowed(scene,['version','name','width','height','nodes','notices','font']),'scene keys');
+    check([undefined,'Arial','Chalkboard SE','Georgia'].includes(scene.font),'font');
     if(scene.notices!==undefined)check(Array.isArray(scene.notices)&&scene.notices.length<=64&&
       scene.notices.every(v=>typeof v==='string'&&v.length<=40000&&v.isWellFormed()&&
         !/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/.test(v)),'notices');
@@ -65,7 +66,7 @@
         (k===0?'start':k===1?'end':'middle')+'" font-weight="'+(n.bold?700:400)+'" font-size="'+n.size+'">'+esc(n.text)+'</text>';
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" width="'+scene.width+'" height="'+scene.height+'" viewBox="0 0 '+scene.width+' '+scene.height+
-      '" font-family="Arial, Helvetica, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round"><title>'+esc(scene.name)+'</title>'+
+      '" font-family="'+(scene.font==='Georgia'?'Georgia, Times New Roman, serif':(scene.font==='Chalkboard SE'?'Chalkboard SE, ':'')+'Arial, Helvetica, PingFang SC, sans-serif')+'" stroke-linecap="round" stroke-linejoin="round"><title>'+esc(scene.name)+'</title>'+
       (Array.isArray(scene.notices)?'<metadata>'+esc(scene.notices.join('\n'))+'</metadata>':'')+scene.nodes.map(render).join('')+'</svg>';
   }
   function canvas(name,width=1600,height=900){

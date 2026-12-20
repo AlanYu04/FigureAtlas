@@ -2,6 +2,24 @@
 
 一张图有两种起点。已经有构图计划时运行 `team`。只有一个文字任务时，可以让自己的绘图智能体写计划，或者在本机配置兼容 Chat Completions 的地址后运行 `direct`。
 
+## 在对话中协作
+
+让能读写项目的智能体按下面的顺序操作。已有分层稿时直接从修改步骤开始。
+
+1. **看材料。** 只读取作者指定的内容和参考范围。先用一句话说明图要让读者看懂的关系，核对必须保留的词句、尺寸和数据。不要把作者没有指定的项目名、数据或偏好放进公开例子。
+2. **构图。** 需要比较时，提供结构有区别的候选，例如共享输入后分流，或总览配一个放大的局部。先确定阅读顺序再试配色。作者已经选定结构时保留它。
+3. **绘制。** 参考 [场景结构](#场景结构)，用 `scene.js` 创建具名分组和可编辑文字。可参照 [轨道画法](tools/orbit.js)。分别命名需要单独改动的对象，隐藏的整图底图无法替代图层。用 `node tools/deliver.js draft.json draft-v1` 交付到新目录。
+4. **局部修改。** 读上一轮 `figure.scene.json`，确定唯一的目标名。修改一个属性后核对结构差异。未获许可时不动其他内容。单张扁平截图需要重新绘制，不能直接套用图层命令。
+5. **交付。** 查看 SVG 在目标尺寸下的实际效果，检查字宽、遮挡和箭头指向。给作者前后预览、可编辑文件及未解决的问题。保留旧版本，作者确认前不将试稿记为个人偏好。
+
+```sh
+node tools/deliver.js samples/orbit.json original
+node tools/edit.js original/figure.scene.json Orbit stroke '#E65D24' | node tools/deliver.js - orange
+node tools/edit.js orange/figure.scene.json Label text 'Orbit around Earth' | node tools/deliver.js - relabeled
+```
+
+局部操作接受唯一图层的 `fill`、`stroke` 或 `text`。同名、缺少属性或目标是分组时会停止。交付工具会原样保留画稿并生成检查报告。它没有调用云模型。对于不可信的文字、图层名和文件名，用参数数组调用子进程，避免拼接 shell 脚本。
+
 ## 从已有图层开始
 
 打开 [机器人示例](samples/recall.json) 或 [绘图流程示例](samples/orchestra.json)。每份文件的 `brief` 是文字任务，`plan.scene` 是已经画好的对象。重放计划不请求模型。也可传入 `{"design": ...}` 使用[模板](LAYOUTS.md)。
@@ -45,7 +63,7 @@ team.run(task, {
 
 ## 场景结构
 
-画布使用像素，原点位于左上角，所有子组内坐标仍相对画布。顶层为 `{version: 1, name, width, height, nodes}`，可另带素材许可字符串数组 `notices`。图层按绘制顺序排列，均含 `type` 和 `name`。
+画布使用像素，原点位于左上角，所有子组内坐标仍相对画布。顶层为 `{version: 1, name, width, height, nodes}`，可选字体字段 `font` 支持 `Arial`、`Georgia` 或 `Chalkboard SE`。还可附上素材许可字符串数组 `notices`。图层按绘制顺序排列，均含 `type` 和 `name`。
 
 | 类型 | 字段 |
 | --- | --- |
@@ -55,3 +73,15 @@ team.run(task, {
 | path | d 为绝对坐标路径，逐段写 M、L、C、Q 或 Z。可选 dash |
 
 填充 fill、描边 stroke 使用六位十六进制色值或 none。sw 为描边宽度。不要嵌入原始 SVG 或位图。参考 [scene.js](scene.js)、[Figma 导入](figma/README.md) 和 [PPTX 导出](pptx.js)。
+
+## 导出示例作品
+
+在仓库根目录执行下列命令，使用 Node.js 22，无需安装 npm 包。请使用尚未创建的目录。
+
+```sh
+node tools/export-figures.js examples-out
+node tools/plate.js | node tools/deliver.js - atlas-cover
+node tools/orbit.js hero | node tools/deliver.js - edit-demo
+```
+
+第一条命令生成四张作品，航海题材的两张是 `03-Navigation` 和 `04-Map`。后两条命令分别重建首页星环横幅和轨道改色图。预览使用 Georgia 和 Chalkboard SE，缺少字体时请复核文字位置。所有图形均由本地代码生成，示例不需要模型服务或参考图。

@@ -18,10 +18,11 @@
 #sc-tabs button[aria-pressed=true]{background:#d7eee7}
 @media(max-width:1120px){.mast .wide{flex-wrap:wrap}.mast nav{gap:9px;flex-wrap:wrap}}
 @media(max-width:840px){.sc-work{grid-template-columns:1fr;gap:10px}.sc-side{padding:15px}.sc-toolbar{gap:14px}.mast nav button{padding:10px 4px}#sc-tabs{gap:3px}}
-.sc-paintbox,#sc-palettes,#sc-palettes button,.sc-chips{display:flex;gap:8px;align-items:center}
+.sc-paintbox,#sc-palettes,#sc-palettes button,#sc-mine:not([hidden]),#sc-mine button,.sc-chips{display:flex;gap:8px;align-items:center}
 .sc-paintbox{margin-top:14px;justify-content:space-between;color:var(--sub);font-size:13px;flex-wrap:wrap}
-#sc-palettes{flex-wrap:wrap}
-#sc-palettes button{padding:6px 10px;font-size:13px}
+#sc-palettes,#sc-mine{flex-wrap:wrap}
+#sc-mine{margin-top:8px;color:var(--sub);font-size:13px}
+#sc-palettes button,#sc-mine button{padding:6px 10px;font-size:13px}
 .sc-chips{gap:0}
 .sc-chips i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px white}
 .sc-chips i+i{margin-left:-3px}

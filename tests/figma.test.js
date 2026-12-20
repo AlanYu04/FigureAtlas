@@ -52,6 +52,8 @@ function sandbox(options={}){
   const figma={pluginId:options.denyData?undefined:'test-only',currentPage:page,showUI(){},commitUndo(){undos++;},
     ui:{postMessage(v){replies.push(v);}},viewport:{center:{x:0,y:0},scrollAndZoomIntoView(){}},
     async loadFontAsync(font){
+      if(options.noGeorgia && font.family==='Georgia')throw Error('No Georgia');
+      if(options.noChalk && font.family==='Chalkboard SE')throw Error('No Chalkboard');
       if(options.noArial && font.family==='Arial')throw Error('No Arial');
       loaded.push(font);
       if(options.onLoad)options.onLoad();
@@ -157,4 +159,31 @@ test('ID-less development can still import paths and edit its own new labels',as
   assert.equal((await f.send('edit',{text:'Draft'})).ok,true);
   f.page.selection=[{id:'different',type:'TEXT',getPluginData(){throw Error('Missing ID');}}];
   assert.equal((await f.send('edit',{text:'X'})).ok,false);
+});
+
+test('Figma prioritizes individual scene fonts then falls back to Arial and Inter',async()=>{
+  const chalk={...example(),font:'Chalkboard SE'};
+  const plain={...example(),font:'Arial'};
+  for(const [options,expected] of [[{},'Chalkboard SE'],[{noChalk:true},'Arial'],[{noChalk:true,noArial:true},'Inter']]){
+    const f=sandbox(options);
+    const imported=await f.importFile([chalk,plain,example()]);
+    assert.equal(imported.ok,true);
+    assert.equal(imported.message.includes('替代字体'),!!options.noChalk);
+    const labels=f.page.children.map(frame=>frame.children[0].children[1].children[0]);
+    assert.deepEqual(labels.map(n=>n.fontName.family),[expected,options.noArial?'Inter':'Arial',options.noArial?'Inter':'Arial']);
+    assert.ok(labels.every(n=>n.fontName.style==='Bold'));
+  }
+  const f=sandbox();
+  assert.equal((await f.importFile([chalk,{...example(),font:'Invalid'}])).ok,false);
+  assert.equal(f.page.children.length,0);
+});
+
+test('Georgia preserves the requested face or reports the actual fallback',async()=>{
+  for(const [opts,expected] of [[{},'Georgia'],[{noGeorgia:true},'Arial'],[{noGeorgia:true,noArial:true},'Inter']]){
+    const f=sandbox(opts);
+    const result=await f.importFile({...example(),font:'Georgia'});
+    assert.equal(result.ok,true);
+    assert.equal(result.message.includes('替代字体'),expected!=='Georgia');
+    assert.equal(f.page.children[0].children[0].children[1].children[0].fontName.family,expected);
+  }
 });

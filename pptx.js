@@ -75,17 +75,18 @@
     const guide=preset==='roundRect'?`<a:gd name="adj" fmla="val ${radius}"/>`:'';
     return {box,geom:`<a:prstGeom prst="${preset}"><a:avLst>${guide}</a:avLst></a:prstGeom>`};
   }
-  function textBody({align='left', size, bold, fill='none', text}) {
+  function textBody({align='left', size, bold, fill='none', text}, font='Arial') {
     const alignments={left:'l',center:'ctr',right:'r'};
     check(Object.hasOwn(alignments,align) && typeof align==='string' && finite(size) && size>=1.34 && size<=1600,'字号或对齐方式');
     const attrs=`sz="${Math.round(size*75)}" b="${bold?1:0}"`;
     return '<p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:noAutofit/></a:bodyPr>'+
       `<a:lstStyle/><a:p><a:pPr algn="${alignments[align]}"/><a:r><a:rPr ${attrs}>${color(fill)}`+
-      `<a:latin typeface="Arial"/><a:ea typeface="Microsoft YaHei"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`+
+      `<a:latin typeface="${font}"/><a:ea typeface="Microsoft YaHei"/></a:rPr><a:t>${escape(text)}</a:t></a:r>`+
       `<a:endParaRPr ${attrs}/></a:p></p:txBody>`;
   }
   const nvGroup=attrs=>`<p:nvGrpSpPr><p:cNvPr ${attrs}/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>`;
   function slide(scene, budget) {
+    check([undefined,'Arial','Chalkboard SE','Georgia'].includes(scene.font),'场景字体');
     let id=1;
     function shape(node,depth) {
       check(node && depth<=32 && --budget.nodes>=0,'图层深度或数量');
@@ -105,7 +106,7 @@
       const stroke=`<a:ln w="${emu(sw)}" cap="rnd">${color(sw && !text?node.stroke:'none')}`+
         `<a:prstDash val="${node.dash?'dash':'solid'}"/><a:round/></a:ln>`;
       const markup=`<p:sp><p:nvSpPr><p:cNvPr ${attrs}/><p:cNvSpPr${text?' txBox="1"':''}/><p:nvPr/></p:nvSpPr>`+
-        `<p:spPr>${transform(box)}${geom}${color(text?'none':node.fill)}${stroke}</p:spPr>${text?textBody(node):''}</p:sp>`;
+        `<p:spPr>${transform(box)}${geom}${color(text?'none':node.fill)}${stroke}</p:spPr>${text?textBody(node,scene.font):''}</p:sp>`;
       return {box,markup};
     }
     const content=scene.nodes.map(n=>shape(n,0).markup).join('');

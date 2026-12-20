@@ -53,6 +53,9 @@ function parse(json) {
   for (const scene of scenes) {
     check(scene && scene.version===1 && clean(scene.name,160) &&
       [scene.width,scene.height].every(n=>numeric(n) && n>=16),'请使用 v1 场景，检查名称和画布尺寸。');
+    check([undefined,'Arial','Chalkboard SE','Georgia'].includes(scene.font),'场景字体须为 Arial、Georgia 或 Chalkboard SE。');
+    const family=scene.font||'Arial';
+    if(!fonts[family])fonts[family]={};
     if(scene.notices!==undefined) {
       check(Array.isArray(scene.notices) && scene.notices.every(s=>typeof s==='string') &&
         JSON.stringify(scene.notices).length<=30000,'许可说明过长或格式无效。');
@@ -76,7 +79,7 @@ function parse(json) {
         if(n.type==='text') {
           check(clean(n.text,600) && numeric(n.size) && n.size>=1 && n.size<500 &&
             [undefined,'left','center','right'].includes(n.align),'文本、字号或对齐方式无效。');
-          fonts[n.bold?'Bold':'Regular']=null;
+          fonts[family][n.bold?'Bold':'Regular']=null;
         }
       }
     }
@@ -85,8 +88,9 @@ function parse(json) {
   return {scenes,fonts,total};
 }
 
-async function fontFor(style) {
-  for (const family of ['Arial','Inter']) {
+async function fontFor(preferred,style) {
+  const families=preferred==='Arial'?['Arial','Inter']:[preferred,'Arial','Inter'];
+  for (const family of families) {
     const font={family,style};
     try { await figma.loadFontAsync(font); return font; }
     catch (err) { /* Try the next locally available family. */ }
@@ -149,7 +153,9 @@ function draw(frame,n,fonts) {
 async function importScenes(json) {
   const {scenes,fonts,total}=parse(json);
   const page=figma.currentPage;
-  for(const style of Object.keys(fonts)) fonts[style]=await fontFor(style);
+  for(const family of Object.keys(fonts)){
+    for(const style of Object.keys(fonts[family]))fonts[family][style]=await fontFor(family,style);
+  }
   check(page.id===figma.currentPage.id,'页面已切换，请重新导入。');
   const center=figma.viewport.center;
   let x=center.x-scenes[0].width/2;
@@ -169,7 +175,7 @@ async function importScenes(json) {
       frame.clipsContent=false;
       frame.fills=[];
       if(figma.pluginId && scene.notices)frame.setPluginData('notices',JSON.stringify(scene.notices));
-      for(const node of scene.nodes)draw(frame,node,fonts);
+      for(const node of scene.nodes)draw(frame,node,fonts[scene.font||'Arial']);
       x+=scene.width+96;
     }
     page.selection=frames;
@@ -180,8 +186,8 @@ async function importScenes(json) {
     page.selection=previous;
     throw Error('导入未完成，已清理本次新建的画框。请检查图形和字体。');
   }
-  const fallback=Object.keys(fonts).some(style=>fonts[style].family==='Inter');
-  return '已新建 '+frames.length+' 个画框、'+total+' 个图层。'+(fallback?'部分文字采用了 Inter，请复核字宽。':'')+
+  const fallback=Object.keys(fonts).some(family=>Object.keys(fonts[family]).some(style=>fonts[family][style].family!==family));
+  return '已新建 '+frames.length+' 个画框、'+total+' 个图层。'+(fallback?'部分文字采用了替代字体，请复核字宽。':'')+
     (figma.pluginId?'':'当前没有开发 ID，插件只记住本轮文字层。请单独保留许可说明。');
 }
 

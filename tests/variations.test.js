@@ -116,3 +116,23 @@ test('four chart categories remain distinct and match bars, split series and ful
     }
   }
 });
+
+test('hand-picked colors drive the whole scene without changing data, text or the original',()=>{
+  for(const colors of [['#e5effc','#137bcc','#e58355'],['#f7cccc','#daf5e0'],['#aa1502'],['#40ffff','#ff99ff']]){
+    const palette=V.personal(colors);
+    assert.equal(new Set(palette.slice(1,5)).size,4);
+    for(const base of scenes){
+      const before=JSON.stringify(base);
+      const changed=V.recolor(base,palette);
+      assert.equal(geometry(changed),geometry(base));
+      assert.notEqual(S.svg(changed),S.svg(base));
+      assert.deepEqual(Team.reviews(changed).contrast,[]);
+      assert.equal(JSON.stringify(base),before);
+    }
+  }
+  assert.notDeepEqual(V.personal(['#4210CC']),V.personal(['#35E9AB']));
+  assert.notDeepEqual(V.personal(['#ffff00']),V.personal(['#ff00ff']));
+  assert.equal(V.personal(['#ffffff','#CCCCCC']),null);
+  assert.equal(V.personal(['not a color']),null);
+  assert.throws(()=>V.recolor(scenes[0],['#AA0000']));
+});

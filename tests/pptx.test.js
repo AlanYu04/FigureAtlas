@@ -70,3 +70,27 @@ test('PowerPoint rejects unsupported content or inconsistent canvas sizes',()=>{
       {type:'rect',x:0,y:0,w:-5,h:1}, {type:'ellipse',x:0,y:0,w:5,h:5,fill:'#fff"'}]
       .map(node=>({...scene,nodes:[{name:'Example',...node}]}))]) assert.throws(()=>encode(input));
 });
+
+test('optional scene font is allowlisted and isolated to each slide and SVG',()=>{
+  const S=require('../scene.js');
+  const chalk={...scene,font:'Chalkboard SE'};
+  const arial={...scene,font:'Arial'};
+  assert.equal(S.svg(scene),S.svg(arial));
+  assert.match(S.svg(chalk),/font-family="Chalkboard SE, Arial, Helvetica, PingFang SC, sans-serif"/);
+  assert.deepEqual(encode(scene),encode(arial));
+  const slides=unpack(encode([scene,chalk,arial]));
+  assert.match(slides['ppt/slides/slide2.xml'],/<a:latin typeface="Chalkboard SE"\/>/);
+  assert.match(slides['ppt/slides/slide1.xml'],/<a:latin typeface="Arial"\/>/);
+  assert.equal(slides['ppt/slides/slide1.xml'],slides['ppt/slides/slide3.xml']);
+  for(const font of [null,{},'Inter','Arial" bad="x']){
+    assert.throws(()=>S.svg({...scene,font}));
+    assert.throws(()=>encode({...scene,font}));
+  }
+});
+
+test('Georgia uses serif SVG fallbacks and native PowerPoint text',()=>{
+  const serif={...scene,font:'Georgia'};
+  const svg=require('../scene.js').svg(serif);
+  assert.match(svg,/font-family="Georgia, Times New Roman, serif"/);
+  assert.match(unpack(encode(serif))['ppt/slides/slide1.xml'],/<a:latin typeface="Georgia"\/>/);
+});
