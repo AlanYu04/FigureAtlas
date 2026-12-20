@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 'use strict';
 const fs=require('node:fs');
-require('./vectors.js');
-require('./design.js');
-require('./preference.js');
-const api=require('./api.js');
+require('./src/vectors.js');
+require('./src/design.js');
+require('./src/preference.js');
+const api=require('./src/api.js');
 module.exports=api;
 if(require.main===module){
   (async()=>{
@@ -30,16 +30,16 @@ if(require.main===module){
         }finally{if(file!=='-')fs.closeSync(fd);}
       }
       let result;
-      if(action==='papers')result=await require('./papers').search(request);
-      else if(action==='team')result=await require('./team').run(request);
-      else if(action==='direct')result=await require('./director').direct(request);
+      if(action==='papers')result=await require('./src/papers').search(request);
+      else if(action==='team')result=await require('./src/team').run(request);
+      else if(action==='direct')result=await require('./src/director').direct(request);
       else if(['figma','svg','pptx'].includes(action)){
-        const S=require('./scene');
+        const S=require('./src/scene');
         const scene=value=>value?.nodes?S.validate(value):value?.scene?S.validate(value.scene):
-          value?.plan?require('./team').execute(value.plan):require('./template').fromDesign(value?.design||value);
+          value?.plan?require('./src/team').execute(value.plan):require('./src/template').fromDesign(value?.design||value);
         const list=Array.isArray(request)?request.map(scene):[scene(request)];
         if(!list.length)throw Error('没有可导出的图稿');
-        if(action==='pptx'){process.stdout.write(require('./pptx').encode(list));return;}
+        if(action==='pptx'){process.stdout.write(require('./src/pptx').encode(list));return;}
         if(action==='svg'&&list.length!==1)throw Error('SVG 每次导出一张');
         result=action==='svg'?S.svg(list[0]):list.length===1?list[0]:list;
       }else result=api.run(action==='run'?request:{...request,action});

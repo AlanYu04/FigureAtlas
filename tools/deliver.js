@@ -2,7 +2,7 @@
 'use strict';
 // Package one supplied drawing locally. Review only, without automated repairs.
 const fs=require('node:fs'),path=require('node:path');
-const team=require('../team'),S=require('../scene'),P=require('../pptx');
+const team=require('../src/team'),S=require('../src/scene'),P=require('../src/pptx');
 
 async function readInput(file){
   const chunks=[];

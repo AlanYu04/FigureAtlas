@@ -2,7 +2,7 @@
 'use strict';
 // Produce editable vector masters from the same plans used by the offline gallery.
 const fs=require('node:fs'),path=require('node:path');
-const team=require('../team'),S=require('../scene'),P=require('../pptx');
+const team=require('../src/team'),S=require('../src/scene'),P=require('../src/pptx');
 const tasks=[['01-FigureAtlas',require('../samples/orchestra.json')],['02-Recall',require('../samples/recall.json')],
   ['03-Navigation',team.examples[0]],['04-Map',team.examples[1]]];
 function pad(scene){

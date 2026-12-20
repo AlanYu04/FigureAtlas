@@ -4,8 +4,8 @@ const assert=require('node:assert/strict');
 const cp=require('node:child_process');
 const path=require('node:path');
 const api=require('../atlas.js');
-require('../csv.js');
-require('../visual.js');
+require('../src/csv.js');
+require('../src/visual.js');
 const {run}=api;
 const cli=(action,input)=>cp.spawnSync(process.execPath,[path.join(__dirname,'../atlas.js'),action,'-'],
   {encoding:'utf8',input:JSON.stringify(input)});

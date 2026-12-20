@@ -5,7 +5,7 @@ require('./evaluate.js');
 const args = process.argv.slice(2);
 const A = globalThis.AtlasAgent;
 if (args.length > 1 || (args.length && !['--json', '--policy'].includes(args[0]))) {
-  console.error('Usage: node bench.js [--json | --policy]');
+  console.error('Usage: node src/bench.js [--json | --policy]');
   process.exitCode = 1;
 } else if (args[0] === '--policy') {
   console.log(JSON.stringify(A.exportTable(A.train())));

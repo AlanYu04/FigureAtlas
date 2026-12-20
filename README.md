@@ -1,63 +1,40 @@
-![FigureAtlas · 可编辑的科研插图](media/atlas.png)
+# FigureAtlas
 
-**在对话里画图，交付时保留可编辑的图层。** 让 Codex、Gemini 或你自己的智能体读材料、构图和改稿。你可以继续用自然语言提修改，也可以直接在 PowerPoint 或 Figma 里接手。
+**让智能体画科研插图，自己接着改。** 从文字和手选的参考风格出发，把图稿带到 PowerPoint、Figma 或矢量编辑器里。文字、路径和对象分组分别保留。
 
-[下载项目 ZIP](https://github.com/AlanYu04/FigureAtlas/archive/refs/heads/main.zip) · [智能体指南](AGENT_GUIDE.md) · [示例源稿](samples/) · [图标库](VECTORS.md) · [接口](API.md)
+[下载项目](https://github.com/AlanYu04/FigureAtlas/archive/refs/heads/main.zip) · [给智能体的指南](docs/AGENT_GUIDE.md) · [可编辑示例](docs/GALLERY.md) · [文档](docs/README.md) · [更新记录](docs/CHANGELOG.md)
 
-## 同一条船，两种讲法
+![FigureAtlas 工作流程。小熊根据需求与手选参考提出构图，松鼠分层绘制，翠鸟检查两条航线，作者接手修改。](media/figureatlas-team.png)
 
-> 一艘船第二次驶向同一个港口。先画出它为什么需要记忆，再画出它怎么用上次的地图重新规划航线。
+[下载可编辑 PowerPoint](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/coast.pptx) · [预览 SVG](samples/coast.svg) · [获取图层 JSON](samples/coast.json) · [导入 Figma](figma/README.md)
 
-| 用一张海图讲问题 | 把地图展开讲过程 |
-| :---: | :---: |
-| [![两次航行，一条航线在岛前受阻，另一条航线沿北侧绕行](media/navigation.svg)](media/navigation.svg) | [![从局部观测到地图图层，再到新的航线](media/route.svg)](media/route.svg) |
+<sub>上图是 AI 绘制的流程插画。右侧海图另用 FigureAtlas 分层重绘，船、岛、灯塔和航线可分别编辑。</sub>
 
-左图让读者跟着船走，右图把视线移到船保存的信息上。两幅图共用角色和配色，构图各自服务于要讲的内容。[导出这两张图的分层源文件](AGENT_GUIDE.md#导出示例作品)
+## 试着只改一条航线
 
-## 只改指定的图层
+把项目目录交给 Codex、Gemini 或其他能读写文件的智能体，发出这条指令。
 
-[![只把蓝色轨道改成橙色，地球和卫星保持原样](media/figureatlas.png)](media/orbit.mp4?raw=true)
+> 先读 docs/AGENT_GUIDE.md。打开 samples/coast.json，把上方航线和它的箭头换成紫色 #7650B2，保留虚线和位置。其他对象原样保留。给我修改前后的 SVG、可编辑 PPTX 和 Figma 导入文件。
 
-[看 10 秒分层动画](media/orbit.mp4?raw=true) · [原始图层](samples/orbit.json)
-
-在能读写这个项目的对话里，试试下面这句话。
-
-> 读 AGENT_GUIDE.md。打开 samples/orbit.json，给我保留原稿。只把 Orbit 这条轨道改成橙色 #E65D24，其他对象都别动。把修改前后的图放在一起给我看，附上可编辑 PPTX、SVG 和 Figma 图层文件。
-
-你也可以让它从自己的材料开始。
-
-> 先读我指定的段落。给我两种构图，一种共用输入后分成两条路径，另一种把最重要的局部放大。先看黑白稿，布局定了再试配色。给每组对象起个我能认出来的名字，保留文字可编辑。
-
-已有智能体时，无需额外开网页、安装 Skydive 或再配模型密钥。要让项目直接向模型服务发起规划和分工评审，见 [模型配置](AGENT_GUIDE.md#从纯文字开始)。
-
-## 在本机复现上面的改图
-
-在项目根目录用 Node.js 22 执行。无需安装 npm 包，两个输出目录都应为新目录。
+也可以在项目根目录用 Node.js 22 直接完成。已有图稿可离线编辑和导出，无需 Skydive、模型密钥或安装 npm 依赖。
 
 ```sh
-node tools/deliver.js samples/orbit.json original
-node tools/edit.js original/figure.scene.json Orbit stroke '#E65D24' | node tools/deliver.js - orange
+node tools/deliver.js samples/coast.json original
+node tools/edit.js original/figure.scene.json 'Upper route' stroke '#7650B2' | \
+  node tools/edit.js - 'North arrowhead' fill '#7650B2' | \
+  node tools/deliver.js - revised
 ```
 
-对照两个目录里的 `figure.svg`。两份源文件只有 `Orbit` 的描边颜色不同。[回归测试](tests/orbit.test.js)逐项核对这个差异。每个目录还包含三个文件。
+比较 `original` 和 `revised` 两个新目录。用 `figure.pptx` 修改形状和文本框，用 `figure.svg` 排版。下次改图时交给智能体 `figure.scene.json`，也可以用 Figma 插件导入。检查建议保存在 `review.json`。
 
-| 文件 | 用途 |
-| --- | --- |
-| `figure.pptx` | 在 PowerPoint 里展开分组，修改形状和文字 |
-| `figure.scene.json` | 留给下轮改稿，或用 [Figma 插件](figma/README.md) 创建原生图层 |
-| `review.json` | 查看文字框、对比度和图层检查提示，最终决定由作者做 |
+[从一段文字构思新图](docs/AGENT_GUIDE.md#从纯文字开始) · [同一任务的两种构图](docs/GALLERY.md#两种构图) · [看 10 秒分层动画](media/orbit.mp4?raw=true)
 
-## 把自己的风格带到下一张图
+## 让下一张图更像你
 
-用「快筛」按 **←** 跳过、**→** 保留。挑过自己的参考图后，导出偏好 JSON 交给智能体。它能看到常用构图、画幅、留白和代表色的摘要。只想比较颜色时，在「作品」点不同组的「我的手选」，构图保持不变。
+- **挑参考。** 打开本地 `index.html`，在「快筛」里按 ← 跳过、→ 保留。分组挑过的配色可以直接在「作品」试用，偏好 JSON 可交给智能体。[快筛与上手](docs/START.md)
+- **找素材。** 搜索火焰、雪花、小熊和机器人。[1,849 个 SVG](docs/VECTORS.md) 中有 1,767 个支持原生分层导出。[参考检索](docs/PAPERS.md) 支持 arXiv 和 Crossref。
+- **分工改稿。** 可配置模型负责规划、布局、颜色与语义评审。本地程序负责图层、导出和格式检查，作者决定哪些修改值得采用。[模型配置](docs/AGENT_GUIDE.md#从纯文字开始)
 
-- [绘图流程](samples/orchestra.svg) 展示怎样把翅形、斑纹和翅脉分开画。[记忆决策](samples/recall.svg) 展示同一场景的两条路径。
-- [1,849 个 SVG 图标](VECTORS.md) 包括火焰、雪花、机器人和小熊，其中 1,767 个支持原生分层导出。
-- [12 种模板](LAYOUTS.md) 可作为起稿的骨架。[参考检索](PAPERS.md) 支持 Crossref 和 arXiv。
-- 想用鼠标调整时，解压后双击 `index.html`。[上手指南](START.md) · [看本地编辑器操作](media/walkthrough.mp4?raw=true)。
+个人图库和手选记录默认留在本机。联网检索发送查询条件，`direct` 会向指定模型服务发送任务、必要原文、可选风格摘要和生成的图层。使用外部智能体前请确认它的文件访问范围。
 
-## 数据与许可
-
-个人图库和手选记录默认保存在本机。查论文时会发送检索条件。命令行的 `direct` 会把任务、指定原文、可选的风格摘要和生成的图层交给你配置的模型服务。使用外部智能体时，请自行确认它能读取的文件和联网范围。
-
-项目代码的许可证尚未选定。使用第三方图标时请附上[对应许可](licenses/)。
+[参与贡献](.github/CONTRIBUTING.md) · [接口](docs/API.md) · [第三方素材许可](licenses/)。项目代码许可证尚未选定。

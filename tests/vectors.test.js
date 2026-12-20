@@ -3,11 +3,11 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
-const catalog=require('../vectors.js');
+const catalog=require('../src/vectors.js');
 
 test('the offline vector catalog is equally accessible in Node and in a standalone browser',()=>{
   const ctx=vm.createContext({});
-  const script=fs.readFileSync(require.resolve('../vectors.js'),'utf8');
+  const script=fs.readFileSync(require.resolve('../src/vectors.js'),'utf8');
   assert.doesNotMatch(script,/<\/script/i);
   vm.runInContext(script,ctx);
   assert.equal(ctx.AtlasVectors.items.length,catalog.items.length);
@@ -59,7 +59,7 @@ test('research acronyms, cartoon aliases and glyph shortcuts avoid unrelated sub
 });
 
 test('native badges agree with editable template conversion for every bundled item',()=>{
-  const {fromDesign}=require('../template.js');
+  const {fromDesign}=require('../src/template.js');
   const spec=globalThis.AtlasDesign.initial();
   const ready=catalog.search('','',true);
   assert.equal(ready.length,1767);

@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const T=require('../team.js'),taste=require('../taste.js');
+const T=require('../src/team.js'),taste=require('../src/taste.js');
 const f={rows:[{id:'a',title:'private-title',colors:'#ff9876 #4794c2',layout:'对照',width:20,height:10,whitespace:.61},
   {id:'b',colors:'#112233'},{id:'c',auto:true,colors:'#00ff00'}],
   votes:[{id:'a',choice:'keep'},{id:'b',choice:'skip'}]};
@@ -52,7 +52,7 @@ test('a less frequent warm signal survives an eight-color limit',()=>{
   assert.ok(colors.includes('#dc502a'));
 });
 test('personal color does not merge pastel category marks, full rings and legends',()=>{
-  const {fromDesign}=require('../template');
+  const {fromDesign}=require('../src/template');
   const D=globalThis.AtlasDesign;
   for(const type of ['pie','bar','ring','nested']){
     const scene=fromDesign({...D.initial(),type,colors:['#aedcfa','#b2ddfc','#ffdcbc','#ffecdd'],table:'A,0,2\nB,0,1\nC,1,2\nD,0,0'});

@@ -4,11 +4,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 const emptyLibrary = '<script type="application/json" id="library-data">null</script>';
-const results = JSON.stringify(JSON.parse(read('results/personal.json'))).replaceAll('<','\\u003c');
+const results = JSON.stringify(JSON.parse(read('src/results/personal.json'))).replaceAll('<','\\u003c');
 const html = read('index.html')
-  .replace(/<link rel="stylesheet" href="([a-z]+\.css)">/g,
+  .replace(/<link rel="stylesheet" href="(src\/styles\/[a-z-]+\.css)">/g,
     (_,file) => '<style>\n' + read(file) + '</style>')
-  .replace(/<script src="([a-z]+\.js)"><\/script>/g,
+  .replace(/<script src="(src\/[a-z-]+\.js)"><\/script>/g,
     (_,file) => '<script>\n' + read(file).replace(/<\/script/gi,'<\\/script') + '</script>')
   .replace('id="personal-data">null</script>', () => 'id="personal-data">' + results + '</script>');
 if (!html.includes(emptyLibrary) || !html.includes('id="vector-data">null</script>') ||

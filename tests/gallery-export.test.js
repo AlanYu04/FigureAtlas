@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),test=require('node:test'),fs=require('node:fs');
-const T=require('../team.js'),S=require('../scene.js'),P=require('../pptx.js');
+const T=require('../src/team.js'),S=require('../src/scene.js'),P=require('../src/pptx.js');
 const {pad,tasks}=require('../tools/export-figures.js');
 test('gallery downloads share semantic layers, native objects and the same scene as the preview',async()=>{
   const slides=[];

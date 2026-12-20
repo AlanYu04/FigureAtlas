@@ -1,7 +1,7 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-require('../design.js');
+require('../src/design.js');
 const D = globalThis.AtlasDesign;
 test('each design exports real text, escaped labels, unique layers and safe colors', () => {
   for (const type of Object.keys(D.types)) {

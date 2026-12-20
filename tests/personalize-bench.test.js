@@ -1,7 +1,7 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const B = require('../personalize-bench.js');
+const B = require('../src/personalize-bench.js');
 const A = globalThis.AtlasAgent;
 const P = globalThis.AtlasPersonal;
 const close = (x,y) => assert.ok(Math.abs(x-y)<1e-10, x + ' != ' + y);

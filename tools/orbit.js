@@ -1,6 +1,6 @@
 'use strict';
 // One source drawing, one edited stroke. The three central cutaways reuse its groups.
-const S=require('../scene.js');
+const S=require('../src/scene.js');
 const ink='#18363E',blue='#215CA0',orange='#E65D24',teal='#087664';
 const white='#FFFFFF',green='#83D3AC',mint='#C7F1DF',gold='#FFBC39';
 const font='Chalkboard SE';

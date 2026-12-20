@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const cp=require('node:child_process');
 const path=require('node:path');
-require('../design.js');
+require('../src/design.js');
 const cli=(args,stdin='')=>cp.spawnSync(process.execPath,[path.join(__dirname,'../render.js'),...args],{encoding:'utf8',input:stdin});
 test('the CLI and browser produce identical SVG for single designs and selected revisions',()=>{
   const example=cli(['--example']);
@@ -29,7 +29,7 @@ test('offline distribution contains only documented public references',()=>{
   const page=cp.execFileSync(process.execPath,[path.join(__dirname,'../bundle.js')],{encoding:'utf8',maxBuffer:32*1024*1024});
   for (const id of ['vector-data','library-data']) assert.ok(page.includes('id="'+id+'">null</script>'));
   assert.doesNotMatch(page,/id="preview-|<script src=|\/Users\/|data:image\/webp;base64,UklG/);
-  require('../references.js');
+  require('../src/references.js');
   assert.equal(AtlasReferences.length,40);
   assert.equal(new Set(AtlasReferences.map(r=>r.title)).size,20);
   assert.equal(AtlasReferences.filter(r=>r.font).length,26);
@@ -69,8 +69,8 @@ test('a style file affects appearance only and unsupported versions fail closed'
   assert.notEqual(cli(['-'],JSON.stringify({...spec,title:'X'.repeat(33)})).status,0);
 });
 test('sample charts use the actual simulated cohorts, including both nested rings',()=>{
-  const fixed=require('../results/personal.json');
-  const closed=require('../results/closed-loop.json');
+  const fixed=require('../src/results/personal.json');
+  const closed=require('../src/results/closed-loop.json');
   const chart=require('../samples/review.json');
   const observed=chart.table.split('\n').map(row=>row.split(',').slice(1).map(Number));
   ['stable','independent'].forEach((distribution,i)=>{
@@ -108,7 +108,7 @@ test('motivation and table samples round-trip as individual editable designs',()
 });
 
 test('the real vector library renders line art and full-color characters in the CLI',()=>{
-  require('../vectors.js');
+  require('../src/vectors.js');
   for(const icon of ['lucide-flame','lucide-snowflake','fluent-bear','fluent-teacher']){
     const spec={...AtlasDesign.initial(),icon};
     const result=cli(['-'],JSON.stringify(spec));

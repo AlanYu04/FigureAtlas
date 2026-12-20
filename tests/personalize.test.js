@@ -1,8 +1,8 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-require('../agent.js');
-require('../personalize.js');
+require('../src/agent.js');
+require('../src/personalize.js');
 const A = globalThis.AtlasAgent;
 const P = globalThis.AtlasPersonal;
 const base = A.priors.aligned.map(n => n/100);

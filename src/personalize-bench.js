@@ -121,7 +121,7 @@ if (require.main === module) {
       ({distribution,k,method,net:net.toFixed(5),delta:delta.toFixed(5),stderr:stderr.toFixed(5),
         turns:turns.toFixed(3),gain:gain.toFixed(3),violations,success:(100*success).toFixed(2)+'%'})));
   } else {
-    console.error('Usage: node personalize-bench.js [--json]');
+    console.error('Usage: node src/personalize-bench.js [--json]');
     process.exitCode = 1;
   }
 }

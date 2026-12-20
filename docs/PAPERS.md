@@ -13,10 +13,10 @@ printf '%s' '{"query":"scientific figure","year":2026,"limit":3}' | node atlas.j
 printf '%s' '{"source":"crossref","query":"scientific figure","limit":5}' | node atlas.js papers -
 ```
 
-智能体可以直接调用异步模块。浏览器加载 `papers.js` 后使用 `globalThis.AtlasPapers.search`。
+智能体可以直接调用异步模块。浏览器加载 `src/papers.js` 后使用 `globalThis.AtlasPapers.search`。
 
 ```js
-const {search} = require('./papers.js');
+const {search} = require('./src/papers.js');
 const controller = new AbortController();
 search({source:'arxiv', query:'scientific figure', limit:3}, {signal:controller.signal})
   .then(papers => console.table(papers.map(({title, year, url}) => ({title, year, url}))))

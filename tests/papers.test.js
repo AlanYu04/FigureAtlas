@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {search}=require('../papers.js');
+const {search}=require('../src/papers.js');
 const request={query:'scientific figure',year:2026,limit:3};
 const atom=(id,year=2026)=>`<entry><id>http://arxiv.org/abs/${id}</id>
 <title> Figure &amp; table
@@ -76,7 +76,7 @@ test('oversized responses are stopped and malformed sources are never followed',
 test('a browser defaults to Crossref with no server proxy',async()=>{
   const vm=require('node:vm'),fs=require('node:fs');
   const context={window:{},AbortSignal,URLSearchParams,TextDecoder};
-  vm.runInNewContext(fs.readFileSync(require.resolve('../papers.js'),'utf8'),context);
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/papers.js'),'utf8'),context);
   const rows=await context.AtlasPapers.search(request,{fetch:async url=>{
     assert.equal(new URL(url).origin,'https://api.crossref.org');
     return Response.json({status:'ok',message:{items:[]}});

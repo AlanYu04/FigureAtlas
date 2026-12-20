@@ -98,7 +98,7 @@
     try {
       const data = JSON.parse(raw || 'null');
       if (!data) {
-        card.append(element('p', '可在项目目录运行 node personalize-bench.js --json，比较偏好稳定与每轮随机的模拟作者。'));
+        card.append(element('p', '可在项目目录运行 node src/personalize-bench.js --json，比较偏好稳定与每轮随机的模拟作者。'));
         return null;
       }
       learningCurve(data);
@@ -122,7 +122,7 @@
         wrap, element('p', '表中比较净收益。个人 Q 和贪心使用同一份历史，差值标准误反映固定偏好中心下的历史采样波动。每轮独立时，历史不能预测下一轮的目标。', 'hint'));
       return data;
     } catch {
-      card.append(element('p', '快照无法读取，请重新运行 node personalize-bench.js --json 并核对数据格式。'));
+      card.append(element('p', '快照无法读取，请重新运行 node src/personalize-bench.js --json 并核对数据格式。'));
       return null;
     }
   }

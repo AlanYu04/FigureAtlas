@@ -1,7 +1,7 @@
 'use strict';
 // The project wordmark and the entire plate are native scene primitives.
 // Project each open half of a ring separately so no clipping mask is needed.
-const {canvas,round,validate}=require('../scene');
+const {canvas,round,validate}=require('../src/scene');
 function plate(){
   const c=canvas('FigureAtlas',1600,450);
   c.scene.font='Georgia';

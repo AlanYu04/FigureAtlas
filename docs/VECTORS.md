@@ -33,14 +33,14 @@ printf '%s' '{"query":"机械臂","nativeOnly":true}' | node atlas.js icons -
 
 ## 直接调用
 
-在 Node.js 22 中运行以下命令。浏览器加载 `vectors.js` 后，用 `globalThis.AtlasVectors` 访问同一个接口。
+在 Node.js 22 中运行以下命令。浏览器加载 `src/vectors.js` 后，用 `globalThis.AtlasVectors` 访问同一个接口。
 
 ```sh
-node -e "const v=require('./vectors.js'); console.log(v.search('小熊').map(x=>x.id))"
-node -e "const v=require('./vectors.js'); process.stdout.write(v.get('fluent-bear').svg)" > bear.svg
+node -e "const v=require('./src/vectors.js'); console.log(v.search('小熊').map(x=>x.id))"
+node -e "const v=require('./src/vectors.js'); process.stdout.write(v.get('fluent-bear').svg)" > bear.svg
 ```
 
-- `items` 是只读数组，每项有 `id`、`name`、`category`、`tags`、`svg` 和 `nativeReady`。所有图名和别名由 [分类清单](tools/vector-list.txt) 维护。
+- `items` 是只读数组，每项有 `id`、`name`、`category`、`tags`、`svg` 和 `nativeReady`。所有图名和别名由 [分类清单](../tools/vector-list.txt) 维护。
 - `search(query, category, nativeOnly)` 按名称、别名、类别和标识符做子串匹配，忽略英文大小写，以空格分隔的关键词需同时命中。精确匹配优先。AI、RAG、LLM、RL 等缩写和「可训练」「喜欢」、freeze 等易混淆的词按整词匹配，避免把 dragon 当作 RAG 或把 unfreeze 当作 freeze。部分常用图形还支持直接输入 🔥、❄️、🤖、🐻。第二个参数可省略，填写时须与分类名一致。第三个参数默认为 `false`，传入 `true` 时只保留可原生编辑的图标。
 - `get(id)` 按完整标识符查单项，找不到时返回 `undefined`。SVG 自带 viewBox。线稿使用 currentColor，彩色插图保留原始颜色。
 
@@ -48,14 +48,14 @@ node -e "const v=require('./vectors.js'); process.stdout.write(v.get('fluent-bea
 
 | 来源 | 数量 | 随附许可 |
 | --- | ---: | --- |
-| [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0)，取自 lucide-static | 685 | [ISC](licenses/lucide.txt) 和 [Feather MIT](licenses/feather.txt)，见 [Lucide 许可说明](https://lucide.dev/license) |
-| [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji)，取自 [Iconify Flat 1.2.6](https://www.npmjs.com/package/@iconify-json/fluent-emoji-flat/v/1.2.6) | 1,164 | [Microsoft MIT](licenses/microsoft.txt) |
+| [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0)，取自 lucide-static | 685 | [ISC](../licenses/lucide.txt) 和 [Feather MIT](../licenses/feather.txt)，见 [Lucide 许可说明](https://lucide.dev/license) |
+| [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji)，取自 [Iconify Flat 1.2.6](https://www.npmjs.com/package/@iconify-json/fluent-emoji-flat/v/1.2.6) | 1,164 | [Microsoft MIT](../licenses/microsoft.txt) |
 
 图标由上游作者创作。这里增加了中文名称和检索词，统一了根元素和线稿样式。教师图去除了画布裁切和投影，学生图将内部引用展开为路径。构建器只接受限定的被动 SVG 几何元素与属性。每张 SVG 的 metadata 都包含对应许可声明。再次分发时请保留署名及许可。如果编辑器删除 metadata，请同时附带相应许可文本。
 
 ## 重建
 
-使用现成素材无需网络或安装包。只有重建时才需要 Node.js 22、tar 和以下两个固定版本的归档。脚本校验 SHA-256 后在临时目录解压，不执行包内代码。重建会更新仓库中的 vectors.js。
+使用现成素材无需网络或安装包。只有重建时才需要 Node.js 22、tar 和以下两个固定版本的归档。脚本校验 SHA-256 后在临时目录解压，不执行包内代码。重建会更新仓库中的 `src/vectors.js`。
 
 ```sh
 d=$(mktemp -d)

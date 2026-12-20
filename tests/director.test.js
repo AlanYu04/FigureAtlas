@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {create}=require('../director.js'),T=require('../team.js');
+const {create}=require('../src/director.js'),T=require('../src/team.js');
 test('text-only inference calls a planner, parallel critics, revision and recheck',async()=>{
   const order=[];
   const agents=create({url:'http://localhost:1234/chat',model:'fixture',send:async(url,options)=>{

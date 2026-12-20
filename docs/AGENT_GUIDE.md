@@ -8,7 +8,7 @@
 
 1. **看材料。** 只读取作者指定的内容和参考范围。先用一句话说明图要让读者看懂的关系，核对必须保留的词句、尺寸和数据。不要把作者没有指定的项目名、数据或偏好放进公开例子。
 2. **构图。** 需要比较时，提供结构有区别的候选，例如共享输入后分流，或总览配一个放大的局部。先确定阅读顺序再试配色。作者已经选定结构时保留它。
-3. **绘制。** 参考 [场景结构](#场景结构)，用 `scene.js` 创建具名分组和可编辑文字。可参照 [轨道画法](tools/orbit.js)。分别命名需要单独改动的对象，隐藏的整图底图无法替代图层。用 `node tools/deliver.js draft.json draft-v1` 交付到新目录。
+3. **绘制。** 参考 [场景结构](#场景结构)，用 `src/scene.js` 创建具名分组和可编辑文字。可参照 [轨道画法](../tools/orbit.js)。分别命名需要单独改动的对象，隐藏的整图底图无法替代图层。用 `node tools/deliver.js draft.json draft-v1` 交付到新目录。
 4. **局部修改。** 读上一轮 `figure.scene.json`，确定唯一的目标名。修改一个属性后核对结构差异。未获许可时不动其他内容。单张扁平截图需要重新绘制，不能直接套用图层命令。
 5. **交付。** 查看 SVG 在目标尺寸下的实际效果，检查字宽、遮挡和箭头指向。给作者前后预览、可编辑文件及未解决的问题。保留旧版本，作者确认前不将试稿记为个人偏好。
 
@@ -18,11 +18,11 @@ node tools/edit.js original/figure.scene.json Orbit stroke '#E65D24' | node tool
 node tools/edit.js orange/figure.scene.json Label text 'Orbit around Earth' | node tools/deliver.js - relabeled
 ```
 
-局部操作接受唯一图层的 `fill`、`stroke` 或 `text`。同名、缺少属性或目标是分组时会停止。交付工具会原样保留画稿并生成检查报告。它没有调用云模型。对于不可信的文字、图层名和文件名，用参数数组调用子进程，避免拼接 shell 脚本。
+`tools/edit.js` 的输入路径写作 `-` 时从标准输入读取，可像[首页示例](../README.md#试着只改一条航线)那样串联多步修改。每次操作接受唯一图层的 `fill`、`stroke` 或 `text`。同名、缺少属性或目标是分组时会停止。交付工具会原样保留画稿并生成检查报告。它没有调用云模型。对于不可信的文字、图层名和文件名，用参数数组调用子进程，避免拼接 shell 脚本。
 
 ## 从已有图层开始
 
-打开 [机器人示例](samples/recall.json) 或 [绘图流程示例](samples/orchestra.json)。每份文件的 `brief` 是文字任务，`plan.scene` 是已经画好的对象。重放计划不请求模型。也可传入 `{"design": ...}` 使用[模板](LAYOUTS.md)。
+打开 [机器人示例](../samples/recall.json) 或 [绘图流程示例](../samples/orchestra.json)。每份文件的 `brief` 是文字任务，`plan.scene` 是已经画好的对象。重放计划不请求模型。也可传入 `{"design": ...}` 使用[模板](LAYOUTS.md)。
 
 ```sh
 node atlas.js team samples/orchestra.json > review.json
@@ -46,10 +46,10 @@ node atlas.js svg draft.json > draft.svg
 
 ## 自己编排角色
 
-[team.js](team.js) 提供可替换的规划、评审和修订接口。规划器接收 `brief`、`required` 与 `style`。需要绑定自己的风格时，可以把快筛导出的 JSON 作为请求的 `preference` 字段传入。只统计手选结果。有测量值时，风格摘要包含配色、常见构图、画幅比例和留白。题名、路径和投票明细不会随摘要发送。模型可以据此构图。对已有场景，程序只调整可匹配的浅色区域，保留原有几何结构。
+[team.js](../src/team.js) 提供可替换的规划、评审和修订接口。规划器接收 `brief`、`required` 与 `style`。需要绑定自己的风格时，可以把快筛导出的 JSON 作为请求的 `preference` 字段传入。只统计手选结果。有测量值时，风格摘要包含配色、常见构图、画幅比例和留白。题名、路径和投票明细不会随摘要发送。模型可以据此构图。对已有场景，程序只调整可匹配的浅色区域，保留原有几何结构。
 
 ```js
-const team = require('./team.js')
+const team = require('./src/team.js')
 const task = require('./samples/recall.json')
 team.run(task, {
   critics: {
@@ -72,7 +72,7 @@ team.run(task, {
 | rect、ellipse | 左上角 x、y 与宽高 w、h。矩形可有圆角 r |
 | path | d 为绝对坐标路径，逐段写 M、L、C、Q 或 Z。可选 dash |
 
-填充 fill、描边 stroke 使用六位十六进制色值或 none。sw 为描边宽度。不要嵌入原始 SVG 或位图。参考 [scene.js](scene.js)、[Figma 导入](figma/README.md) 和 [PPTX 导出](pptx.js)。
+填充 fill、描边 stroke 使用六位十六进制色值或 none。sw 为描边宽度。不要嵌入原始 SVG 或位图。参考 [scene.js](../src/scene.js)、[Figma 导入](../figma/README.md) 和 [PPTX 导出](../src/pptx.js)。
 
 ## 导出示例作品
 

@@ -1,8 +1,8 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-require('../agent.js');
-require('../evaluate.js');
+require('../src/agent.js');
+require('../src/evaluate.js');
 const A = globalThis.AtlasAgent;
 const result = globalThis.AtlasEval.run();
 const find = (distribution, method) =>
@@ -92,7 +92,7 @@ test('training and evaluation are isolated, with no target supplied to a policy'
 
 test('CLI JSON and exported policy agree with the browser-facing API', () => {
   const {execFileSync} = require('node:child_process');
-  const cli = (...args) => execFileSync(process.execPath, [require.resolve('../bench.js'),...args], {encoding:'utf8'});
+  const cli = (...args) => execFileSync(process.execPath, [require.resolve('../src/bench.js'),...args], {encoding:'utf8'});
   assert.deepEqual(JSON.parse(cli('--json')), result);
   assert.deepEqual(JSON.parse(cli('--policy')), A.exportTable(A.train()));
   assert.match(cli(), /shifted/);

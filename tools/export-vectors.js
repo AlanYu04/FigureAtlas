@@ -2,7 +2,7 @@
 // Extract the reviewed, bundled artwork into a new directory. No network requests.
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const {items}=require('../vectors.js');
+const {items}=require('../src/vectors.js');
 const dest=process.argv[2];
 if(!dest||process.argv.length!==3)throw Error('node tools/export-vectors.js <新目录>');
 fs.mkdirSync(dest);
@@ -16,7 +16,10 @@ for(const {id,name,category,tags,svg,nativeReady} of items){
   lines.push([id,name,category,tags,file,nativeReady?'是':'否'].map(cell).join(','));
 }
 fs.writeFileSync(path.join(dest,'index.csv'),'\uFEFF'+lines.join('\r\n')+'\r\n');
-for(const file of ['VECTORS.md','licenses/lucide.txt','licenses/feather.txt','licenses/microsoft.txt','tools/vector-list.txt']){
+// The standalone guide lives beside licenses/ and tools/, one level above docs/.
+const guide=fs.readFileSync(path.join(__dirname,'../docs/VECTORS.md'),'utf8');
+fs.writeFileSync(path.join(dest,'VECTORS.md'),guide.replaceAll('](../',']('),{flag:'wx'});
+for(const file of ['licenses/lucide.txt','licenses/feather.txt','licenses/microsoft.txt','tools/vector-list.txt']){
   fs.mkdirSync(path.dirname(path.join(dest,file)),{recursive:true});
   fs.copyFileSync(path.join(__dirname,'..',file),path.join(dest,file));
 }

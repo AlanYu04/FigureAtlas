@@ -1,8 +1,8 @@
 'use strict';
 // Read a single design or the selected revision. Never evaluate a user's JSON as code.
 const fs = require('node:fs');
-require('./vectors.js');
-require('./design.js');
+require('./src/vectors.js');
+require('./src/design.js');
 const D = globalThis.AtlasDesign;
 const usage = 'node render.js --example | node render.js <图稿.json 或 -> [--style 画风.json]';
 

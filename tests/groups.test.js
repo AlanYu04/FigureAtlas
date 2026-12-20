@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const api=require('../atlas.js');
-require('../groups.js');
+require('../src/groups.js');
 const G=globalThis.AtlasGroups;
 const index=rows=>new Map(rows.map(r=>[r.id,r]));
 

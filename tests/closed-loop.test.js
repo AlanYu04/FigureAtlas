@@ -1,7 +1,7 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {replay} = require('../closed-loop.js');
+const {replay} = require('../src/closed-loop.js');
 
 test('only the preceding feedback from the same policy reaches the next fit', () => {
   const tasks = [{initial:0,lock:2,target:1}, {initial:0,lock:2,target:0}];

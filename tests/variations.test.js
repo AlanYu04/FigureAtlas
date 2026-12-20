@@ -1,9 +1,9 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const S=require('../scene');
-const Team=require('../team');
-const V=require('../variations');
+const S=require('../src/scene');
+const Team=require('../src/team');
+const V=require('../src/variations');
 const scenes=[...Team.examples,require('../samples/orchestra.json'),require('../samples/recall.json')].map(r=>Team.execute(r.plan));
 const geometry=scene=>JSON.stringify(scene,(k,v)=>['fill','stroke'].includes(k)?undefined:v);
 
@@ -83,7 +83,7 @@ test('compact paths remain separate when translated coordinates change sign',()=
 });
 
 test('four chart categories remain distinct and match bars, split series and full-circle strokes',()=>{
-  const {fromDesign}=require('../template');
+  const {fromDesign}=require('../src/template');
   const D=globalThis.AtlasDesign;
   const groups=scene=>scene.nodes.find(n=>n.name==='content').children;
   const chart=(type,table)=>fromDesign({...D.initial(),colors:D.schemes['蓝阶'],type,table});

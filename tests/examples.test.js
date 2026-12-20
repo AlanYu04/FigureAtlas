@@ -1,8 +1,8 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-require('../examples.js');
-require('../agent.js');
+require('../src/examples.js');
+require('../src/agent.js');
 
 test('each editable figure has visible style changes, stable groups and escaped text', () => {
   const {draw, rows} = globalThis.AtlasExamples;

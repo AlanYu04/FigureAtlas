@@ -1,9 +1,9 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const S=require('../scene.js');
-const pptx=require('../pptx.js');
-const {fromDesign}=require('../template.js');
+const S=require('../src/scene.js');
+const pptx=require('../src/pptx.js');
+const {fromDesign}=require('../src/template.js');
 const D=globalThis.AtlasDesign;
 function all(scene,type){
   const list=[];
@@ -60,7 +60,7 @@ test('browser scripts export without a DOM or a node import',()=>{
   const vm=require('node:vm'),fs=require('node:fs');
   const ctx=vm.createContext({});
   for(const file of ['design','scene','template']){
-    vm.runInContext(fs.readFileSync(require.resolve('../'+file+'.js'),'utf8'),ctx);
+    vm.runInContext(fs.readFileSync(require.resolve('../src/'+file+'.js'),'utf8'),ctx);
   }
   const spec={...D.initial(),type:'failure',title:'</text><g>分组'};
   const result=ctx.AtlasTemplate.fromDesign(spec);

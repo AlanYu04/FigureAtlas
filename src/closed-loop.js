@@ -70,7 +70,7 @@ if (require.main === module) {
   if (!args.length) console.table(run().results);
   else if (args.length === 1 && args[0] === '--json') console.log(JSON.stringify(run(),null,2));
   else {
-    console.error('Usage: node closed-loop.js [--json]');
+    console.error('Usage: node src/closed-loop.js [--json]');
     process.exitCode = 1;
   }
 }

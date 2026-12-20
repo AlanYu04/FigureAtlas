@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-require('../store.js');
+require('../src/store.js');
 const { decision, merge, open } = globalThis.AtlasStore;
 
 test('manual review takes precedence even when suggestions are enabled', () => {

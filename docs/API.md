@@ -1,10 +1,10 @@
 # 给开发者和绘图智能体的本地接口
 
-0.6 提供 Node.js 22 模块、命令行和浏览器接口，本地绘制和筛选共用 [api.js](api.js)，无需服务端和模型密钥。只有主动调用联网检索或模型规划时需要外部服务。公开项目包不含任何人的快筛结果。
+0.6 提供 Node.js 22 模块、命令行和浏览器接口，本地绘制和筛选共用 [api.js](../src/api.js)，无需服务端和模型密钥。只有主动调用联网检索或模型规划时需要外部服务。公开项目包不含任何人的快筛结果。
 
 ## 改一层并导出一组文件
 
-[命令示例](AGENT_GUIDE.md#在对话中协作) · [可编辑示例](samples/orbit.json)
+[命令示例](AGENT_GUIDE.md#在对话中协作) · [可编辑示例](../samples/orbit.json)
 
 - `node tools/edit.js 文件 图层名 属性 值` 输出修改后的 v1 场景 JSON。颜色使用六位十六进制。未命中唯一对象时返回非零状态。
 - `node tools/deliver.js 文件 新目录` 接受单张场景、含 scene 的报告、plan 或模板。文件名为 `-` 时读标准输入。生成 SVG、PPTX、场景 JSON 和评审报告，已有目录不会被覆盖。
@@ -12,7 +12,7 @@
 
 ## 绘制、评审与交付
 
-[文字规划、模型配置和图层协议](AGENT_GUIDE.md) · [在线论文检索](PAPERS.md) · [导入 Figma](figma/README.md)
+[文字规划、模型配置和图层协议](AGENT_GUIDE.md) · [在线论文检索](PAPERS.md) · [导入 Figma](../figma/README.md)
 
 | 命令 | 输入 | 输出 |
 | --- | --- | --- |
@@ -27,16 +27,16 @@
 
 ## 在现有图稿上换色和移动
 
-网页使用 `AtlasVariants`，Node.js 通过 `require('./variations.js')` 调用。两个操作都返回新场景，原始场景保持不变。比较配色时请始终传入同一个原始场景。`apply(scene, 0)` 复制传入的图稿。
+网页使用 `AtlasVariants`，Node.js 通过 `require('./src/variations.js')` 调用。两个操作都返回新场景，原始场景保持不变。比较配色时请始终传入同一个原始场景。`apply(scene, 0)` 复制传入的图稿。
 
 ```js
-const variants = require('./variations.js')
-const team = require('./team.js')
+const variants = require('./src/variations.js')
+const team = require('./src/team.js')
 const scene = team.execute(require('./samples/recall.json').plan)
 const colored = variants.apply(scene, variants.names.indexOf('青松与玫瑰'))
 const legend = colored.nodes.findIndex(node => node.name === 'Legend')
 const moved = variants.move(colored, legend, -8, 0)
-console.log(require('./scene.js').svg(moved))
+console.log(require('./src/scene.js').svg(moved))
 ```
 
 `move` 使用顶层节点数组的下标，目标必须是分组。横向向右为正，纵向向下为正。移动会同时更新子图层、文字框和曲线控制点，越界会抛出异常。
@@ -55,7 +55,7 @@ node atlas.js sample practice.json > first-50.json
 node atlas.js research samples/brief.json > study.json
 ```
 
-[brief.json](samples/brief.json) 是人工编写的演示任务，含正反例、候选和一张失败路径图。它与个人投票相互独立。如果已有自己的判断，换用网页导出的 `FigureAtlas-preference.json`。
+[brief.json](../samples/brief.json) 是人工编写的演示任务，含正反例、候选和一张失败路径图。它与个人投票相互独立。如果已有自己的判断，换用网页导出的 `FigureAtlas-preference.json`。
 
 ```sh
 node atlas.js rank FigureAtlas-preference.json > remaining.json
@@ -103,7 +103,7 @@ NODE
 | research | rows、votes，可选 query、role、design 或 type、title | 匹配数、偏好摘要、最多十条候选和三份配色方案 |
 | draw | design | 分层 SVG，使用与网页相同的校验与渲染 |
 
-每个 `row` 需要唯一字符串 `id`。可选 width、height、whitespace、paperId、arxiv、source、title、caption、role、also、layout、tone、chart、colors、font、visual。颜色格式为以空格分隔的六位十六进制色值，带 #。visual 为 32 个 0 至 1 的数，前 16 项是 4 × 4 网格的墨迹密度，后 16 项为色彩分布，按行排列。缺失信息留空。字段定义见 [visual.js](visual.js) 和 [PREFERENCE.md](PREFERENCE.md)。
+每个 `row` 需要唯一字符串 `id`。可选 width、height、whitespace、paperId、arxiv、source、title、caption、role、also、layout、tone、chart、colors、font、visual。颜色格式为以空格分隔的六位十六进制色值，带 #。visual 为 32 个 0 至 1 的数，前 16 项是 4 × 4 网格的墨迹密度，后 16 项为色彩分布，按行排列。缺失信息留空。字段定义见 [visual.js](../src/visual.js) 和 [PREFERENCE.md](PREFERENCE.md)。
 
 每条 `vote` 使用 `{"id":"ref-1","choice":"keep"}` 或 `skip`。同一 ID 只接受一次，改判时替换原记录。先用 `sample` 取样，收集真实判断，再用 `rank` 为余下候选排序。用户复核前十张后追加新判断，重复调用即可。跨端复用时保存同一份偏好包，临时 ID 不能跨来源关联。使用自己的 ID 调用接口时，调用方负责保护 ID 和返回数据。
 
@@ -111,10 +111,10 @@ NODE
 
 ## 模块关系与扩展
 
-- 采集与持久化由 [csv.js](csv.js)、[visual.js](visual.js) 和 [store.js](store.js) 管理。选图表与快筛共享同一数据库事务。图稿历史保存在独立的本地记录里。
-- [screen.js](screen.js) 管理人类确认、撤销和轮次。[preference.js](preference.js) 完成抽样、对照与重排。替换学习算法时，应保留投票语义和同篇排除规则，并重跑排序测试。
-- [api.js](api.js) 负责查询、试色和操作分发。[vectors.js](vectors.js) 提供受控素材，[design.js](design.js) 输出显式命名的文字和分组。图稿只能引用已有图标，不接受任意 SVG 字符串。
-- [catalog.js](catalog.js) 和 [desk.js](desk.js) 提供浏览器入口。引入其他编辑器时，建议用图稿 JSON 和语义分组作为适配边界，核对实际导入后的编辑能力。
+- 采集与持久化由 [csv.js](../src/csv.js)、[visual.js](../src/visual.js) 和 [store.js](../src/store.js) 管理。选图表与快筛共享同一数据库事务。图稿历史保存在独立的本地记录里。
+- [screen.js](../src/screen.js) 管理人类确认、撤销和轮次。[preference.js](../src/preference.js) 完成抽样、对照与重排。替换学习算法时，应保留投票语义和同篇排除规则，并重跑排序测试。
+- [api.js](../src/api.js) 负责查询、试色和操作分发。[vectors.js](../src/vectors.js) 提供受控素材，[design.js](../src/design.js) 输出显式命名的文字和分组。图稿只能引用已有图标，不接受任意 SVG 字符串。
+- [catalog.js](../src/catalog.js) 和 [desk.js](../src/desk.js) 提供浏览器入口。引入其他编辑器时，建议用图稿 JSON 和语义分组作为适配边界，核对实际导入后的编辑能力。
 - 「自动研究」是针对本地图库的检索、取色、受控比较与人工复核。它不会联网检索新论文，不会把推荐结果回写成用户判断，也不会启动强化学习训练。
 
 修改后执行 `node --test tests/*.test.js`。重新生成离线文件用 `node bundle.js > FigureAtlas.html`。单独提取全部矢量素材用 `node tools/export-vectors.js my-icons`，目标目录须为新路径。

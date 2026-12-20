@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {spawnSync}=require('node:child_process');
-const S=require('../scene.js');
+const S=require('../src/scene.js');
 const tool=path.join(__dirname,'../tools/edit.js');
 
 function fixture(t){

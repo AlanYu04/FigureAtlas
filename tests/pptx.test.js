@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const zlib = require('node:zlib');
-const {encode} = require('../pptx.js');
+const {encode} = require('../src/pptx.js');
 
 const scene = {
   version:1, width:1600, height:900, name:'Editing',
@@ -60,7 +60,7 @@ test('PowerPoint exports native editable groups, curves, labels and multiple sli
 
 test('Offline browser and Node produce identical PPTX without dependencies',()=>{
   const browser={TextEncoder};
-  vm.runInNewContext(fs.readFileSync(require.resolve('../pptx.js'),'utf8'),browser);
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/pptx.js'),'utf8'),browser);
   assert.deepEqual(Buffer.from(browser.AtlasPPTX.encode(scene)),Buffer.from(encode(scene)));
 });
 
@@ -72,7 +72,7 @@ test('PowerPoint rejects unsupported content or inconsistent canvas sizes',()=>{
 });
 
 test('optional scene font is allowlisted and isolated to each slide and SVG',()=>{
-  const S=require('../scene.js');
+  const S=require('../src/scene.js');
   const chalk={...scene,font:'Chalkboard SE'};
   const arial={...scene,font:'Arial'};
   assert.equal(S.svg(scene),S.svg(arial));
@@ -90,7 +90,7 @@ test('optional scene font is allowlisted and isolated to each slide and SVG',()=
 
 test('Georgia uses serif SVG fallbacks and native PowerPoint text',()=>{
   const serif={...scene,font:'Georgia'};
-  const svg=require('../scene.js').svg(serif);
+  const svg=require('../src/scene.js').svg(serif);
   assert.match(svg,/font-family="Georgia, Times New Roman, serif"/);
   assert.match(unpack(encode(serif))['ppt/slides/slide1.xml'],/<a:latin typeface="Georgia"\/>/);
 });

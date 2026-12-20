@@ -16,3 +16,11 @@ work/
 *.fig
 *.key
 *.pem
+
+# Local examples and standalone exports
+/original/
+/revised/
+/orange/
+/relabeled/
+/my-figure/
+/FigureAtlas.html

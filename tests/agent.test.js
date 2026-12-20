@@ -1,7 +1,7 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-require('../agent.js');
+require('../src/agent.js');
 const A = globalThis.AtlasAgent;
 test('rejection gives information without mutating the draft', () => {
   const s=A.start(0,0);
