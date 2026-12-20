@@ -63,7 +63,7 @@ test('research keeps chart data, considers matching panels, excludes rejections 
 
 test('the catalog and single-request CLI can retrieve and render a cartoon mascot',()=>{
   const catalog=run({action:'catalog'});
-  assert.equal(catalog.vectors,533);
+  assert.equal(catalog.vectors,1849);
   for(const query of ['火焰','冻结','卡通人物','小熊','导师','机器人']){
     assert.ok(run({action:'icons',query}).length>0);
   }
@@ -103,4 +103,15 @@ test('paper zero is a valid group, and palette variants differ in displayed ink'
     {id:'a',colors:'#aabbcc'},{id:'b',colors:'#aabbcc #abcdef #34b59e'}
   ]});
   assert.equal(new Set(mixed.variants.map(v=>run({action:'draw',design:v.design}).toLowerCase())).size,3);
+});
+
+test('icons can be filtered for native export without changing SVG access',()=>{
+  const all=run({action:'icons'});
+  assert.equal(all.length,1849);
+  assert.equal(all.filter(x=>x.nativeReady).length,1767);
+  const [jellyfish]=run({action:'icons',query:'水母'});
+  assert.equal(jellyfish.nativeReady,false);
+  assert.deepEqual(run({action:'icons',query:'水母',nativeOnly:true}),[]);
+  assert.throws(()=>run({action:'icons',nativeOnly:'false'}),/nativeOnly/);
+  assert.match(run({action:'icon',id:jellyfish.id}),/^<svg/);
 });

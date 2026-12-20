@@ -285,8 +285,8 @@
     }));
     const rows=[...(library?.rows||[]),...AtlasExamples.rows,...refs];
     if(library?.csv)rows.push(...AtlasCSV.parse(library.csv));
-    const previous=personal&&location.protocol==='file:'&&location.pathname.includes('/FigureAtlas-0.5-')
-      ?namespace.replace('/FigureAtlas-0.5-','/FigureAtlas-0.4-'):null;
+    const previous=personal&&location.protocol==='file:'&&location.pathname.includes('/FigureAtlas-0.6-')
+      ?namespace.replace('/FigureAtlas-0.6-','/FigureAtlas-0.5-'):null;
     const store=await AtlasGallery.init($('gallery'),rows,{namespace,previous,onPalette,getPreview});
     if($('gallery').dataset.migrationFailed)toast('旧版选图记录未能读入，旧文件仍可使用');
     return store;
@@ -305,9 +305,11 @@
       }
       render();
     }else{
-      $('storage').textContent=personal?'个人版 · 仅本机使用':'离线版 · 本机运行';
+      $('storage').textContent=personal?'个人版 · 仅本机使用':'本机运行';
       $('storage').classList.remove('warn');
     }
+    if(name==='showcase'&&!$('showcase').children.length)AtlasShowcase.init($('showcase'),{toast,download,go:tab});
+    if(name==='papers')AtlasPaperDesk.init($('papers'),{toast,download});
     if(name==='desk')designer();
     if(name==='shelf'&&!$('shelf').children.length){
       AtlasCatalog.shelf($('shelf'),{download,insert:id=>{
@@ -346,7 +348,10 @@
     data = defaults();
     toast('本机记录无法加载，已启用默认示例');
   }
-  if (personal) $('boundaries').textContent = '个人图库 · 仅供本机使用　/　策略评测只用模拟反馈';
+  if (personal) $('boundaries').textContent = '个人图库 · 仅供本机使用';
   const initialTab=location.hash.slice(1);
-  tab([...document.querySelectorAll('[data-tab]')].some(b=>b.dataset.tab===initialTab)?initialTab:'screen');
+  if(['studio','research','advanced'].includes(initialTab)){
+    for(const name of ['studio','research'])document.querySelector('[data-tab="'+name+'"]').hidden=false;
+  }
+  tab([...document.querySelectorAll('[data-tab]')].some(b=>b.dataset.tab===initialTab)?initialTab:personal||initialTab==='advanced'?'screen':'showcase');
 })();

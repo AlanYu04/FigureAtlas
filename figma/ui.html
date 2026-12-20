@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{font:13px/1.5 Inter,system-ui,sans-serif;color:#1c3345;margin:18px}
+h2{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px;color:#485f70}
+button,input,textarea{font:inherit}
+input,textarea{width:100%;display:block}
+textarea,input[type=text]{margin:9px 0;padding:8px;border:1px solid #bed0d4;border-radius:6px}
+textarea{resize:vertical;height:80px;font:12px monospace}
+button{cursor:pointer;background:#006c60;border-radius:6px;color:white;border:0;padding:8px 14px}
+button:disabled{opacity:.5}
+section{border-top:1px solid #dce5ea;margin-top:16px;padding-top:14px}
+output{display:block;margin-top:12px;color:#006c60}
+output.error{color:#9c3219}
+</style>
+<h2>导入 FigureAtlas 场景</h2>
+<p>每张图新建一个画框。支持单个场景或场景数组，最多 8 MB。Figma 文件可能同步到云端。</p>
+<input id="file" aria-label="选择场景 JSON" type="file" accept="application/json,.json">
+<textarea id="scene" aria-label="场景 JSON" placeholder="也可在这里粘贴 scene JSON"></textarea>
+<button id="load">新建可编辑图层</button>
+<section>
+<h2>改一个文字图层</h2>
+<p>在画布上选择一个导入的文字层，输入完整的新内容。</p>
+<input id="label" aria-label="替换文字" type="text" maxlength="600" placeholder="替换为…">
+<button id="edit">替换选中文字</button>
+</section>
+<output id="status" role="status"></output>
+<script>
+const field=id=>document.getElementById(id);
+function statusMessage(ok,message){
+  field('status').textContent=message;
+  field('status').className=ok?'':'error';
+}
+function busy(value){
+  for(const id of ['file','scene','load','edit','label'])field(id).disabled=value;
+}
+field('file').onchange=async e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  busy(true);
+  field('scene').value='';
+  try{
+    if(f.size>8*1024*1024)throw Error();
+    field('scene').value=await f.text();
+    statusMessage(true,'已读入文件，请确认后新建。');
+  }catch{
+    statusMessage(false,'无法读取，请选择 8 MB 以内的 JSON 文件。');
+  }finally{busy(false);}
+};
+function send(pluginMessage){
+  busy(true);
+  statusMessage(true,'正在处理…');
+  parent.postMessage({pluginMessage},'*');
+}
+field('load').onclick=()=>send({type:'import',json:field('scene').value});
+field('edit').onclick=()=>send({type:'edit',text:field('label').value});
+window.onmessage=e=>{
+  if(e.source!==parent||!e.data||!e.data.pluginMessage)return;
+  const reply=e.data.pluginMessage;
+  busy(false);
+  statusMessage(reply.ok,reply.message);
+};
+</script>
+</html>

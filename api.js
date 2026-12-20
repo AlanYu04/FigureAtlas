@@ -3,7 +3,7 @@
   const D=globalThis.AtlasDesign,P=globalThis.AtlasPreference,V=globalThis.AtlasVectors;
   const schema={
     catalog:'返回模板、字体、内置图标、色板与扩展素材分类',
-    icons:'query、category 可选，返回候选元数据',
+    icons:'query、category、nativeOnly 可选，返回候选元数据与原生导出标记 nativeReady',
     icon:'id 必填，返回单个 SVG 字符串',
     sample:'从 rows 抽取最多 n 篇，默认 50',
     rank:'根据 rows 和 votes 计算偏好摘要与未投票论文排序',
@@ -74,6 +74,8 @@
       for(const k of ['role','also','layout','chart','tone','colors','font','visual']){
         if(r[k]!==undefined)row[k]=r[k];
       }
+      for(const k of ['width','height'])if(Number.isFinite(r[k])&&r[k]>0&&r[k]<=100000)row[k]=r[k];
+      if(Number.isFinite(r.whitespace)&&r.whitespace>=0&&r.whitespace<=1)row.whitespace=r.whitespace;
       return row;
     });
     return {rows:source,votes:votes.map(v=>({id:keys.get(v.id),choice:v.choice}))};
@@ -128,7 +130,10 @@
     switch(action){
       case 'catalog':return {version:1,actions:schema,types:D.types,schemes:D.schemes,fonts:D.fontNames,
         builtins:Object.keys(D.glyphs),vectors:V.items.length,categories:unique(V.items.map(x=>x.category))};
-      case 'icons':return V.search(input.query||'',input.category||'').map(({id,name,category,tags})=>({id,name,category,tags}));
+      case 'icons':
+        if(input.nativeOnly!==undefined&&typeof input.nativeOnly!=='boolean')throw Error('nativeOnly 应为布尔值');
+        return V.search(input.query||'',input.category||'',input.nativeOnly)
+          .map(({id,name,category,tags,nativeReady})=>({id,name,category,tags,nativeReady}));
       case 'icon':{
         const asset=V.get(input.id);
         if(asset)return asset.svg;

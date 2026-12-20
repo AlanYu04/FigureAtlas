@@ -198,7 +198,7 @@
         svg='';
         $('error').textContent=error.message+'。预览保留上次有效结果，本次输入暂未保存。';
       }
-      $('export').disabled=$('spec').disabled=!svg;
+      $('ppt').disabled=$('fig').disabled=$('export').disabled=$('spec').disabled=!svg;
       $('sync').textContent=!svg?'请检查输入':dirty?'编辑中':local?'版本已存本机':'仅在本次页面有效';
       $('undo').disabled=!dirty&&previous()<0;
       $('redo').disabled=dirty||following()<0;
@@ -264,6 +264,13 @@
       toast(local?'已忘记常用画风，现有图稿保留':'本页已重置，未能更新本机存储');
     };
     $('recall').onclick=()=>change(D.style(history.favorite),'应用常用画风');
+    for(const target of ['ppt','fig'])$(target).onclick=()=>{
+      try{
+        const scene=AtlasTemplate.fromDesign(draft);
+        AtlasShowcase.output(target,scene,download);
+        if(scene.notices?.length)toast('对外分享时请附上素材许可，见 licenses 目录');
+      }catch(error){toast(error.message);}
+    };
     $('export').onclick=()=>{if(svg)download(svg,'FigureAtlas-'+draft.type+'.svg','image/svg+xml;charset=utf-8');};
     $('icon').onclick=()=>download(D.iconSVG(draft.icon,draft.colors[0]),draft.icon+'.svg','image/svg+xml;charset=utf-8');
     const json=(o,name)=>download(JSON.stringify(o,null,2),'FigureAtlas-'+name+'.json','application/json');

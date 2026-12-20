@@ -44,7 +44,7 @@ def open_demo(driver: Path, page: Path, output: Path):
             try:
                 self.chrome.call("Browser.setDownloadBehavior", behavior="allow",
                                  downloadPath=str(output))
-                self.chrome.call("Page.navigate", url=page.resolve(strict=True).as_uri())
+                self.chrome.call("Page.navigate", url=page.resolve(strict=True).as_uri() + "#advanced")
                 self.ready("document.querySelector('#qs-keep')?.disabled === false")
                 self.fresh = True
             except Exception:

@@ -56,9 +56,13 @@ function build(temp) {
     // Strict subset of passive geometry. No CSS, URLs, scripts, identifiers or references.
     const remainder=body.replace(/<\/?(?:g|path|rect|circle|ellipse|line|polyline|polygon)(?: (?:d|x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|width|height|points|fill|fill-rule|clip-rule|opacity)="[a-zA-Z0-9 .,#\-\+]+")*\s*\/?>/g,'');
     assert.equal(remainder,'',id+' '+remainder.slice(0,100));
-    assert(body && !seen.has(body) && !seen.has(id),id);
-    seen.add(body);seen.add(id);
+    const geometry=body.replace(/ (?:fill|stroke|opacity)="[^"]*"/g,'');
+    assert(body && !seen.has(geometry) && !seen.has(id),id);
+    seen.add(geometry);seen.add(id);
     const aliases=source==='lucide'?['图标 线稿 outline icon']:['卡通 彩色 插画 emoji cartoon'];
+    if(category==='动物伙伴')aliases.push('动物 萌宠 animal mascot');
+    if(category==='情绪与反馈')aliases.push('表情 emotion feedback');
+    if(category==='手势与动作')aliases.push('手势 gesture');
     if(category==='卡通角色')aliases.push('卡通人物 角色 character');
     if(key==='bear'||key==='teddy-bear')aliases.push('卡通小熊 动物伙伴 动物 animal');
     entries.push([source,id,name,category,[key,...tags,...aliases].join(' '),body]);
@@ -74,14 +78,26 @@ function install(notices, entries) {
     const size=source==='lucide'?24:32;
     const attrs=size===24?' fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"':'';
     const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+size+' '+(id==='fluent-swan'?33:size)+'"'+attrs+'><metadata>'+notices[source]+'</metadata>'+body+'</svg>';
-    return Object.freeze({id,name,category,tags,svg});
+    // The native template converter currently rejects opacity and even-odd fills.
+    const nativeReady=!/ (?:fill-rule="evenodd"|opacity=)/.test(body);
+    return Object.freeze({id,name,category,tags,svg,nativeReady});
   }));
   const byId=new Map(items.map(item=>[item.id,item]));
-  const normalize=s=>String(s).trim().toLowerCase().replace(/[-_]+/g,' ');
-  const keywords=items.map(x=>normalize([x.name,x.tags,x.category,x.id].join(' ')));
-  function search(query='',category=''){
-    const words=normalize(query).split(/\s+/);
-    return items.filter((x,i)=>(!category||category==='all'||category===x.category) && words.every(w=>keywords[i].includes(w)));
+  const normalize=s=>String(s).normalize('NFKC').toLowerCase().replace(/\ufe0f/g,'').replace(/[-_\s]+/g,' ').trim();
+  const wholeWords=new Set(['ai','rag','rl','rlhf','llm','gpu','cpu','moe','ocr','lora','cot','freeze','ice','like','可训练','喜欢']);
+  const keywords=items.map(x=>' '+normalize([x.name,x.tags,x.category,x.id].join(' '))+' ');
+  function search(query='',category='',nativeOnly=false){
+    const q=normalize(query);
+    const words=q.split(' ').map(w=>wholeWords.has(w)?' '+w+' ':w);
+    const exact=[], partial=[];
+    for(const [i,item] of items.entries()){
+      if(nativeOnly && !item.nativeReady)continue;
+      if(category && category!=='all' && category!==item.category)continue;
+      if(!words.every(w=>keywords[i].includes(w)))continue;
+      const direct=q && (q===item.name || q===normalize(item.id) || q===normalize(item.id.slice(item.id.indexOf('-')+1)));
+      (direct?exact:partial).push(item);
+    }
+    return exact.concat(partial);
   }
   const api=Object.freeze({items,search,get:id=>byId.get(id)});
   globalThis.AtlasVectors=api;
@@ -90,4 +106,3 @@ function install(notices, entries) {
 
 const temp=fs.mkdtempSync(path.join(tmpdir(),'atlas-icons-'));
 try {build(temp);} finally {fs.rmSync(temp,{recursive:true,force:true});}
-

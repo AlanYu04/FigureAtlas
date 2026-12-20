@@ -1,0 +1,3605 @@
+{
+ "brief": "Illustrate object permanence in an embodied task. An agent stores a red apple in one of two identical drawers and closes both. The shared observation is ambiguous. Show the correct retrieval action for each remembered history.",
+ "plan": {
+  "scene": {
+   "version": 1,
+   "name": "Object permanence in a two-drawer task",
+   "width": 1600,
+   "height": 840,
+   "nodes": [
+    {
+     "type": "rect",
+     "name": "White page",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 840,
+     "fill": "#FFFFFF",
+     "r": 0,
+     "stroke": "none",
+     "sw": 1
+    },
+    {
+     "type": "group",
+     "name": "History Left",
+     "children": [
+      {
+       "type": "text",
+       "name": "History A",
+       "x": 154,
+       "y": 22,
+       "w": 282,
+       "h": 37.82,
+       "text": "History A",
+       "size": 31,
+       "fill": "#A23D3D",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "type": "rect",
+       "name": "Underline",
+       "x": 211,
+       "y": 67,
+       "w": 168,
+       "h": 7,
+       "fill": "#FFDCDC",
+       "r": 3,
+       "stroke": "none",
+       "sw": 1
+      },
+      {
+       "type": "group",
+       "name": "Twin drawers",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Floor shadow",
+         "x": 216,
+         "y": 274,
+         "w": 336,
+         "h": 18,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 245,
+         "y": 254,
+         "w": 18,
+         "h": 29,
+         "fill": "#EDB889",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 505,
+         "y": 254,
+         "w": 18,
+         "h": 29,
+         "fill": "#EDB889",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Shell",
+         "x": 228,
+         "y": 180,
+         "w": 312,
+         "h": 90,
+         "fill": "#FFDCB4",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Top",
+         "d": "M 229 181 L 246 148 Q 248 144 254 144 L 514 144 Q 520 144 522 148 L 539 181 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Inlay",
+         "x": 237,
+         "y": 189,
+         "w": 294,
+         "h": 72,
+         "fill": "#EDB889",
+         "r": 3,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Open recess",
+         "x": 240,
+         "y": 191,
+         "w": 140,
+         "h": 67,
+         "fill": "#233646",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Drawer cavity",
+         "d": "M 251 200 L 369 200 L 380 263 L 240 263 Z",
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Base",
+         "d": "M 262 212 L 358 212 L 369 264 L 251 264 Z",
+         "fill": "#FFDCB4",
+         "stroke": "#233646",
+         "sw": 1.8,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Drawer wall",
+         "d": "M 251 200 L 240 254 L 251 262 L 262 212 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 1.7,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Drawer wall",
+         "d": "M 369 200 L 380 254 L 369 262 L 358 212 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 1.7,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Object shadow",
+         "x": 280,
+         "y": 236,
+         "w": 60,
+         "h": 14,
+         "fill": "#EDB889",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 240,
+         "y": 254,
+         "w": 140,
+         "h": 57,
+         "fill": "#FFF5E7",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 244,
+         "y": 303,
+         "w": 132,
+         "h": 5,
+         "fill": "#FCE2C9",
+         "r": 2,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 301,
+         "y": 278,
+         "w": 20,
+         "h": 16,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 301,
+         "y": 273,
+         "w": 18,
+         "h": 16,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 305,
+         "y": 277.5,
+         "w": 4,
+         "h": 3,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 388,
+         "y": 191,
+         "w": 140,
+         "h": 68,
+         "fill": "#FFF5E7",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 392,
+         "y": 251,
+         "w": 132,
+         "h": 5,
+         "fill": "#FCE2C9",
+         "r": 2,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 449,
+         "y": 215,
+         "w": 20,
+         "h": 16,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 449,
+         "y": 210,
+         "w": 18,
+         "h": 16,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 453,
+         "y": 214.5,
+         "w": 4,
+         "h": 3,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "name": "Retrieval robot",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Contact shadow",
+         "x": 47,
+         "y": 295,
+         "w": 144,
+         "h": 18,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Track",
+         "x": 67,
+         "y": 274,
+         "w": 106,
+         "h": 31,
+         "fill": "#233646",
+         "r": 15,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 73,
+         "y": 279,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 80,
+         "y": 286,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 108,
+         "y": 279,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 115,
+         "y": 286,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 143,
+         "y": 279,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 150,
+         "y": 286,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Antenna",
+         "d": "M 96 137 L 82 108",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Receiver",
+         "x": 73,
+         "y": 99,
+         "w": 16,
+         "h": 16,
+         "fill": "#FFDCB4",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Neck",
+         "x": 100,
+         "y": 200,
+         "w": 38,
+         "h": 32,
+         "fill": "#80959E",
+         "r": 9,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Hull",
+         "x": 78,
+         "y": 219,
+         "w": 85,
+         "h": 62,
+         "fill": "#FFFFFF",
+         "r": 25,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Lower shell",
+         "d": "M 83 259 Q 119 282 160 249 Q 161 278 140 279 L 102 279 Q 84 278 83 259 Z",
+         "fill": "#D6DFDF",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Status light",
+         "x": 128,
+         "y": 238,
+         "w": 20,
+         "h": 7,
+         "fill": "#FFDCDC",
+         "r": 3,
+         "stroke": "#233646",
+         "sw": 1.7
+        },
+        {
+         "type": "rect",
+         "name": "Earpiece",
+         "x": 169,
+         "y": 153,
+         "w": 16,
+         "h": 33,
+         "fill": "#BFCED4",
+         "r": 7,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Head",
+         "x": 60,
+         "y": 129,
+         "w": 120,
+         "h": 83,
+         "fill": "#FFFFFF",
+         "r": 32,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Shadow",
+         "d": "M 62 172 Q 73 200 123 201 L 154 201 Q 172 199 178 176 Q 176 209 151 210 L 92 210 Q 61 209 62 172 Z",
+         "fill": "#D6DFDF",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Faceplate",
+         "x": 87,
+         "y": 142,
+         "w": 87,
+         "h": 55,
+         "fill": "#233646",
+         "r": 22,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Eye",
+         "x": 111.5,
+         "y": 157,
+         "w": 11,
+         "h": 20,
+         "fill": "#B4DCDC",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Catchlight",
+         "x": 116,
+         "y": 161,
+         "w": 4,
+         "h": 4,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Eye",
+         "x": 149.5,
+         "y": 157,
+         "w": 11,
+         "h": 20,
+         "fill": "#B4DCDC",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Catchlight",
+         "x": 154,
+         "y": 161,
+         "w": 4,
+         "h": 4,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Smile",
+         "d": "M 130 178 Q 136 184 142 178",
+         "fill": "none",
+         "stroke": "#B4DCDC",
+         "sw": 2.6,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Hinge",
+         "x": 54,
+         "y": 151,
+         "w": 23,
+         "h": 41,
+         "fill": "#BFCED4",
+         "r": 10,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Hinge cap",
+         "x": 58,
+         "y": 157,
+         "w": 13,
+         "h": 29,
+         "fill": "#ECF3F4",
+         "r": 6,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Shine",
+         "d": "M 76 149 Q 79 138 93 137",
+         "fill": "none",
+         "stroke": "#D6DFDF",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Arm outline",
+         "d": "M 94 248 L 197 206 L 270 126",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 21,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Arm",
+         "d": "M 94 248 L 197 206 L 270 126",
+         "fill": "none",
+         "stroke": "#D6DFDF",
+         "sw": 16,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Shoulder",
+         "x": 78,
+         "y": 232,
+         "w": 32,
+         "h": 32,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Shoulder axle",
+         "x": 87,
+         "y": 241,
+         "w": 14,
+         "h": 14,
+         "fill": "#FFFFFF",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Elbow",
+         "x": 186,
+         "y": 195,
+         "w": 22,
+         "h": 22,
+         "fill": "#FFFFFF",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Gripper",
+         "d": "M 296 95 L 278 97 L 270 126 L 285 150 L 299 150",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 10,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Gripper enamel",
+         "d": "M 296 95 L 278 97 L 270 126 L 285 150 L 299 150",
+         "fill": "none",
+         "stroke": "#FFFFFF",
+         "sw": 5,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Wrist",
+         "x": 261,
+         "y": 117,
+         "w": 18,
+         "h": 18,
+         "fill": "#80959E",
+         "stroke": "#233646",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "name": "Apple",
+       "children": [
+        {
+         "type": "path",
+         "name": "Stem",
+         "d": "M 310 103.85 Q 310 88.65 304.3 84.85",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Leaf",
+         "d": "M 310.95 93.4 Q 317.6 76.3 333.75 83.9 Q 329.95 97.2 310.95 93.4 Z",
+         "fill": "#73B281",
+         "stroke": "#233646",
+         "sw": 2.2,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Fruit",
+         "d": "M 310 101 C 291 88.65 272.95 104.8 280.55 125.7 Q 289.1 153.25 305.25 145.65 Q 310 142.8 315.7 145.65 C 332.8 152.3 344.2 124.75 340.4 109.55 Q 334.7 89.6 310 101 Z",
+         "fill": "#F65A47",
+         "stroke": "#233646",
+         "sw": 2.6,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Red blush",
+         "d": "M 291.95 139.95 Q 300.5 144.7 308.1 139.95 C 327.1 139 337.55 118.1 333.75 102.9 Q 347.05 116.2 331.85 138.05 Q 325.2 148.5 315.7 143.75 Q 310 140.9 304.3 143.75 Q 295.75 145.65 291.95 139.95",
+         "fill": "#D43E38",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Glint",
+         "d": "M 291 114.3 Q 292.9 106.7 299.55 106.7",
+         "fill": "none",
+         "stroke": "#FFF3DB",
+         "sw": 5,
+         "dash": false
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 310 159 L 310 226",
+       "fill": "none",
+       "stroke": "#A23D3D",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 310 235 L 302 219 L 310 222 L 318 219 Z",
+       "fill": "#A23D3D",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      },
+      {
+       "type": "text",
+       "name": "Place left, then close",
+       "x": 102.5,
+       "y": 331,
+       "w": 385,
+       "h": 30.5,
+       "text": "Place left, then close",
+       "size": 25,
+       "fill": "#233646",
+       "bold": false,
+       "align": "center"
+      },
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 553 214 Q 600 214 657 276",
+       "fill": "none",
+       "stroke": "#233646",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 661.57 283.82 L 645.84 275.3 L 654.12 273.17 L 658.95 266.12 Z",
+       "fill": "#233646",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "Left memory",
+     "children": [
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 128 370 L 128 518",
+       "fill": "none",
+       "stroke": "#A23D3D",
+       "sw": 3,
+       "dash": true
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 128 527 L 120 511 L 128 514 L 136 511 Z",
+       "fill": "#A23D3D",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      },
+      {
+       "type": "ellipse",
+       "name": "Pivot",
+       "x": 82,
+       "y": 399,
+       "w": 92,
+       "h": 92,
+       "fill": "#FFFFFF",
+       "stroke": "#FFFFFF",
+       "sw": 6
+      },
+      {
+       "type": "ellipse",
+       "name": "Pivot",
+       "x": 88,
+       "y": 405,
+       "w": 80,
+       "h": 80,
+       "fill": "#FFDCDC",
+       "stroke": "#A23D3D",
+       "sw": 2
+      },
+      {
+       "type": "rect",
+       "name": "Memory outline",
+       "x": 102,
+       "y": 431,
+       "w": 52,
+       "h": 29,
+       "fill": "#FFFFFF",
+       "r": 4,
+       "stroke": "#A23D3D",
+       "sw": 2
+      },
+      {
+       "type": "rect",
+       "name": "Position cue",
+       "x": 104,
+       "y": 433,
+       "w": 23,
+       "h": 25,
+       "fill": "#FFDCDC",
+       "r": 2,
+       "stroke": "none",
+       "sw": 2.5
+      },
+      {
+       "type": "path",
+       "name": "Divider",
+       "d": "M 128 432 L 128 459",
+       "fill": "none",
+       "stroke": "#A23D3D",
+       "sw": 2,
+       "dash": false
+      },
+      {
+       "type": "group",
+       "name": "Apple",
+       "children": [
+        {
+         "type": "path",
+         "name": "Stem",
+         "d": "M 115 440.24 Q 115 435.76 113.32 434.64",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Leaf",
+         "d": "M 115.28 437.16 Q 117.24 432.12 122 434.36 Q 120.88 438.28 115.28 437.16 Z",
+         "fill": "#73B281",
+         "stroke": "#233646",
+         "sw": 2.2,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Fruit",
+         "d": "M 115 439.4 C 109.4 435.76 104.08 440.52 106.32 446.68 Q 108.84 454.8 113.6 452.56 Q 115 451.72 116.68 452.56 C 121.72 454.52 125.08 446.4 123.96 441.92 Q 122.28 436.04 115 439.4 Z",
+         "fill": "#F65A47",
+         "stroke": "#233646",
+         "sw": 2.6,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Red blush",
+         "d": "M 109.68 450.88 Q 112.2 452.28 114.44 450.88 C 120.04 450.6 123.12 444.44 122 439.96 Q 125.92 443.88 121.44 450.32 Q 119.48 453.4 116.68 452 Q 115 451.16 113.32 452 Q 110.8 452.56 109.68 450.88",
+         "fill": "#D43E38",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Glint",
+         "d": "M 109.4 443.32 Q 109.96 441.08 111.92 441.08",
+         "fill": "none",
+         "stroke": "#FFF3DB",
+         "sw": 5,
+         "dash": false
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Left memory",
+       "x": 192.5,
+       "y": 427,
+       "w": 245,
+       "h": 29.28,
+       "text": "Left memory",
+       "size": 24,
+       "fill": "#A23D3D",
+       "bold": true,
+       "align": "center"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "Action Left",
+     "children": [
+      {
+       "type": "group",
+       "name": "Twin drawers",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Floor shadow",
+         "x": 216,
+         "y": 692,
+         "w": 336,
+         "h": 18,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 245,
+         "y": 672,
+         "w": 18,
+         "h": 29,
+         "fill": "#EDB889",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 505,
+         "y": 672,
+         "w": 18,
+         "h": 29,
+         "fill": "#EDB889",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Shell",
+         "x": 228,
+         "y": 598,
+         "w": 312,
+         "h": 90,
+         "fill": "#FFDCB4",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Top",
+         "d": "M 229 599 L 246 566 Q 248 562 254 562 L 514 562 Q 520 562 522 566 L 539 599 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Inlay",
+         "x": 237,
+         "y": 607,
+         "w": 294,
+         "h": 72,
+         "fill": "#EDB889",
+         "r": 3,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Open recess",
+         "x": 240,
+         "y": 609,
+         "w": 140,
+         "h": 67,
+         "fill": "#233646",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Drawer cavity",
+         "d": "M 251 618 L 369 618 L 380 681 L 240 681 Z",
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Base",
+         "d": "M 262 630 L 358 630 L 369 682 L 251 682 Z",
+         "fill": "#FFDCB4",
+         "stroke": "#233646",
+         "sw": 1.8,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Drawer wall",
+         "d": "M 251 618 L 240 672 L 251 680 L 262 630 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 1.7,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Drawer wall",
+         "d": "M 369 618 L 380 672 L 369 680 L 358 630 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 1.7,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Object shadow",
+         "x": 280,
+         "y": 654,
+         "w": 60,
+         "h": 14,
+         "fill": "#EDB889",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "group",
+         "name": "Apple",
+         "children": [
+          {
+           "type": "path",
+           "name": "Stem",
+           "d": "M 310 626.04 Q 310 611.96 304.72 608.44",
+           "fill": "none",
+           "stroke": "#233646",
+           "sw": 4,
+           "dash": false
+          },
+          {
+           "type": "path",
+           "name": "Leaf",
+           "d": "M 310.88 616.36 Q 317.04 600.52 332 607.56 Q 328.48 619.88 310.88 616.36 Z",
+           "fill": "#73B281",
+           "stroke": "#233646",
+           "sw": 2.2,
+           "dash": false
+          },
+          {
+           "type": "path",
+           "name": "Fruit",
+           "d": "M 310 623.4 C 292.4 611.96 275.68 626.92 282.72 646.28 Q 290.64 671.8 305.6 664.76 Q 310 662.12 315.28 664.76 C 331.12 670.92 341.68 645.4 338.16 631.32 Q 332.88 612.84 310 623.4 Z",
+           "fill": "#F65A47",
+           "stroke": "#233646",
+           "sw": 2.6,
+           "dash": false
+          },
+          {
+           "type": "path",
+           "name": "Red blush",
+           "d": "M 293.28 659.48 Q 301.2 663.88 308.24 659.48 C 325.84 658.6 335.52 639.24 332 625.16 Q 344.32 637.48 330.24 657.72 Q 324.08 667.4 315.28 663 Q 310 660.36 304.72 663 Q 296.8 664.76 293.28 659.48",
+           "fill": "#D43E38",
+           "stroke": "none",
+           "sw": 2.4,
+           "dash": false
+          },
+          {
+           "type": "path",
+           "name": "Glint",
+           "d": "M 292.4 635.72 Q 294.16 628.68 300.32 628.68",
+           "fill": "none",
+           "stroke": "#FFF3DB",
+           "sw": 5,
+           "dash": false
+          }
+         ]
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 240,
+         "y": 672,
+         "w": 140,
+         "h": 57,
+         "fill": "#FFF5E7",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 244,
+         "y": 721,
+         "w": 132,
+         "h": 5,
+         "fill": "#FCE2C9",
+         "r": 2,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 301,
+         "y": 696,
+         "w": 20,
+         "h": 16,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 301,
+         "y": 691,
+         "w": 18,
+         "h": 16,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 305,
+         "y": 695.5,
+         "w": 4,
+         "h": 3,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 388,
+         "y": 609,
+         "w": 140,
+         "h": 68,
+         "fill": "#FFF5E7",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 392,
+         "y": 669,
+         "w": 132,
+         "h": 5,
+         "fill": "#FCE2C9",
+         "r": 2,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 449,
+         "y": 633,
+         "w": 20,
+         "h": 16,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 449,
+         "y": 628,
+         "w": 18,
+         "h": 16,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 453,
+         "y": 632.5,
+         "w": 4,
+         "h": 3,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "name": "Retrieval robot",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Contact shadow",
+         "x": 47,
+         "y": 766,
+         "w": 144,
+         "h": 18,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Track",
+         "x": 67,
+         "y": 745,
+         "w": 106,
+         "h": 31,
+         "fill": "#233646",
+         "r": 15,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 73,
+         "y": 750,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 80,
+         "y": 757,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 108,
+         "y": 750,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 115,
+         "y": 757,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 143,
+         "y": 750,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 150,
+         "y": 757,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Antenna",
+         "d": "M 96 608 L 82 579",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Receiver",
+         "x": 73,
+         "y": 570,
+         "w": 16,
+         "h": 16,
+         "fill": "#FFDCB4",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Neck",
+         "x": 100,
+         "y": 671,
+         "w": 38,
+         "h": 32,
+         "fill": "#80959E",
+         "r": 9,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Hull",
+         "x": 78,
+         "y": 690,
+         "w": 85,
+         "h": 62,
+         "fill": "#FFFFFF",
+         "r": 25,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Lower shell",
+         "d": "M 83 730 Q 119 753 160 720 Q 161 749 140 750 L 102 750 Q 84 749 83 730 Z",
+         "fill": "#D6DFDF",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Status light",
+         "x": 128,
+         "y": 709,
+         "w": 20,
+         "h": 7,
+         "fill": "#FFDCDC",
+         "r": 3,
+         "stroke": "#233646",
+         "sw": 1.7
+        },
+        {
+         "type": "rect",
+         "name": "Earpiece",
+         "x": 169,
+         "y": 624,
+         "w": 16,
+         "h": 33,
+         "fill": "#BFCED4",
+         "r": 7,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Head",
+         "x": 60,
+         "y": 600,
+         "w": 120,
+         "h": 83,
+         "fill": "#FFFFFF",
+         "r": 32,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Shadow",
+         "d": "M 62 643 Q 73 671 123 672 L 154 672 Q 172 670 178 647 Q 176 680 151 681 L 92 681 Q 61 680 62 643 Z",
+         "fill": "#D6DFDF",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Faceplate",
+         "x": 87,
+         "y": 613,
+         "w": 87,
+         "h": 55,
+         "fill": "#233646",
+         "r": 22,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Eye",
+         "x": 111.5,
+         "y": 628,
+         "w": 11,
+         "h": 20,
+         "fill": "#B4DCDC",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Catchlight",
+         "x": 116,
+         "y": 632,
+         "w": 4,
+         "h": 4,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Eye",
+         "x": 149.5,
+         "y": 628,
+         "w": 11,
+         "h": 20,
+         "fill": "#B4DCDC",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Catchlight",
+         "x": 154,
+         "y": 632,
+         "w": 4,
+         "h": 4,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Smile",
+         "d": "M 130 649 Q 136 655 142 649",
+         "fill": "none",
+         "stroke": "#B4DCDC",
+         "sw": 2.6,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Hinge",
+         "x": 54,
+         "y": 622,
+         "w": 23,
+         "h": 41,
+         "fill": "#BFCED4",
+         "r": 10,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Hinge cap",
+         "x": 58,
+         "y": 628,
+         "w": 13,
+         "h": 29,
+         "fill": "#ECF3F4",
+         "r": 6,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Shine",
+         "d": "M 76 620 Q 79 609 93 608",
+         "fill": "none",
+         "stroke": "#D6DFDF",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Arm outline",
+         "d": "M 94 719 L 200 730 L 282 700",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 21,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Arm",
+         "d": "M 94 719 L 200 730 L 282 700",
+         "fill": "none",
+         "stroke": "#D6DFDF",
+         "sw": 16,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Shoulder",
+         "x": 78,
+         "y": 703,
+         "w": 32,
+         "h": 32,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Shoulder axle",
+         "x": 87,
+         "y": 712,
+         "w": 14,
+         "h": 14,
+         "fill": "#FFFFFF",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Elbow",
+         "x": 189,
+         "y": 719,
+         "w": 22,
+         "h": 22,
+         "fill": "#FFFFFF",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Gripper",
+         "d": "M 315 684 L 300 684 L 282 700 L 300 714 L 315 714",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 10,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Gripper enamel",
+         "d": "M 315 684 L 300 684 L 282 700 L 300 714 L 315 714",
+         "fill": "none",
+         "stroke": "#FFFFFF",
+         "sw": 5,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Wrist",
+         "x": 273,
+         "y": 691,
+         "w": 18,
+         "h": 18,
+         "fill": "#80959E",
+         "stroke": "#233646",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Open left drawer",
+       "x": 99,
+       "y": 785,
+       "w": 392,
+       "h": 35.38,
+       "text": "Open left drawer",
+       "size": 29,
+       "fill": "#A23D3D",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 589 468 Q 561 524 500 536",
+       "fill": "none",
+       "stroke": "#233646",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 494.03 537.26 L 507.42 525.39 L 506.59 533.89 L 511.56 540.85 Z",
+       "fill": "#233646",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Emphasis",
+       "d": "M 276 617 L 267 609 M 310 594 L 310 583 M 344 617 L 353 609",
+       "fill": "none",
+       "stroke": "#A23D3D",
+       "sw": 3,
+       "dash": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "History Right",
+     "children": [
+      {
+       "type": "text",
+       "name": "History B",
+       "x": 1164,
+       "y": 22,
+       "w": 282,
+       "h": 37.82,
+       "text": "History B",
+       "size": 31,
+       "fill": "#115F64",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "type": "rect",
+       "name": "Underline",
+       "x": 1221,
+       "y": 67,
+       "w": 168,
+       "h": 7,
+       "fill": "#B4DCDC",
+       "r": 3,
+       "stroke": "none",
+       "sw": 1
+      },
+      {
+       "type": "group",
+       "name": "Twin drawers",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Floor shadow",
+         "x": 1048,
+         "y": 274,
+         "w": 336,
+         "h": 18,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 1077,
+         "y": 254,
+         "w": 18,
+         "h": 29,
+         "fill": "#EDB889",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 1337,
+         "y": 254,
+         "w": 18,
+         "h": 29,
+         "fill": "#EDB889",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Shell",
+         "x": 1060,
+         "y": 180,
+         "w": 312,
+         "h": 90,
+         "fill": "#FFDCB4",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Top",
+         "d": "M 1061 181 L 1078 148 Q 1080 144 1086 144 L 1346 144 Q 1352 144 1354 148 L 1371 181 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Inlay",
+         "x": 1069,
+         "y": 189,
+         "w": 294,
+         "h": 72,
+         "fill": "#EDB889",
+         "r": 3,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 1072,
+         "y": 191,
+         "w": 140,
+         "h": 68,
+         "fill": "#FFF5E7",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 1076,
+         "y": 251,
+         "w": 132,
+         "h": 5,
+         "fill": "#FCE2C9",
+         "r": 2,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 1133,
+         "y": 215,
+         "w": 20,
+         "h": 16,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 1133,
+         "y": 210,
+         "w": 18,
+         "h": 16,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 1137,
+         "y": 214.5,
+         "w": 4,
+         "h": 3,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Open recess",
+         "x": 1220,
+         "y": 191,
+         "w": 140,
+         "h": 67,
+         "fill": "#233646",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Drawer cavity",
+         "d": "M 1231 200 L 1349 200 L 1360 263 L 1220 263 Z",
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Base",
+         "d": "M 1242 212 L 1338 212 L 1349 264 L 1231 264 Z",
+         "fill": "#FFDCB4",
+         "stroke": "#233646",
+         "sw": 1.8,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Drawer wall",
+         "d": "M 1231 200 L 1220 254 L 1231 262 L 1242 212 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 1.7,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Drawer wall",
+         "d": "M 1349 200 L 1360 254 L 1349 262 L 1338 212 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 1.7,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Object shadow",
+         "x": 1260,
+         "y": 236,
+         "w": 60,
+         "h": 14,
+         "fill": "#EDB889",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 1220,
+         "y": 254,
+         "w": 140,
+         "h": 57,
+         "fill": "#FFF5E7",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 1224,
+         "y": 303,
+         "w": 132,
+         "h": 5,
+         "fill": "#FCE2C9",
+         "r": 2,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 1281,
+         "y": 278,
+         "w": 20,
+         "h": 16,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 1281,
+         "y": 273,
+         "w": 18,
+         "h": 16,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 1285,
+         "y": 277.5,
+         "w": 4,
+         "h": 3,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "name": "Retrieval robot",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Contact shadow",
+         "x": 1409,
+         "y": 295,
+         "w": 144,
+         "h": 18,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Track",
+         "x": 1427,
+         "y": 274,
+         "w": 106,
+         "h": 31,
+         "fill": "#233646",
+         "r": 15,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 1505,
+         "y": 279,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 1512,
+         "y": 286,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 1470,
+         "y": 279,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 1477,
+         "y": 286,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 1435,
+         "y": 279,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 1442,
+         "y": 286,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Antenna",
+         "d": "M 1504 137 L 1518 108",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Receiver",
+         "x": 1511,
+         "y": 99,
+         "w": 16,
+         "h": 16,
+         "fill": "#FFDCB4",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Neck",
+         "x": 1462,
+         "y": 200,
+         "w": 38,
+         "h": 32,
+         "fill": "#80959E",
+         "r": 9,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Hull",
+         "x": 1437,
+         "y": 219,
+         "w": 85,
+         "h": 62,
+         "fill": "#FFFFFF",
+         "r": 25,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Lower shell",
+         "d": "M 1517 259 Q 1481 282 1440 249 Q 1439 278 1460 279 L 1498 279 Q 1516 278 1517 259 Z",
+         "fill": "#D6DFDF",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Status light",
+         "x": 1452,
+         "y": 238,
+         "w": 20,
+         "h": 7,
+         "fill": "#B4DCDC",
+         "r": 3,
+         "stroke": "#233646",
+         "sw": 1.7
+        },
+        {
+         "type": "rect",
+         "name": "Earpiece",
+         "x": 1415,
+         "y": 153,
+         "w": 16,
+         "h": 33,
+         "fill": "#BFCED4",
+         "r": 7,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Head",
+         "x": 1420,
+         "y": 129,
+         "w": 120,
+         "h": 83,
+         "fill": "#FFFFFF",
+         "r": 32,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Shadow",
+         "d": "M 1538 172 Q 1527 200 1477 201 L 1446 201 Q 1428 199 1422 176 Q 1424 209 1449 210 L 1508 210 Q 1539 209 1538 172 Z",
+         "fill": "#D6DFDF",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Faceplate",
+         "x": 1426,
+         "y": 142,
+         "w": 87,
+         "h": 55,
+         "fill": "#233646",
+         "r": 22,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Eye",
+         "x": 1477.5,
+         "y": 157,
+         "w": 11,
+         "h": 20,
+         "fill": "#B4DCDC",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Catchlight",
+         "x": 1480,
+         "y": 161,
+         "w": 4,
+         "h": 4,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Eye",
+         "x": 1439.5,
+         "y": 157,
+         "w": 11,
+         "h": 20,
+         "fill": "#B4DCDC",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Catchlight",
+         "x": 1442,
+         "y": 161,
+         "w": 4,
+         "h": 4,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Smile",
+         "d": "M 1470 178 Q 1464 184 1458 178",
+         "fill": "none",
+         "stroke": "#B4DCDC",
+         "sw": 2.6,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Hinge",
+         "x": 1523,
+         "y": 151,
+         "w": 23,
+         "h": 41,
+         "fill": "#BFCED4",
+         "r": 10,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Hinge cap",
+         "x": 1529,
+         "y": 157,
+         "w": 13,
+         "h": 29,
+         "fill": "#ECF3F4",
+         "r": 6,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Shine",
+         "d": "M 1524 149 Q 1521 138 1507 137",
+         "fill": "none",
+         "stroke": "#D6DFDF",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Arm outline",
+         "d": "M 1506 248 L 1403 206 L 1330 126",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 21,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Arm",
+         "d": "M 1506 248 L 1403 206 L 1330 126",
+         "fill": "none",
+         "stroke": "#D6DFDF",
+         "sw": 16,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Shoulder",
+         "x": 1490,
+         "y": 232,
+         "w": 32,
+         "h": 32,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Shoulder axle",
+         "x": 1499,
+         "y": 241,
+         "w": 14,
+         "h": 14,
+         "fill": "#FFFFFF",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Elbow",
+         "x": 1392,
+         "y": 195,
+         "w": 22,
+         "h": 22,
+         "fill": "#FFFFFF",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Gripper",
+         "d": "M 1304 95 L 1322 97 L 1330 126 L 1315 150 L 1301 150",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 10,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Gripper enamel",
+         "d": "M 1304 95 L 1322 97 L 1330 126 L 1315 150 L 1301 150",
+         "fill": "none",
+         "stroke": "#FFFFFF",
+         "sw": 5,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Wrist",
+         "x": 1321,
+         "y": 117,
+         "w": 18,
+         "h": 18,
+         "fill": "#80959E",
+         "stroke": "#233646",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "name": "Apple",
+       "children": [
+        {
+         "type": "path",
+         "name": "Stem",
+         "d": "M 1290 103.85 Q 1290 88.65 1284.3 84.85",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Leaf",
+         "d": "M 1290.95 93.4 Q 1297.6 76.3 1313.75 83.9 Q 1309.95 97.2 1290.95 93.4 Z",
+         "fill": "#73B281",
+         "stroke": "#233646",
+         "sw": 2.2,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Fruit",
+         "d": "M 1290 101 C 1271 88.65 1252.95 104.8 1260.55 125.7 Q 1269.1 153.25 1285.25 145.65 Q 1290 142.8 1295.7 145.65 C 1312.8 152.3 1324.2 124.75 1320.4 109.55 Q 1314.7 89.6 1290 101 Z",
+         "fill": "#F65A47",
+         "stroke": "#233646",
+         "sw": 2.6,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Red blush",
+         "d": "M 1271.95 139.95 Q 1280.5 144.7 1288.1 139.95 C 1307.1 139 1317.55 118.1 1313.75 102.9 Q 1327.05 116.2 1311.85 138.05 Q 1305.2 148.5 1295.7 143.75 Q 1290 140.9 1284.3 143.75 Q 1275.75 145.65 1271.95 139.95",
+         "fill": "#D43E38",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Glint",
+         "d": "M 1271 114.3 Q 1272.9 106.7 1279.55 106.7",
+         "fill": "none",
+         "stroke": "#FFF3DB",
+         "sw": 5,
+         "dash": false
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 1290 159 L 1290 226",
+       "fill": "none",
+       "stroke": "#115F64",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 1290 235 L 1282 219 L 1290 222 L 1298 219 Z",
+       "fill": "#115F64",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      },
+      {
+       "type": "text",
+       "name": "Place right, then close",
+       "x": 1112.5,
+       "y": 331,
+       "w": 385,
+       "h": 30.5,
+       "text": "Place right, then close",
+       "size": 25,
+       "fill": "#233646",
+       "bold": false,
+       "align": "center"
+      },
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 1047 214 Q 1000 214 943 276",
+       "fill": "none",
+       "stroke": "#233646",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 938.43 283.82 L 941.05 266.12 L 945.88 273.17 L 954.16 275.3 Z",
+       "fill": "#233646",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "Right memory",
+     "children": [
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 1472 370 L 1472 518",
+       "fill": "none",
+       "stroke": "#115F64",
+       "sw": 3,
+       "dash": true
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 1472 527 L 1464 511 L 1472 514 L 1480 511 Z",
+       "fill": "#115F64",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      },
+      {
+       "type": "ellipse",
+       "name": "Pivot",
+       "x": 1426,
+       "y": 399,
+       "w": 92,
+       "h": 92,
+       "fill": "#FFFFFF",
+       "stroke": "#FFFFFF",
+       "sw": 6
+      },
+      {
+       "type": "ellipse",
+       "name": "Pivot",
+       "x": 1432,
+       "y": 405,
+       "w": 80,
+       "h": 80,
+       "fill": "#B4DCDC",
+       "stroke": "#115F64",
+       "sw": 2
+      },
+      {
+       "type": "rect",
+       "name": "Memory outline",
+       "x": 1446,
+       "y": 431,
+       "w": 52,
+       "h": 29,
+       "fill": "#FFFFFF",
+       "r": 4,
+       "stroke": "#115F64",
+       "sw": 2
+      },
+      {
+       "type": "rect",
+       "name": "Position cue",
+       "x": 1473,
+       "y": 433,
+       "w": 23,
+       "h": 25,
+       "fill": "#B4DCDC",
+       "r": 2,
+       "stroke": "none",
+       "sw": 2.5
+      },
+      {
+       "type": "path",
+       "name": "Divider",
+       "d": "M 1472 432 L 1472 459",
+       "fill": "none",
+       "stroke": "#115F64",
+       "sw": 2,
+       "dash": false
+      },
+      {
+       "type": "group",
+       "name": "Apple",
+       "children": [
+        {
+         "type": "path",
+         "name": "Stem",
+         "d": "M 1485 440.24 Q 1485 435.76 1483.32 434.64",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Leaf",
+         "d": "M 1485.28 437.16 Q 1487.24 432.12 1492 434.36 Q 1490.88 438.28 1485.28 437.16 Z",
+         "fill": "#73B281",
+         "stroke": "#233646",
+         "sw": 2.2,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Fruit",
+         "d": "M 1485 439.4 C 1479.4 435.76 1474.08 440.52 1476.32 446.68 Q 1478.84 454.8 1483.6 452.56 Q 1485 451.72 1486.68 452.56 C 1491.72 454.52 1495.08 446.4 1493.96 441.92 Q 1492.28 436.04 1485 439.4 Z",
+         "fill": "#F65A47",
+         "stroke": "#233646",
+         "sw": 2.6,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Red blush",
+         "d": "M 1479.68 450.88 Q 1482.2 452.28 1484.44 450.88 C 1490.04 450.6 1493.12 444.44 1492 439.96 Q 1495.92 443.88 1491.44 450.32 Q 1489.48 453.4 1486.68 452 Q 1485 451.16 1483.32 452 Q 1480.8 452.56 1479.68 450.88",
+         "fill": "#D43E38",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Glint",
+         "d": "M 1479.4 443.32 Q 1479.96 441.08 1481.92 441.08",
+         "fill": "none",
+         "stroke": "#FFF3DB",
+         "sw": 5,
+         "dash": false
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Right memory",
+       "x": 1162.5,
+       "y": 427,
+       "w": 245,
+       "h": 29.28,
+       "text": "Right memory",
+       "size": 24,
+       "fill": "#115F64",
+       "bold": true,
+       "align": "center"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "Action Right",
+     "children": [
+      {
+       "type": "group",
+       "name": "Twin drawers",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Floor shadow",
+         "x": 1048,
+         "y": 692,
+         "w": 336,
+         "h": 18,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 1077,
+         "y": 672,
+         "w": 18,
+         "h": 29,
+         "fill": "#EDB889",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 1337,
+         "y": 672,
+         "w": 18,
+         "h": 29,
+         "fill": "#EDB889",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Shell",
+         "x": 1060,
+         "y": 598,
+         "w": 312,
+         "h": 90,
+         "fill": "#FFDCB4",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Top",
+         "d": "M 1061 599 L 1078 566 Q 1080 562 1086 562 L 1346 562 Q 1352 562 1354 566 L 1371 599 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Inlay",
+         "x": 1069,
+         "y": 607,
+         "w": 294,
+         "h": 72,
+         "fill": "#EDB889",
+         "r": 3,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 1072,
+         "y": 609,
+         "w": 140,
+         "h": 68,
+         "fill": "#FFF5E7",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 1076,
+         "y": 669,
+         "w": 132,
+         "h": 5,
+         "fill": "#FCE2C9",
+         "r": 2,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 1133,
+         "y": 633,
+         "w": 20,
+         "h": 16,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 1133,
+         "y": 628,
+         "w": 18,
+         "h": 16,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 1137,
+         "y": 632.5,
+         "w": 4,
+         "h": 3,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Open recess",
+         "x": 1220,
+         "y": 609,
+         "w": 140,
+         "h": 67,
+         "fill": "#233646",
+         "r": 4,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Drawer cavity",
+         "d": "M 1231 618 L 1349 618 L 1360 681 L 1220 681 Z",
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Base",
+         "d": "M 1242 630 L 1338 630 L 1349 682 L 1231 682 Z",
+         "fill": "#FFDCB4",
+         "stroke": "#233646",
+         "sw": 1.8,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Drawer wall",
+         "d": "M 1231 618 L 1220 672 L 1231 680 L 1242 630 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 1.7,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Drawer wall",
+         "d": "M 1349 618 L 1360 672 L 1349 680 L 1338 630 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 1.7,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Object shadow",
+         "x": 1260,
+         "y": 654,
+         "w": 60,
+         "h": 14,
+         "fill": "#EDB889",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "group",
+         "name": "Apple",
+         "children": [
+          {
+           "type": "path",
+           "name": "Stem",
+           "d": "M 1290 626.04 Q 1290 611.96 1284.72 608.44",
+           "fill": "none",
+           "stroke": "#233646",
+           "sw": 4,
+           "dash": false
+          },
+          {
+           "type": "path",
+           "name": "Leaf",
+           "d": "M 1290.88 616.36 Q 1297.04 600.52 1312 607.56 Q 1308.48 619.88 1290.88 616.36 Z",
+           "fill": "#73B281",
+           "stroke": "#233646",
+           "sw": 2.2,
+           "dash": false
+          },
+          {
+           "type": "path",
+           "name": "Fruit",
+           "d": "M 1290 623.4 C 1272.4 611.96 1255.68 626.92 1262.72 646.28 Q 1270.64 671.8 1285.6 664.76 Q 1290 662.12 1295.28 664.76 C 1311.12 670.92 1321.68 645.4 1318.16 631.32 Q 1312.88 612.84 1290 623.4 Z",
+           "fill": "#F65A47",
+           "stroke": "#233646",
+           "sw": 2.6,
+           "dash": false
+          },
+          {
+           "type": "path",
+           "name": "Red blush",
+           "d": "M 1273.28 659.48 Q 1281.2 663.88 1288.24 659.48 C 1305.84 658.6 1315.52 639.24 1312 625.16 Q 1324.32 637.48 1310.24 657.72 Q 1304.08 667.4 1295.28 663 Q 1290 660.36 1284.72 663 Q 1276.8 664.76 1273.28 659.48",
+           "fill": "#D43E38",
+           "stroke": "none",
+           "sw": 2.4,
+           "dash": false
+          },
+          {
+           "type": "path",
+           "name": "Glint",
+           "d": "M 1272.4 635.72 Q 1274.16 628.68 1280.32 628.68",
+           "fill": "none",
+           "stroke": "#FFF3DB",
+           "sw": 5,
+           "dash": false
+          }
+         ]
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 1220,
+         "y": 672,
+         "w": 140,
+         "h": 57,
+         "fill": "#FFF5E7",
+         "r": 5,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 1224,
+         "y": 721,
+         "w": 132,
+         "h": 5,
+         "fill": "#FCE2C9",
+         "r": 2,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 1281,
+         "y": 696,
+         "w": 20,
+         "h": 16,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 1281,
+         "y": 691,
+         "w": 18,
+         "h": 16,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 1285,
+         "y": 695.5,
+         "w": 4,
+         "h": 3,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "group",
+       "name": "Retrieval robot",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Contact shadow",
+         "x": 1409,
+         "y": 766,
+         "w": 144,
+         "h": 18,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Track",
+         "x": 1427,
+         "y": 745,
+         "w": 106,
+         "h": 31,
+         "fill": "#233646",
+         "r": 15,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 1505,
+         "y": 750,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 1512,
+         "y": 757,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 1470,
+         "y": 750,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 1477,
+         "y": 757,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Wheel",
+         "x": 1435,
+         "y": 750,
+         "w": 22,
+         "h": 22,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Axle",
+         "x": 1442,
+         "y": 757,
+         "w": 8,
+         "h": 8,
+         "fill": "#233646",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Antenna",
+         "d": "M 1504 608 L 1518 579",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Receiver",
+         "x": 1511,
+         "y": 570,
+         "w": 16,
+         "h": 16,
+         "fill": "#FFDCB4",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Neck",
+         "x": 1462,
+         "y": 671,
+         "w": 38,
+         "h": 32,
+         "fill": "#80959E",
+         "r": 9,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Hull",
+         "x": 1437,
+         "y": 690,
+         "w": 85,
+         "h": 62,
+         "fill": "#FFFFFF",
+         "r": 25,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Lower shell",
+         "d": "M 1517 730 Q 1481 753 1440 720 Q 1439 749 1460 750 L 1498 750 Q 1516 749 1517 730 Z",
+         "fill": "#D6DFDF",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Status light",
+         "x": 1452,
+         "y": 709,
+         "w": 20,
+         "h": 7,
+         "fill": "#B4DCDC",
+         "r": 3,
+         "stroke": "#233646",
+         "sw": 1.7
+        },
+        {
+         "type": "rect",
+         "name": "Earpiece",
+         "x": 1415,
+         "y": 624,
+         "w": 16,
+         "h": 33,
+         "fill": "#BFCED4",
+         "r": 7,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Head",
+         "x": 1420,
+         "y": 600,
+         "w": 120,
+         "h": 83,
+         "fill": "#FFFFFF",
+         "r": 32,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Shadow",
+         "d": "M 1538 643 Q 1527 671 1477 672 L 1446 672 Q 1428 670 1422 647 Q 1424 680 1449 681 L 1508 681 Q 1539 680 1538 643 Z",
+         "fill": "#D6DFDF",
+         "stroke": "none",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Faceplate",
+         "x": 1426,
+         "y": 613,
+         "w": 87,
+         "h": 55,
+         "fill": "#233646",
+         "r": 22,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Eye",
+         "x": 1477.5,
+         "y": 628,
+         "w": 11,
+         "h": 20,
+         "fill": "#B4DCDC",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Catchlight",
+         "x": 1480,
+         "y": 632,
+         "w": 4,
+         "h": 4,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Eye",
+         "x": 1439.5,
+         "y": 628,
+         "w": 11,
+         "h": 20,
+         "fill": "#B4DCDC",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Catchlight",
+         "x": 1442,
+         "y": 632,
+         "w": 4,
+         "h": 4,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Smile",
+         "d": "M 1470 649 Q 1464 655 1458 649",
+         "fill": "none",
+         "stroke": "#B4DCDC",
+         "sw": 2.6,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Hinge",
+         "x": 1523,
+         "y": 622,
+         "w": 23,
+         "h": 41,
+         "fill": "#BFCED4",
+         "r": 10,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Hinge cap",
+         "x": 1529,
+         "y": 628,
+         "w": 13,
+         "h": 29,
+         "fill": "#ECF3F4",
+         "r": 6,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Shine",
+         "d": "M 1524 620 Q 1521 609 1507 608",
+         "fill": "none",
+         "stroke": "#D6DFDF",
+         "sw": 4,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Arm outline",
+         "d": "M 1506 719 L 1400 730 L 1318 700",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 21,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Arm",
+         "d": "M 1506 719 L 1400 730 L 1318 700",
+         "fill": "none",
+         "stroke": "#D6DFDF",
+         "sw": 16,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Shoulder",
+         "x": 1490,
+         "y": 703,
+         "w": 32,
+         "h": 32,
+         "fill": "#BFCED4",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Shoulder axle",
+         "x": 1499,
+         "y": 712,
+         "w": 14,
+         "h": 14,
+         "fill": "#FFFFFF",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Elbow",
+         "x": 1389,
+         "y": 719,
+         "w": 22,
+         "h": 22,
+         "fill": "#FFFFFF",
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Gripper",
+         "d": "M 1285 684 L 1300 684 L 1318 700 L 1300 714 L 1285 714",
+         "fill": "none",
+         "stroke": "#233646",
+         "sw": 10,
+         "dash": false
+        },
+        {
+         "type": "path",
+         "name": "Gripper enamel",
+         "d": "M 1285 684 L 1300 684 L 1318 700 L 1300 714 L 1285 714",
+         "fill": "none",
+         "stroke": "#FFFFFF",
+         "sw": 5,
+         "dash": false
+        },
+        {
+         "type": "ellipse",
+         "name": "Wrist",
+         "x": 1309,
+         "y": 691,
+         "w": 18,
+         "h": 18,
+         "fill": "#80959E",
+         "stroke": "#233646",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "name": "Open right drawer",
+       "x": 1109,
+       "y": 785,
+       "w": 392,
+       "h": 35.38,
+       "text": "Open right drawer",
+       "size": 29,
+       "fill": "#115F64",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 1011 468 Q 1039 524 1100 536",
+       "fill": "none",
+       "stroke": "#233646",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 1105.97 537.26 L 1088.44 540.85 L 1093.41 533.89 L 1092.58 525.39 Z",
+       "fill": "#233646",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Emphasis",
+       "d": "M 1324 617 L 1333 609 M 1290 594 L 1290 583 M 1256 617 L 1247 609",
+       "fill": "none",
+       "stroke": "#115F64",
+       "sw": 3,
+       "dash": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "Common observation",
+     "children": [
+      {
+       "type": "text",
+       "name": "Shared observation",
+       "x": 602.5,
+       "y": 133,
+       "w": 395,
+       "h": 37.82,
+       "text": "Shared observation",
+       "size": 31,
+       "fill": "#233646",
+       "bold": true,
+       "align": "center"
+      },
+      {
+       "type": "text",
+       "name": "Both drawers closed",
+       "x": 616.5,
+       "y": 184,
+       "w": 367,
+       "h": 29.28,
+       "text": "Both drawers closed",
+       "size": 24,
+       "fill": "#617883",
+       "bold": false,
+       "align": "center"
+      },
+      {
+       "type": "path",
+       "name": "Camera framing",
+       "d": "M 598 295 L 598 267 Q 598 260 605 260 L 633 260",
+       "fill": "none",
+       "stroke": "#80959E",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Camera framing",
+       "d": "M 598 491 L 598 519 Q 598 526 605 526 L 633 526",
+       "fill": "none",
+       "stroke": "#80959E",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Camera framing",
+       "d": "M 1002 295 L 1002 267 Q 1002 260 995 260 L 967 260",
+       "fill": "none",
+       "stroke": "#80959E",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Camera framing",
+       "d": "M 1002 491 L 1002 519 Q 1002 526 995 526 L 967 526",
+       "fill": "none",
+       "stroke": "#80959E",
+       "sw": 3,
+       "dash": false
+      },
+      {
+       "type": "group",
+       "name": "Twin drawers",
+       "children": [
+        {
+         "type": "ellipse",
+         "name": "Floor shadow",
+         "x": 608.48,
+         "y": 463.7,
+         "w": 383.03999999999996,
+         "h": 20.52,
+         "fill": "#ECF3F4",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 641.54,
+         "y": 440.9,
+         "w": 20.52,
+         "h": 33.059999999999995,
+         "fill": "#EDB889",
+         "r": 4.56,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Beech foot",
+         "x": 937.94,
+         "y": 440.9,
+         "w": 20.52,
+         "h": 33.059999999999995,
+         "fill": "#EDB889",
+         "r": 4.56,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Shell",
+         "x": 622.16,
+         "y": 356.54,
+         "w": 355.67999999999995,
+         "h": 102.6,
+         "fill": "#FFDCB4",
+         "r": 5.699999999999999,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "path",
+         "name": "Top",
+         "d": "M 623.3 357.68 L 642.68 320.06 Q 644.96 315.5 651.8 315.5 L 948.2 315.5 Q 955.04 315.5 957.32 320.06 L 976.7 357.68 Z",
+         "fill": "#FFF5E7",
+         "stroke": "#233646",
+         "sw": 2.4,
+         "dash": false
+        },
+        {
+         "type": "rect",
+         "name": "Inlay",
+         "x": 632.42,
+         "y": 366.8,
+         "w": 335.15999999999997,
+         "h": 82.08,
+         "fill": "#EDB889",
+         "r": 3.42,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 635.84,
+         "y": 369.08,
+         "w": 159.6,
+         "h": 77.52,
+         "fill": "#FFF5E7",
+         "r": 5.699999999999999,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 640.4,
+         "y": 437.48,
+         "w": 150.48,
+         "h": 5.699999999999999,
+         "fill": "#FCE2C9",
+         "r": 2.28,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 705.38,
+         "y": 396.44,
+         "w": 22.799999999999997,
+         "h": 18.24,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 705.38,
+         "y": 390.74,
+         "w": 20.52,
+         "h": 18.24,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 709.94,
+         "y": 395.87,
+         "w": 4.56,
+         "h": 3.42,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Drawer face",
+         "x": 804.56,
+         "y": 369.08,
+         "w": 159.6,
+         "h": 77.52,
+         "fill": "#FFF5E7",
+         "r": 5.699999999999999,
+         "stroke": "#233646",
+         "sw": 2.5
+        },
+        {
+         "type": "rect",
+         "name": "Lip shadow",
+         "x": 809.12,
+         "y": 437.48,
+         "w": 150.48,
+         "h": 5.699999999999999,
+         "fill": "#FCE2C9",
+         "r": 2.28,
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob shadow",
+         "x": 874.1,
+         "y": 396.44,
+         "w": 22.799999999999997,
+         "h": 18.24,
+         "fill": "#F8D1AF",
+         "stroke": "none",
+         "sw": 2.5
+        },
+        {
+         "type": "ellipse",
+         "name": "Brass knob",
+         "x": 874.1,
+         "y": 390.74,
+         "w": 20.52,
+         "h": 18.24,
+         "fill": "#EDB889",
+         "stroke": "#233646",
+         "sw": 2
+        },
+        {
+         "type": "ellipse",
+         "name": "Knob glint",
+         "x": 878.6600000000001,
+         "y": 395.87,
+         "w": 4.56,
+         "h": 3.42,
+         "fill": "#FFFFFF",
+         "stroke": "none",
+         "sw": 2.5
+        }
+       ]
+      },
+      {
+       "type": "path",
+       "name": "Visual observation",
+       "d": "M 763 265 Q 800 224 837 265 Q 800 306 763 265 Z",
+       "fill": "#FFFFFF",
+       "stroke": "#233646",
+       "sw": 2.4,
+       "dash": false
+      },
+      {
+       "type": "ellipse",
+       "name": "Iris",
+       "x": 784,
+       "y": 249,
+       "w": 32,
+       "h": 32,
+       "fill": "#B4DCDC",
+       "stroke": "#233646",
+       "sw": 2.5
+      },
+      {
+       "type": "ellipse",
+       "name": "Pupil",
+       "x": 792,
+       "y": 257,
+       "w": 16,
+       "h": 16,
+       "fill": "#233646",
+       "stroke": "none",
+       "sw": 2.5
+      },
+      {
+       "type": "ellipse",
+       "name": "Catchlight",
+       "x": 801.5,
+       "y": 256.5,
+       "w": 7,
+       "h": 7,
+       "fill": "#FFFFFF",
+       "stroke": "none",
+       "sw": 2.5
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "Legend",
+     "children": [
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 649 635 L 715 635",
+       "fill": "none",
+       "stroke": "#233646",
+       "sw": 2.5,
+       "dash": false
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 721 635 L 705 643 L 708 635 L 705 627 Z",
+       "fill": "#233646",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      },
+      {
+       "type": "text",
+       "name": "Observed flow",
+       "x": 742,
+       "y": 620,
+       "w": 210,
+       "h": 28.06,
+       "text": "Visual input",
+       "size": 23,
+       "fill": "#233646",
+       "bold": false,
+       "align": "left"
+      },
+      {
+       "type": "path",
+       "name": "Information flow",
+       "d": "M 649 687 L 715 687",
+       "fill": "none",
+       "stroke": "#617883",
+       "sw": 2.5,
+       "dash": true
+      },
+      {
+       "type": "path",
+       "name": "Direction",
+       "d": "M 721 687 L 705 695 L 708 687 L 705 679 Z",
+       "fill": "#617883",
+       "stroke": "none",
+       "sw": 1,
+       "dash": false
+      },
+      {
+       "type": "text",
+       "name": "Stored state",
+       "x": 742,
+       "y": 672,
+       "w": 212,
+       "h": 28.06,
+       "text": "Memory",
+       "size": 23,
+       "fill": "#233646",
+       "bold": false,
+       "align": "left"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

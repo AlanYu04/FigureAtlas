@@ -8,12 +8,13 @@
     const V=AtlasVectors;
     root.innerHTML=`<div class="fa-head"><div><small>VECTOR LIBRARY</small><h1>矢量素材</h1></div>
     <div class="fa-tools"><input id="vc-search" type="search" aria-label="搜索矢量素材" placeholder="小熊、机器人、火焰、冻结…">
-    <select id="vc-category" aria-label="素材分类"></select></div></div>
+    <select id="vc-category" aria-label="素材分类"></select>
+    <select id="vc-native" aria-label="原生编辑兼容性"><option value="">全部格式</option><option value="native">仅原生可编辑</option></select></div></div>
     <div class="fa-tools" id="vc-chips"></div>
     <div class="qs-split"><div><div id="vc-items"></div><div class="fa-tools" id="vc-bottom">
     <button id="vc-prev">上一页</button><span id="vc-count"></span><button id="vc-next">下一页</button></div></div>
     <aside class="qs-side" id="vc-side"><img id="vc-preview" alt="">
-    <h2 id="vc-name"></h2><p id="vc-label"></p><code id="vc-id"></code>
+    <h2 id="vc-name"></h2><strong id="vc-format"></strong><p id="vc-label"></p><code id="vc-id"></code>
     <button id="vc-use" class="primary">用于图稿</button><button id="vc-out">下载 SVG</button>
     <p>示意图中的主图标可替换。线性图标沿用主色，卡通图保留原色。部分图表不显示图标。</p>
     <small id="vc-attribution"></small></aside></div>`;
@@ -27,13 +28,14 @@
       if(!item)return;
       $('preview').src=uri(item.svg);
       $('name').textContent=item.name;
+      $('format').textContent=item.nativeReady?'可导出 Figma 与 PPT 原生对象':'仅支持 SVG，原生导出前请更换图标';
       $('label').textContent=item.category+' · '+item.tags;
       $('id').textContent=item.id;
       $('attribution').textContent=item.id.startsWith('lucide-')?'Lucide · ISC / MIT':'Microsoft Fluent Emoji · MIT';
       for(const b of $('items').children)b.setAttribute('aria-pressed',String(b.value===item.id));
     }
     function show(){
-      const list=V.search($('search').value.trim(),$('category').value);
+      const list=V.search($('search').value.trim(),$('category').value,$('native').value==='native');
       if(!$('search').value.trim()&&!$('category').value){
         const leaders=['fluent-bear','lucide-flame','lucide-snowflake','fluent-student','fluent-robot','fluent-teacher'];
         list.sort((a,b)=>(leaders.includes(a.id)?leaders.indexOf(a.id):100)-(leaders.includes(b.id)?leaders.indexOf(b.id):100));
@@ -42,21 +44,21 @@
       $('items').replaceChildren();
       for(const item of block){
         const b=node('button'),img=new Image();
-        b.value=item.id;img.src=uri(item.svg);img.alt='';b.title=item.name;
+        b.value=item.id;img.src=uri(item.svg);img.alt='';b.title=item.name+(item.nativeReady?'':' · 仅 SVG');
         b.append(img,node('span',item.name));
         b.onclick=()=>select(item);
         $('items').append(b);
       }
-      $('count').textContent=list.length?'共 '+list.length+' 件　·　'+(page+1)+' / '+Math.ceil(list.length/42):'没有匹配的素材，请换一个关键词';
+      $('count').textContent=list.length?'共 '+list.length+' 件　·　'+(page+1)+' / '+Math.ceil(list.length/42):'没有匹配的素材，请更换关键词或放宽筛选';
       $('prev').disabled=page===0;$('next').disabled=(page+1)*42>=list.length;
       select(block[0]);
     }
-    for(const q of ['全部','火焰','冻结','小熊','导师','机器人','学生','动物','数据']){
+    for(const q of ['全部','火焰','冻结','小熊','导师','机器人','学生','机械臂','动物','表情','多智能体','数据']){
       const btn=node('button',q);
       btn.onclick=()=>{$('category').value='';$('search').value=q==='全部'?'':q;page=0;show();};
       $('chips').append(btn);
     }
-    $('search').oninput=$('category').onchange=()=>{page=0;show();};
+    $('search').oninput=$('category').onchange=$('native').onchange=()=>{page=0;show();};
     $('prev').onclick=()=>{page--;show();};$('next').onclick=()=>{page++;show();};
     $('use').onclick=()=>insert(current.id);
     $('out').onclick=()=>download(current.svg,current.id+'.svg','image/svg+xml;charset=utf-8');

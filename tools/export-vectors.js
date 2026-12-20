@@ -8,12 +8,12 @@ if(!dest||process.argv.length!==3)throw Error('node tools/export-vectors.js <新
 fs.mkdirSync(dest);
 const safe=s=>s.replace(/[\\/:*?"<>|]/g,'_');
 const cell=s=>'"'+s.replaceAll('"','""')+'"';
-const lines=['ID,中文名称,分类,关键词,SVG'];
-for(const {id,name,category,tags,svg} of items){
+const lines=['ID,中文名称,分类,关键词,SVG,原生可编辑'];
+for(const {id,name,category,tags,svg,nativeReady} of items){
   const file=safe(category)+'/'+safe(name)+'_'+id+'.svg';
   fs.mkdirSync(path.join(dest,safe(category)),{recursive:true});
   fs.writeFileSync(path.join(dest,file),svg,{flag:'wx'});
-  lines.push([id,name,category,tags,file].map(cell).join(','));
+  lines.push([id,name,category,tags,file,nativeReady?'是':'否'].map(cell).join(','));
 }
 fs.writeFileSync(path.join(dest,'index.csv'),'\uFEFF'+lines.join('\r\n')+'\r\n');
 for(const file of ['VECTORS.md','licenses/lucide.txt','licenses/feather.txt','licenses/microsoft.txt','tools/vector-list.txt']){

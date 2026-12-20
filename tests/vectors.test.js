@@ -11,9 +11,9 @@ test('the offline vector catalog is equally accessible in Node and in a standalo
   assert.doesNotMatch(script,/<\/script/i);
   vm.runInContext(script,ctx);
   assert.equal(ctx.AtlasVectors.items.length,catalog.items.length);
-  assert.equal(catalog.items.length,533);
-  assert.equal(new Set(catalog.items.map(x=>x.category)).size,11);
-  assert.equal(catalog.items.filter(x=>x.id.startsWith('fluent-')).length,157);
+  assert.equal(catalog.items.length,1849);
+  assert.equal(new Set(catalog.items.map(x=>x.category)).size,20);
+  assert.equal(catalog.items.filter(x=>x.id.startsWith('fluent-')).length,1164);
   assert.equal(ctx.AtlasVectors.get('fluent-bear').svg,catalog.get('fluent-bear').svg);
   assert.equal(catalog.get('__proto__'),undefined);
 });
@@ -26,7 +26,7 @@ test('all icons have distinct geometry, passive SVG and a portable copyright not
     assert.match(item.svg,/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 (24 24|32 3[23])"/);
     assert.match(item.svg,/<metadata>[^<]*Copyright[^<]*<\/metadata>/);
     assert.doesNotMatch(item.svg,/href\s*=|url\(|<script|<style|<image|\son[a-z]+=|\sid=|<foreignObject/i);
-    const geometry=item.svg.split('</metadata>')[1];
+    const geometry=item.svg.split('</metadata>')[1].replace(/ (?:fill|stroke|opacity)="[^"]*"/g,'');
     assert(!shapes.has(geometry),item.id);
     shapes.add(geometry);
   }
@@ -41,3 +41,33 @@ test('users can find bilingual concepts and narrow results by category',()=>{
   assert.equal(catalog.search('小熊','卡通角色').length,2);
 });
 
+test('research acronyms, cartoon aliases and glyph shortcuts avoid unrelated substring hits',()=>{
+  for(const [query,id] of [
+    ['RLHF','lucide-message-square-diff'],['RAG','lucide-database'],
+    ['动物 小猫','fluent-cat'],['表情 微笑','fluent-slightly-smiling-face'],
+    ['具身智能','fluent-mechanical-arm'],['多智能体','lucide-users-round'],
+    ['cartoon professor','fluent-woman-teacher'],['卡通人物 画家','fluent-man-artist'],
+    ['🐻','fluent-bear'],['❄️','lucide-snowflake'],['🔥','fluent-fire'],['🤖','fluent-robot'],
+    ['卡通小熊','fluent-teddy-bear'],['机器人 规划','lucide-bot'],
+  ]) assert(catalog.search(query).some(item=>item.id===id),query);
+  assert(!catalog.search('AI').some(item=>item.id==='fluent-snail'));
+  assert(!catalog.search('RAG').some(item=>item.id==='fluent-dragon'));
+  for(const [query,id] of [['freeze','lucide-flame'],['可训练','lucide-snowflake'],['喜欢','fluent-thumbs-down']])
+    assert(!catalog.search(query).some(item=>item.id===id),query);
+  assert.equal(catalog.search('chart_column')[0].id,'lucide-chart-column');
+  assert.equal(catalog.search('fluent-bear')[0].id,'fluent-bear');
+});
+
+test('native badges agree with editable template conversion for every bundled item',()=>{
+  const {fromDesign}=require('../template.js');
+  const spec=globalThis.AtlasDesign.initial();
+  const ready=catalog.search('','',true);
+  assert.equal(ready.length,1767);
+  assert(ready.every(item=>item.nativeReady===true));
+  assert.equal(catalog.search('fluent-jellyfish','',true).length,0);
+  for(const icon of catalog.items){
+    const convert=()=>fromDesign({...spec,icon:icon.id});
+    if(icon.nativeReady)assert.doesNotThrow(convert,icon.id);
+    else assert.throws(convert,/不支持原生导出/,icon.id);
+  }
+});

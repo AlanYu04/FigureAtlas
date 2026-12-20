@@ -524,6 +524,7 @@
         const info = await AtlasVisual.inspect(data);
         row.image = data;
         row.visual = info.visual;
+        for(const k of ['width','height','whitespace'])row[k]=info[k];
         if (!row.colors) row.colors = info.colors;
         related = null;
         reset('images', row.id);

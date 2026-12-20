@@ -38,7 +38,13 @@
       g.drawImage(im,0,0,w,h);
       return g;
     };
-    const info=describe(draw(48,48).getImageData(0,0,48,48).data);
+    const pixels=draw(48,48).getImageData(0,0,48,48).data;
+    const info=describe(pixels);
+    info.width=im.naturalWidth;
+    info.height=im.naturalHeight;
+    let white=0;
+    for(let i=0;i<pixels.length;i+=4)if(Math.min(pixels[i],pixels[i+1],pixels[i+2])>235)white++;
+    info.whitespace=+(white/(48*48)).toFixed(3);
     if(thumbnail){
       const scale=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight));
       draw(Math.max(1,Math.round(im.naturalWidth*scale)),Math.max(1,Math.round(im.naturalHeight*scale)));

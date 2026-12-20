@@ -1,6 +1,21 @@
 # 给开发者和绘图智能体的本地接口
 
-0.3 提供 Node.js 22 模块、命令行和浏览器接口，三者调用同一份 [api.js](api.js)。输入是结构化数据，不需要服务端、模型密钥或图形界面。公开项目包不含任何人的快筛结果。
+0.6 提供 Node.js 22 模块、命令行和浏览器接口，本地绘制和筛选共用 [api.js](api.js)，无需服务端和模型密钥。只有主动调用联网检索或模型规划时需要外部服务。公开项目包不含任何人的快筛结果。
+
+## 绘制、评审与交付
+
+[文字规划、模型配置和图层协议](AGENT_GUIDE.md) · [在线论文检索](PAPERS.md) · [导入 Figma](figma/README.md)
+
+| 命令 | 输入 | 输出 |
+| --- | --- | --- |
+| team | 图层计划或 design，可带手选 preference | 本地评审及图层 JSON |
+| direct | 文字 brief、可选 required、locks 和 preference | 由配置的模型规划并分角色审核的图层 JSON |
+| papers | query，可选 year、source、limit | 在线检索的题录和来源链接 |
+| figma | 图层、评审结果、模板或图稿数组 | 开发插件可读的 JSON |
+| pptx | 单张或等尺寸图稿数组 | 原生形状和文本框组成的 PPTX 二进制 |
+| svg | 一张图稿或评审结果 | 可编辑 SVG |
+
+这些命令由 atlas.js 单独分发。网页及 Node 模块可调用 AtlasTeam.run、AtlasPapers.search、AtlasPPTX.encode 和 AtlasTemplate.fromDesign。direct 仅供 Node 使用。下文的 run 接口覆盖旧版同步命令。
 
 ## 从一张草图开始
 
@@ -56,7 +71,7 @@ NODE
 | action | 输入 | 输出 |
 | --- | --- | --- |
 | catalog | 空对象 | 模板、字体、色板、图标和支持的操作 |
-| icons | 可选 query、category | 与关键词匹配的条目，含 ID 和标签 |
+| icons | 可选 query、category、nativeOnly | ID、标签和原生导出支持标记 nativeReady |
 | icon | id | 自带来源声明的扩展素材或内置图标 SVG |
 | practice | 空对象 | 72 张合成练习设计与空 votes |
 | sample | rows、可选 votes 与 n | 按篇去重的未投票 ID，n 为 1 到 500，默认 50 |
@@ -64,7 +79,7 @@ NODE
 | research | rows、votes，可选 query、role、design 或 type、title | 匹配数、偏好摘要、最多十条候选和三份配色方案 |
 | draw | design | 分层 SVG，使用与网页相同的校验与渲染 |
 
-每个 `row` 需要唯一字符串 `id`。可选 paperId、arxiv、source、title、caption、role、also、layout、tone、chart、colors、font、visual。颜色格式为以空格分隔的六位十六进制色值，带 #。visual 为 32 个 0 至 1 的数，前 16 项是 4 × 4 网格的墨迹密度，后 16 项为色彩分布，按行排列。缺失信息留空。字段定义见 [visual.js](visual.js) 和 [PREFERENCE.md](PREFERENCE.md)。
+每个 `row` 需要唯一字符串 `id`。可选 width、height、whitespace、paperId、arxiv、source、title、caption、role、also、layout、tone、chart、colors、font、visual。颜色格式为以空格分隔的六位十六进制色值，带 #。visual 为 32 个 0 至 1 的数，前 16 项是 4 × 4 网格的墨迹密度，后 16 项为色彩分布，按行排列。缺失信息留空。字段定义见 [visual.js](visual.js) 和 [PREFERENCE.md](PREFERENCE.md)。
 
 每条 `vote` 使用 `{"id":"ref-1","choice":"keep"}` 或 `skip`。同一 ID 只接受一次，改判时替换原记录。先用 `sample` 取样，收集真实判断，再用 `rank` 为余下候选排序。用户复核前十张后追加新判断，重复调用即可。跨端复用时保存同一份偏好包，临时 ID 不能跨来源关联。使用自己的 ID 调用接口时，调用方负责保护 ID 和返回数据。
 
