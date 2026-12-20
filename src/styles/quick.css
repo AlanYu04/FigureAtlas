@@ -105,3 +105,39 @@ body.fast{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax
 }
 @media(max-height:480px) and (max-width:550px){.fast .brand{font-size:0}}
 @media(prefers-reduced-motion:reduce){#q-left,#q-right{transition:none}}
+
+/* Author preference sheet */
+#profile-open{white-space:nowrap;padding:6px 12px}
+#profile-open.active{background:#e9f5ef;color:#11533f;border-color:#9ac4b2}
+#profile{width:min(640px,96vw);padding:0;max-height:94dvh;overflow:hidden}
+#profile[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#profile .bar{padding:12px 22px;border-bottom:1px solid var(--line)}
+.profile-scroll{padding:16px 22px;overflow:auto;overscroll-behavior:contain}
+#profile p{margin:6px 0;line-height:1.5;font-size:13px;color:#53695f}
+#profile h3{font-size:15px;margin:18px 0 8px}
+#profile textarea{width:100%;font-size:14px;resize:vertical;min-height:66px;line-height:1.65}
+.p-line,.p-check,#p-topics,#p-palette{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.p-line{justify-content:space-between}
+#profile .p-check{margin:0;font-size:14px;color:#204638;cursor:pointer}
+#profile .p-check span{width:auto;flex:1;min-width:0}
+#profile .p-check input{width:16px;height:16px;margin:0;accent-color:#145e4e}
+#p-data{margin-top:12px;background:#f2f6f1;border-radius:10px;padding:14px}
+#p-data .p-check{margin-top:12px}
+#p-topics button{padding:4px 10px;font-size:13px;border-radius:20px}
+#p-topics button[aria-pressed=true]{background:var(--g);color:white;border-color:var(--g)}
+#p-palette span{width:20px;height:20px;border:1px solid #0001;border-radius:50%}
+#p-palette{font-size:12px;color:#52655e}
+#p-chat{margin-top:16px;border-block:1px solid var(--line);padding:10px 0}
+#p-chat summary{color:var(--g);font-weight:600;cursor:pointer}
+#p-clear{margin-left:15px;color:#94432b}
+#profile .p-footer{border-top:1px solid var(--line);border-bottom:0;font-size:13px;color:#456057}
+#profile .p-footer button{flex-shrink:0}
+@media(max-width:790px){#state{display:none}#profile-open{margin-left:auto;margin-right:3px}#done{margin-left:0}}
+@media(max-width:610px){
+  #profile .bar,.profile-scroll{padding:12px}
+  #profile-open,#done,.mode-tabs button{padding:6px;font-size:12px}
+  #p-data{padding:10px}
+  #profile .p-check{font-size:13px}
+  #profile textarea{font-size:16px}
+}
+@media(max-width:420px){header .brand{display:none}.mode-tabs button{white-space:nowrap}.mode-tabs{padding:2px}header .bar{gap:4px}}

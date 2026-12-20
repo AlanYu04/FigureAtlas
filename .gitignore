@@ -33,3 +33,8 @@ FigureAtlas-selection.json
 BRIEF.md
 preference.json
 memory.json
+
+# Personal author profiles and notes
+profile.json
+FigureAtlas-profile*.json
+author-notes.txt

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="src/styles/quick.css">
 </head>
 <body class="fast">
-<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 34 36" width="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>FigureAtlas</div><span class="crumb">选材工作台</span><div class="mode-tabs"><button id="single" aria-pressed="true">单张快选</button><button id="table" aria-pressed="false">清单</button></div><span id="state" role="status"></span><button id="done" class="primary" disabled>确认选材</button></div></header>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 34 36" width="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>FigureAtlas</div><span class="crumb">选材工作台</span><div class="mode-tabs"><button id="single" aria-pressed="true">单张快选</button><button id="table" aria-pressed="false">清单</button></div><button id="profile-open" disabled>我的偏好</button><span id="state" role="status"></span><button id="done" class="primary" disabled>确认选材</button></div></header>
 <main class="quick" id="quick" aria-label="单张快选">
   <div class="qbar">
     <div class="qfilters">
@@ -40,6 +40,35 @@
   </div>
   <div class="q-help" id="q-hint">点击图片左半边选入，右半边跳过　·　也可左右滑动或按方向键　·　空格放大，Z 撤销</div>
 </main>
+<dialog id="profile" aria-labelledby="profile-title">
+  <div class="bar"><h2 id="profile-title">我的偏好</h2><button data-close aria-label="关闭偏好">关闭 ×</button></div>
+  <div class="profile-scroll">
+    <div class="p-line"><b id="p-scope"></b><label class="p-check"><input type="checkbox" id="p-enabled">启用此用途的偏好</label></div>
+    <p class="p-meta" id="p-info"></p>
+    <div id="p-data">
+      <strong id="p-stats"></strong>
+      <p id="p-detail"></p><p id="p-features"></p><div id="p-palette"></div>
+      <label class="p-check"><input id="p-replace" type="checkbox"><span id="p-update"></span></label>
+    </div>
+    <h3>优先推荐</h3>
+    <div id="p-topics"></div>
+    <p class="p-meta">本次题材优先，再按勾选的主题、图面分布和配色排序。跳过的图不会写入长期偏好。</p>
+    <details id="p-chat"><summary>从对话里提取偏好</summary>
+      <label>只粘贴不含敏感信息的反馈。多人对话请用「用户：」「助手：」分行标记。
+        <textarea id="p-snippet" autocomplete="off" maxlength="20000" rows="4" placeholder="例如，我喜欢手绘的标题。不要粗边框。我希望工作台一屏看一张。"></textarea>
+      </label>
+      <button id="p-suggest">本地提取到下方，供我修改</button>
+      <p class="p-meta">仅用关键词筛句，不读取聊天应用。未点保存前不写入档案。</p>
+    </details>
+    <label>画图时保留<textarea id="p-preferences" rows="4" maxlength="1200" placeholder="喜欢的构图、颜色、文字和画法"></textarea></label>
+    <label>画图时避免<textarea id="p-avoid" rows="2" maxlength="1200" placeholder="不希望重复出现的问题"></textarea></label>
+    <label>工作台与项目反馈 · 与画风分开记录<textarea id="p-workflow" rows="2" maxlength="1200" placeholder="选图、编辑、交付过程中希望改进的地方"></textarea></label>
+    <p class="p-meta">导出文件包含素材编号、风格数据和自填文字，请私下保存。</p>
+    <button id="p-export" class="link">导出已保存的全部偏好</button>
+    <button id="p-clear" class="link">清除此用途的偏好</button>
+  </div>
+  <div class="bar p-footer"><span role="status" id="p-state"></span><button id="p-save" class="primary">保存偏好</button></div>
+</dialog>
 <dialog id="q-dialog"><div class="bar"><h2 id="q-heading"></h2><button data-close>关闭 ×</button></div><div id="q-scroll"></div></dialog>
 <main class="wrap" id="catalog-view" hidden>
 <section class="intro"><div><h1>为这张图挑参考</h1><p>按主题挑图，点开预览。可按整图选入，或点标签缩小参考范围。</p></div><button id="add">＋ 补充素材</button></section>
@@ -66,6 +95,9 @@
 <label>具体想借鉴什么<textarea maxlength="480" id="cnote" rows="4"></textarea></label><button id="insert" class="primary">加入已选</button></dialog>
 <div id="notice" role="status" hidden></div>
 <script id="board-data" type="application/json">null</script>
+<script src="src/preference.js"></script>
+<script src="src/author.js"></script>
+<script src="src/board-profile.js"></script>
 <script src="src/board-gestures.js"></script>
 <script src="src/board.js"></script>
 </body></html>

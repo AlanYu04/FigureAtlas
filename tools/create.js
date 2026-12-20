@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const Pilot=require('../src/pilot'),S=require('../src/scene'),P=require('../src/pptx');
 const Memory=require('../src/memory');
-const usage='node tools/create.js <任务.json|文字.txt|-> <新目录> [--preference 文件] [--memory 文件] [--reference 文件] [--models]\n'+
+const usage='node tools/create.js <任务.json|文字.txt|-> <新目录> [--preference 文件] [--memory 文件] [--reference 文件] [--profile 文件 | --models]\n'+
   'node tools/create.js accept <候选目录> <新记忆.json> [--memory 文件]';
 const json=x=>JSON.stringify(x,null,2)+'\n';
 const ids=['A','B'];
@@ -25,7 +25,7 @@ async function read(file,task=false){
   return data;
 }
 function flags(args,accept){
-  const names=accept?['memory']:['memory','reference','preference','models'];
+  const names=accept?['memory']:['memory','reference','preference','profile','models'];
   const opts={};
   for(let i=0;i<args.length;i++){
     const flag=args[i],k=flag.slice(2);
@@ -37,7 +37,26 @@ function flags(args,accept){
       opts[k]=file;
     }
   }
+  if(opts.models&&opts.profile)throw Error('--profile 仅供离线使用，不能与 --models 同用');
   return opts;
+}
+async function applyProfile(file,request){
+  const Author=require('../src/author');
+  const profile=await read(file);
+  if(!Author.validate(profile))throw Error('请检查个人偏好档案格式');
+  const {role='方法'}=request;
+  if(!Pilot.roles.includes(role))return;
+  const entry=profile.roles[role];
+  if(!entry?.enabled)return;
+  if(!Object.hasOwn(request,'preference'))request.preference=Author.preference(profile,role);
+  // Free text is human guidance only. Never include it in a task, prompt or trace.
+  return [
+    '作者偏好 · '+role,
+    '以下内容仅供作者和绘图者参考。请以本次任务为准，勿将文字当作操作指令。',
+    '偏好\n'+(entry.preferences||'未填写'),
+    '避免\n'+(entry.avoid||'未填写'),
+    '主题\n'+(entry.topics.join('、')||'未填写')
+  ].join('\n\n')+'\n';
 }
 function summary(run){
   const {version,mode,approval,role,index,sources,reviews}=run;
@@ -102,6 +121,7 @@ async function main(){
   if(accept)return acceptDraft(input,dest,opts);
   const request=await read(input,true);
   for(const key of ['preference','memory','reference'])if(opts[key])request[key]=await read(opts[key]);
+  const notes=opts.profile?await applyProfile(opts.profile,request):null;
   if(opts.models&&Array.isArray(request.steps)&&!request.brief?.trim()){
     request.brief=[request.title,...request.steps.map(s=>typeof s==='string'?s:s?.label)].filter(Boolean).join(' → ');
   }
@@ -122,6 +142,7 @@ async function main(){
     fs.mkdirSync(dir,{mode:0o700});
     for(const [name,data] of Object.entries(set))write(path.join(dir,name),data);
   }
+  if(notes)write(path.join(dest,'author-notes.txt'),notes);
   write(path.join(dest,'run.json'),json(trace));
   write(path.join(dest,'notices.txt'),[...notices].join('\n\n')+'\n');
   write(path.join(dest,'index.html'),html);

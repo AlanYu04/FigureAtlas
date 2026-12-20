@@ -12,7 +12,10 @@ async function board(t,stdin=false){
   const file=path.join(root,'board.html'),dir=path.join(root,'choices');
   fs.writeFileSync(file,'<!DOCTYPE html><title>测试</title>');
   const child=spawn(process.execPath,[stdin?'-':script,file,dir],{cwd:root});
-  if(stdin)child.stdin.end(fs.readFileSync(script));
+  if(stdin==='bundled'){
+    const author=fs.readFileSync(require.resolve('../src/author'),'utf8');
+    child.stdin.end(author+'\n;\n'+fs.readFileSync(script,'utf8').replace(/^#![^\n]*/,''));
+  }else if(stdin)child.stdin.end(fs.readFileSync(script));
   t.after(async()=>{
     if(child.exitCode===null&&child.signalCode===null){
       const closed=once(child,'close');child.kill();await closed;
@@ -83,4 +86,59 @@ test('a replaced selection file cannot leak or overwrite other files',async t=>{
   fs.writeFileSync(latest,'not an atlas selection');
   assert.ok(!(await send(selection)).ok);
   assert.equal(fs.readFileSync(latest,'utf8'),'not an atlas selection');
+});
+
+const profile={version:1,kind:'figureatlas-profile',revision:0,roles:{
+  '宣传首图':{enabled:true,preferences:'手写标题',avoid:'',workflow:'',topics:[],rows:[]}
+}};
+function profileClient(url){
+  const origin=new URL(url).origin;
+  const read=()=>fetch(url+'profile',{headers:{'sec-fetch-site':'same-origin'}});
+  const save=(data,headers={})=>fetch(url+'profile',{method:'POST',headers:{
+    origin,'content-type':'application/json',...headers},body:JSON.stringify(data)});
+  return {read,save};
+}
+test('profile updates are revision checked, clearable and independent of confirmed selections',async t=>{
+  const {url,dir,send}=await board(t,'bundled');
+  const {read,save}=profileClient(url);
+  assert.equal(await (await read()).json(),null);
+  const updates=await Promise.all([save(profile),save(profile)]);
+  assert.deepEqual(updates.map(r=>r.status).sort(),[200,409]);
+  assert.deepEqual(await updates.find(r=>r.ok).json(),{ok:true,revision:1});
+  assert.deepEqual(await (await read()).json(),{...profile,revision:1});
+  assert.deepEqual(fs.readdirSync(dir),['profile.json']);
+  assert.equal(fs.statSync(path.join(dir,'profile.json')).mode&0o077,0);
+  assert.equal(await (await fetch(url+'selection')).json(),null);
+  assert.equal((await send(selection)).status,200);
+  const cleared={...profile,revision:1,roles:{}};
+  assert.deepEqual(await (await save(cleared)).json(),{ok:true,revision:2});
+  assert.deepEqual(await (await read()).json(),{...cleared,revision:2});
+  assert.equal((await save(profile)).status,409);
+  assert.deepEqual(fs.readdirSync(dir).filter(n=>n.includes('profile')),['profile.json']);
+  assert.deepEqual(await (await fetch(url+'selection')).json(),selection);
+});
+test('profiles require same-origin access and reject images, unrelated records and redirected files',async t=>{
+  const {url,dir}=await board(t);
+  const {read,save}=profileClient(url);
+  assert.equal((await fetch(url+'profile')).status,403);
+  assert.equal((await fetch(url+'profile',{headers:{origin:'https://example.com'}})).status,403);
+  assert.equal((await save(profile,{origin:'null'})).status,403);
+  assert.equal((await save(profile,{'sec-fetch-site':'cross-site'})).status,403);
+  assert.equal((await save({...profile,extra:'x'.repeat(2097152)})).status,413);
+  const image=structuredClone(profile);
+  image.roles['宣传首图'].preferences='data:image/png;base64,AA==';
+  for(const data of [null,selection,image,{...profile,revision:-1},{...profile,roles:{other:{}}}]){
+    assert.equal((await save(data)).status,400);
+  }
+  assert.equal(await (await read()).json(),null);
+  const file=path.join(dir,'outside'),latest=path.join(dir,'profile.json');
+  fs.writeFileSync(file,JSON.stringify(profile));
+  fs.symlinkSync(file,latest);
+  assert.equal((await read()).status,500);
+  assert.equal((await save(profile)).status,500);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),profile);
+  fs.unlinkSync(latest);
+  fs.writeFileSync(latest,'unrelated');
+  assert.equal((await save(profile)).status,500);
+  assert.equal(fs.readFileSync(latest,'utf8'),'unrelated');
 });

@@ -36,6 +36,6 @@ const board={assets,...(args.length?catalogue(args[1]):{})};
 const page=read('board.html').toString()
   .replace('<link rel="stylesheet" href="src/styles/board.css">',()=>'<style>'+read('src/styles/board.css')+'</style>')
   .replace('<link rel="stylesheet" href="src/styles/quick.css">',()=>'<style>'+read('src/styles/quick.css')+'</style>')
-  .replace(/<script src="(src\/board(?:-gestures)?\.js)"><\/script>/g,(_,file)=>'<script>'+read(file).toString().replace(/<\/script/gi,'<\\/script')+'</script>')
+  .replace(/<script src="(src\/(?:board(?:-gestures|-profile)?|author|preference)\.js)"><\/script>/g,(_,file)=>'<script>'+read(file).toString().replace(/<\/script/gi,'<\\/script')+'</script>')
   .replace('id="board-data" type="application/json">null</script>',()=>'id="board-data" type="application/json">'+JSON.stringify(board).replaceAll('<','\\u003c')+'</script>');
 process.stdout.write(page);

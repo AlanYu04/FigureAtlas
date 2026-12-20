@@ -1,6 +1,12 @@
 # 给开发者和绘图智能体的本地接口
 
-0.6 提供 Node.js 22 模块、命令行和浏览器接口，本地绘制和筛选共用 [api.js](../src/api.js)，无需服务端和模型密钥。只有主动调用联网检索或模型规划时需要外部服务。公开项目包不含任何人的快筛结果。
+项目提供 Node.js 22 模块、命令行和浏览器接口，本地绘制和筛选共用 [api.js](../src/api.js)，无需服务端和模型密钥。只有主动调用联网检索或模型规划时需要外部服务。公开项目包不含任何人的快筛结果。
+
+## 本机偏好
+
+- [author.js](../src/author.js) 提供 `suggest(text)`、`capture(items)`、`validate(profile)`、`preference(profile, role)` 和 `scores(profile, role, items, getTopics)`。浏览器按顺序加载 `preference.js`、`author.js`，通过 `AtlasAuthor` 调用。只让作者核对过的句子进入档案。
+- 在本机工作台同源访问 `GET /profile`。初次读取返回 null。新档案从 `AtlasAuthor.empty()` 开始，使用 `AtlasAuthor.blank()` 创建用途记录。将含当前 revision 的完整 JSON 发给 `POST /profile`，成功后使用响应中的新 revision。409 表示其他窗口已更新，请保留未保存的文字，重新读取后再处理差异。上限 2 MiB，写入时不含原图。
+- [离线绘图示例](BOARD.md#让下次选图记住画风)使用 `--profile`。请勿将个人档案作为模型请求、公开示例或项目测试夹具。
 
 ## 改一层并导出一组文件
 

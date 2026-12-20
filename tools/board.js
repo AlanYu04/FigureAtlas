@@ -25,12 +25,19 @@ function parse(bytes){
   return s;
 }
 
-function storage(target){
+function parseProfile(bytes){
+  const Author=globalThis.AtlasAuthor||require('../src/author');
+  const profile=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(bytes));
+  if(!valid(profile)||!Author.validate(profile))throw Error('Invalid profile');
+  return profile;
+}
+
+function storage(target,{filename,decode,snapshots=false}){
   target=path.resolve(target);
   fs.mkdirSync(target,{recursive:true,mode:0o700});
   const original=fs.lstatSync(target);
   if(!original.isDirectory()||(original.mode&0o022))throw Error('Use a dedicated, non-shared directory');
-  const dir=fs.realpathSync(target),latest=path.join(dir,'selection.json');
+  const dir=fs.realpathSync(target),latest=path.join(dir,filename);
   function read(){
     const current=fs.lstatSync(dir);
     if(original.ino!==current.ino||original.dev!==current.dev||!current.isDirectory())throw Error('Directory changed');
@@ -41,31 +48,39 @@ function storage(target){
     try{
       const opened=fs.fstatSync(fd);
       if(opened.dev!==st.dev||opened.ino!==st.ino||opened.size>limit)throw Error('Selection changed');
-      return parse(fs.readFileSync(fd));
+      return decode(fs.readFileSync(fd));
     }finally{fs.closeSync(fd);}
   }
-  function save(selection){
-    read(); // Never replace an unrelated, malformed or redirected file.
-    const bytes=JSON.stringify(selection);
+  function save(record){
+    // Validate the old file and compare revisions before replacing it, with no await in between.
+    const previous=read();
+    if(!snapshots){
+      if((previous?.revision??0)!==record.revision)return null;
+      record={...record,revision:record.revision+1};
+      if(!Number.isSafeInteger(record.revision))throw Error('Revision overflow');
+    }
+    const bytes=JSON.stringify(record);
     if(Buffer.byteLength(bytes)>limit)throw Error('Selection too large');
-    const name='selection-'+Date.now()+'-'+randomUUID()+'.json';
+    const name=snapshots?'selection-'+Date.now()+'-'+randomUUID()+'.json':'profile-'+randomUUID();
     const draft=path.join(dir,'.'+name+'.tmp');
     fs.writeFileSync(draft,bytes,{mode:0o600,flag:'wx'});
     try{
-      fs.copyFileSync(draft,path.join(dir,name),fs.constants.COPYFILE_EXCL);
+      if(snapshots)fs.copyFileSync(draft,path.join(dir,name),fs.constants.COPYFILE_EXCL);
       fs.renameSync(draft,latest);
     }finally{fs.rmSync(draft,{force:true});}
-    return name;
+    return snapshots?{snapshot:name}:{revision:record.revision};
   }
-  read();
-  return {read,save};
+  if(snapshots)read();
+  return {read,save,decode};
 }
 
 function main(){
   const [file,target,port='0',...rest]=process.argv.slice(2);
   if(!file||!target||rest.length||!/^\d{1,5}$/.test(port)||Number(port)>65535||!file.endsWith('.html')||
      !fs.lstatSync(file).isFile())throw Error('Invalid arguments');
-  const page=fs.readFileSync(file),store=storage(target);
+  const page=fs.readFileSync(file);
+  const selections=storage(target,{filename:'selection.json',decode:parse,snapshots:true});
+  const profiles=storage(target,{filename:'profile.json',decode:parseProfile});
   const server=http.createServer({requestTimeout:15000,headersTimeout:10000},async(req,res)=>{
     const address=server.address();
     if(!address){res.destroy();return;}
@@ -87,7 +102,9 @@ function main(){
       res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
       return res.end(page);
     }
-    if(req.url!=='/selection')return fail(404,'未找到');
+    const store=req.url==='/profile'?profiles:req.url==='/selection'?selections:null;
+    if(!store)return fail(404,'未找到');
+    if(store===profiles&&h.origin!==origin&&h['sec-fetch-site']!=='same-origin')return fail(403,'请从本机选图页访问');
     try{
       if(req.method==='GET')return json(200,store.read());
       if(req.method!=='POST')return fail(405,'不支持此方法');
@@ -96,15 +113,17 @@ function main(){
         return fail(415,'仅接受 UTF-8 JSON');
       const parts=[];
       let size=0;
-      if(+h['content-length']>limit)return fail(413,'选择记录超过 2 MiB');
+      if(+h['content-length']>limit)return fail(413,'记录超过 2 MiB');
       for await(const chunk of req){
-        if((size+=chunk.length)>limit)return fail(413,'选择记录超过 2 MiB');
+        if((size+=chunk.length)>limit)return fail(413,'记录超过 2 MiB');
         parts.push(chunk);
       }
-      let selection;
-      try{selection=parse(Buffer.concat(parts));}catch{return fail(400,'选择记录格式错误，禁止上传图片');}
-      return json(200,{ok:true,snapshot:store.save(selection)});
-    }catch{return fail(500,'无法安全读写选择记录，请检查保存目录和原文件');}
+      let record;
+      try{record=store.decode(Buffer.concat(parts));}catch{return fail(400,'记录格式错误，禁止上传图片');}
+      const saved=store.save(record);
+      if(!saved)return fail(409,'偏好已在其他页面更新，请刷新后再试');
+      return json(200,{ok:true,...saved});
+    }catch{return fail(500,'无法安全读写记录，请检查保存目录和原文件');}
   });
   server.on('error',()=>{console.error('监听失败，请检查端口');process.exitCode=1;});
   server.listen(Number(port),'127.0.0.1',()=>console.log('http://127.0.0.1:'+server.address().port+'/'));
