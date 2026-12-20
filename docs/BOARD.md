@@ -2,6 +2,44 @@
 
 [项目首页](../README.md) · [智能体绘图指南](AGENT_GUIDE.md) · [其他接口](API.md)
 
+## 方法图逐项审核
+
+先收集有出处的候选，再让作者逐项决定借鉴范围。举例说，你可以只借第一篇论文的分支结构，只借第二篇的回边，再挑一个能在 20 像素下看清的评审标记。三次选择彼此独立。
+
+打开根目录的 `review.html`，载入本轮候选 JSON，或使用下方命令打包。每类五张一组，一屏一张。左半边、左滑或 ← 选入，右半边、右滑或 → 跳过。按空格放大，Z 撤销。「换一组」不会对当前图片作决定。看完一组可以进入下一组，也可以直接换类别。已选和已跳过的条目都能重新看。
+
+| 类别 | 核对什么 | 选入范围 |
+| --- | --- | --- |
+| 架构 | 依次沿着主路径、分支和返回线读图，核对箭头传递的内容 | 构图、反馈、标注、叙事、留白中选一个 |
+| 角色 | 对照小尺寸与角色名，判断分工是否清楚 | 角色或线条 |
+| 图标 | 检查 16、24、32 像素的可辨性和与文字并排的效果 | 用图标或线条 |
+| 图形 | 观察层叠、局部放大和回边如何解释关系 | 线条、标注、构图或反馈 |
+| 配色 | 单独比较色板 | 配色 |
+
+「只取」对当前图片生效。选择仅在当前浏览器保存为草稿，候选内容改变后进度隔离。点「复核清单」核对任务、所选范围与备注，最后点确认。可以仅确认看过并选入的条目。未审核和跳过的候选、原始图片都不会交给绘图者。重选后要再次确认，旧快照仍然存在。审核不会自动更新长期偏好、训练模型或发稿。
+
+### 试用逐项审核
+
+在项目根目录运行下列命令，用仓库内的技术图和一组色值练习。个人候选请放在私有目录，按轮次分配独立的保存目录和端口。
+
+```sh
+mkdir -p .private
+node - <<'JS' > .private/method.json
+const image = 'data:image/svg+xml;base64,' + require('node:fs').readFileSync('samples/architecture.svg').toString('base64');
+console.log(JSON.stringify({brief:'展示两份草稿怎样进入并行评审。',rows:[
+  {id:'ref-structure', group:'架构', title:'双稿评审', source:'FigureAtlas', figure:'技术图',
+    note:'观察评审读取哪一份信息，谁来作决定。', tag:'并行', image},
+  {id:'ref-sea', group:'配色', title:'海图', source:'示例', colors:['#006F73','#ED8620','#22485D']}
+]}));
+JS
+node tools/build-review.js .private/method.json > .private/method.html
+node tools/board.js .private/method.html .private/method-choices 48172
+```
+
+用终端打印的地址打开审核台。服务模式把已确认的清单保存到 `.private/method-choices/selection.json`。直接打开 HTML 时下载确认文件。按[交接步骤](#本机保存与交接)用 `node tools/brief.js .private/method-choices/selection.json .private/method-brief` 生成参考说明。只生成空白导入页可运行 `node tools/build-review.js > .private/import.html`。
+
+候选包上限 80 MiB、500 项，必填字段为 `brief` 和 `rows`。每项需要唯一的 `ref-` 前缀编号、`group`、`title`、`source`。配色用 2 至 8 个六位十六进制色值，其余条目用本地 PNG、JPEG、WebP 或 SVG 的 Base64 数据地址。可另填 HTTPS 原文 `url`、图号 `figure`、分类 `tag` 和观察提示 `note`。内嵌候选的 HTML 含原始图片，仅供本地审核。
+
 ## 先选这张图需要的东西
 
 解压项目，打开根目录的 `board.html`。默认一屏一张，按来源或主题挑选。这里的选择与 `index.html` 中的快筛分开保存。
