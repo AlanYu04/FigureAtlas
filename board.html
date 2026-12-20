@@ -6,11 +6,43 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FigureAtlas · 选材工作台</title>
 <link rel="stylesheet" href="src/styles/board.css">
+<link rel="stylesheet" href="src/styles/quick.css">
 </head>
-<body>
-<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 34 36" width="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>FigureAtlas</div><span class="crumb">选材工作台</span><span id="state" role="status"></span><button id="done" class="primary" disabled>确认选材</button></div></header>
-<main class="wrap">
-<section class="intro"><div><h1>为这张图挑参考</h1><p>按主题挑图，点开预览。勾选采用带点的推荐项，或直接多选标签。</p></div><button id="add">＋ 补充素材</button></section>
+<body class="fast">
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 34 36" width="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>FigureAtlas</div><span class="crumb">选材工作台</span><div class="mode-tabs"><button id="single" aria-pressed="true">单张快选</button><button id="table" aria-pressed="false">清单</button></div><span id="state" role="status"></span><button id="done" class="primary" disabled>确认选材</button></div></header>
+<main class="quick" id="quick" aria-label="单张快选">
+  <div class="qbar">
+    <div class="qfilters">
+      <select id="q-source" aria-label="快选来源"></select>
+      <select id="q-topic" aria-label="快选主题"></select>
+    </div>
+    <div class="qmeter"><span id="q-count" aria-live="polite">读取中…</span><progress id="q-progress" max="1" value="0"></progress></div>
+    <button id="q-review" class="link">已选 0</button>
+    <button id="q-zoom" aria-label="放大当前图片" title="空格键放大">⤢ 放大</button>
+  </div>
+  <section id="q-board">
+    <div id="q-surface" aria-label="图片左半边选入，右半边跳过">
+      <div id="q-art"></div>
+      <div id="q-left" aria-hidden="true">← 选入</div><div id="q-right" aria-hidden="true">跳过 →</div>
+    </div>
+    <div id="q-finished" hidden><h2>这一组看完了</h2><p id="q-summary"></p>
+      <div><button id="q-again">重看跳过的图</button><button id="q-list" class="primary">查看已选</button></div>
+    </div>
+    <div id="q-caption"><div><strong id="q-label"></strong><span id="q-subtitle"></span></div>
+      <p id="q-suggest"></p><a id="q-url" target="_blank" rel="noopener noreferrer" hidden>原文 ↗</a>
+    </div>
+  </section>
+  <div class="q-actions">
+    <button id="q-keep" aria-keyshortcuts="ArrowLeft"><span>←</span> 选入</button>
+    <button id="q-undo" title="撤销上一次操作 (Z)" aria-keyshortcuts="Z">↶ 撤销</button>
+    <button id="q-batch" title="把前面几张放到后面，不做取舍">换一批</button>
+    <button id="q-skip" aria-keyshortcuts="ArrowRight">跳过 <span>→</span></button>
+  </div>
+  <div class="q-help" id="q-hint">点击图片左半边选入，右半边跳过　·　也可左右滑动或按方向键　·　空格放大，Z 撤销</div>
+</main>
+<dialog id="q-dialog"><div class="bar"><h2 id="q-heading"></h2><button data-close>关闭 ×</button></div><div id="q-scroll"></div></dialog>
+<main class="wrap" id="catalog-view" hidden>
+<section class="intro"><div><h1>为这张图挑参考</h1><p>按主题挑图，点开预览。可按整图选入，或点标签缩小参考范围。</p></div><button id="add">＋ 补充素材</button></section>
 <div class="columns"><section class="catalog">
 <nav id="tabs" aria-label="来源"></nav>
 <div id="topics" aria-label="按主题挑选"></div><div class="filters"><input id="q" type="search" placeholder="搜索论文、角色、画法…" aria-label="搜索选材"><select id="group" aria-label="筛选用途"><option value="">全部用途</option><option>宣传首图</option><option>动机</option><option>方法</option><option>实验</option><option>其他</option></select><button id="mix" title="按当前主题往后换一批，不改变勾选">换一批 ↻</button><button id="view">看大图</button><span id="found"></span></div>
@@ -34,5 +66,6 @@
 <label>具体想借鉴什么<textarea maxlength="480" id="cnote" rows="4"></textarea></label><button id="insert" class="primary">加入已选</button></dialog>
 <div id="notice" role="status" hidden></div>
 <script id="board-data" type="application/json">null</script>
+<script src="src/board-gestures.js"></script>
 <script src="src/board.js"></script>
 </body></html>

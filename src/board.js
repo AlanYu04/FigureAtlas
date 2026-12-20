@@ -20,7 +20,7 @@
   ];
   const defaultAspects={papers:['构图','叙事','角色','配色','标注','反馈'],mine:['构图','配色','字体','线条','留白','叙事'],
     style:['配色','线条','构图','叙事','留白','主体'],elements:['主体','角色','构图','线条','配色','内容'],custom:['内容','构图','配色','线条','角色','字体']};
-  const add=x=>entries.set(x.id,{...x,options:[...new Set([x.focus||defaultAspects[x.kind][0],...defaultAspects[x.kind]])].slice(0,6)});
+  const add=x=>entries.set(x.id,{...x,options:[...new Set([x.focus||defaultAspects[x.kind][0],...defaultAspects[x.kind]]),...(x.kind==='custom'?[]:['整图'])]});
   for(const [id,title,suggestion,pic,focus,crop] of elements)add({id,kind:'elements',title,suggestion,image:assets[pic],focus,crop,
     subtitle:'画面元素 · '+focus,colors:pic==='map'?['#008579','#EE7525']:['#17382d','#c46936','#2a779e'],
     layout:pic==='orbit'?'对照':'',font:id==='type'?'Chalkboard SE':''});
@@ -81,9 +81,10 @@
       items:[...selected].map(([id,v])=>{
         const r=entries.get(id);
         const out={id,title:r.title,kind:r.kind,subtitle:r.subtitle||'',suggestion:r.suggestion||'',url:safeLink(r.url),aspects:v.aspects,note:v.note};
-        if(v.aspects.includes('配色'))out.colors=r.colors||[];
-        if(v.aspects.includes('构图')){out.layout=r.layout||'';if(r.visual)out.visual=r.visual;}
-        if(v.aspects.includes('字体'))out.font=r.font||'';
+        const include=a=>v.aspects.includes('整图')||v.aspects.includes(a);
+        if(include('配色'))out.colors=r.colors||[];
+        if(include('构图')){out.layout=r.layout||'';if(r.visual)out.visual=r.visual;}
+        if(include('字体'))out.font=r.font||'';
         return out;
       })};
   }
@@ -98,7 +99,7 @@
         extra.push({id:i.id,kind:i.kind,title:i.title.slice(0,200),suggestion:'作者补充',url:safeLink(i.url)});
         opts=defaultAspects.custom;
       }
-      if(!opts||!i.aspects.every(a=>opts.includes(a)))throw Error();
+      if(!opts||(i.aspects.length>1&&i.aspects.includes('整图'))||!i.aspects.every(a=>opts.includes(a)))throw Error();
       tmp.set(i.id,{aspects:i.aspects,note:i.note});
     }
     selected.clear();extra.forEach(add);for(const [k,v] of tmp)selected.set(k,v);
@@ -153,7 +154,13 @@
   function toggle(id,aspect){
     snapshot();
     const x=entries.get(id),old=selected.get(id),next=new Set(old?.aspects||[]);
-    if(aspect){if(next.has(aspect))next.delete(aspect);else next.add(aspect);}
+    if(aspect){
+      if(next.has(aspect))next.delete(aspect);
+      else{
+        if(aspect==='整图')next.clear();else next.delete('整图');
+        next.add(aspect);
+      }
+    }
     else if(old)next.clear();else next.add(x.options[0]);
     if(next.size)selected.set(id,{aspects:[...next],note:old?.note||''});else selected.delete(id);
     persist();
@@ -196,14 +203,16 @@
     }
     r.append(check,preview,info,opts);return r;
   }
+  function rank(items){
+    if($('brief').value.trim()===$('brief').defaultValue.trim())return;
+    const terms=Object.keys(hints).filter(t=>hints[t].test($('brief').value));
+    items.sort((a,b)=>relevant(b,terms)-relevant(a,terms));
+  }
   function render(){
     controls();
     const query=$('q').value.trim().toLowerCase(),filter=$('group').value;
     current=category(tab).filter(x=>(!topic||topics(x).includes(topic))&&(!filter||x.group===filter)&&[x.title,x.subtitle,x.suggestion,...topics(x),...x.options].join(' ').toLowerCase().includes(query));
-    if(scope()&&!topic&&$('brief').value.trim()!==$('brief').defaultValue.trim()){
-      const terms=Object.keys(hints).filter(t=>hints[t].test($('brief').value));
-      current.sort((a,b)=>relevant(b,terms)-relevant(a,terms));
-    }
+    if(scope()&&!topic)rank(current);
     if(offset&&current.length){offset%=current.length;current=current.slice(offset).concat(current.slice(0,offset));}
     $('mix').hidden=current.length<5;
     $('view').textContent=wall?'表格':'看大图';$('view').setAttribute('aria-pressed',String(wall));
@@ -270,7 +279,7 @@
   $('done').onclick=()=>{
     $('summary').replaceChildren(...payload().items.map(i=>make('p',i.title+' '+(i.subtitle||'')+'　/　'+i.aspects.join('、')+(i.note?'　·　'+i.note:''))));
     $('confirmText').textContent=$('purpose').value+'　·　'+$('brief').value+($('notes').value?'　/　'+$('notes').value:'');
-    $('explain').textContent='只参考以上范围，未勾选的图不参与。'+(hosted?'确认后会保存到这台电脑。':'确认后将清单下载到本机。')+' 不会自动发布。';
+    $('explain').textContent='只参考以上范围，未选入的图不参与。'+(hosted?'确认后会保存到这台电脑。':'确认后将清单下载到本机。')+' 不会自动发布。';
     $('save').textContent=hosted?'确认并保存':'确认并下载';
     $('confirm').showModal();
   };
@@ -285,15 +294,187 @@
     }catch{$('explain').textContent='本机保存失败，草稿仍在。请重试，或返回后导出草稿。';}
     finally{$('save').disabled=false;}
   };
+  // A skip belongs only to this browser. A keep uses the same draft as the table.
+  const fastKey=key+'-quick',skipped=new Set(),actions=[];
+  const source=$('q-source'),filter=$('q-topic');
+  let pool=[],pending=[],ready=false;
+  const canVote=()=>ready&&!$('quick').hidden&&pending.length>0&&!document.querySelector('dialog[open]');
+  const resetDrag=AtlasBoardGestures.bind($('q-surface'),{active:canVote,vote});
+  function saveProgress(){
+    try{
+      localStorage.setItem(fastKey,JSON.stringify({source:source.value,topic:filter.value,head:pending[0]?.id,skipped:[...skipped]}));
+    }catch{$('state').textContent='进度无法暂存';}
+  }
+  function initQuick(){
+    let progress;
+    try{progress=JSON.parse(localStorage.getItem(fastKey));}catch{}
+    if(Array.isArray(progress?.skipped)){
+      for(const id of progress.skipped)if(entries.has(id)&&!selected.has(id))skipped.add(id);
+    }
+    for(const k of ['top','mine','papers','style','elements']){
+      if(category(k).length)source.add(new Option(groups[k],k));
+    }
+    if([...source.options].some(o=>o.value===progress?.source))source.value=progress.source;
+    ready=true;
+    reloadQuick(progress?.topic,progress?.head);
+  }
+  function reloadQuick(topicName,head){
+    const all=category(source.value);
+    const mine=source.value==='mine';
+    const matches=(x,t)=>mine?x.group===t:topics(x).includes(t);
+    const names=mine?[...new Set(all.map(x=>x.group).filter(Boolean))]:
+      [...new Set([...Object.keys(hints),...all.flatMap(topics)])];
+    filter.replaceChildren(new Option(mine?'全部用途':'全部主题',''));
+    for(const t of names){
+      if(!all.some(x=>matches(x,t)))continue;
+      filter.add(new Option(t,t));
+      if(t===topicName)filter.value=t;
+    }
+    filter.hidden=filter.options.length<2;
+    pool=all.filter(x=>!filter.value||matches(x,filter.value));
+    if(!filter.value&&['top','papers'].includes(source.value))rank(pool);
+    for(const id of selected.keys())skipped.delete(id);
+    pending=pool.filter(x=>!selected.has(x.id)&&!skipped.has(x.id));
+    const index=pending.findIndex(x=>x.id===head);
+    if(index>0)pending.push(...pending.splice(0,index));
+    actions.length=0;
+    displayQuick();
+  }
+  // Frames are percentages of the bundled artwork, in left/top/width/height order.
+  // Keep the complete composition available in the zoom dialog.
+  const frames={
+    choice:[34,0,33,50],layers:[35,52,20,38],critique:[53,56,19,42],
+    picks:[0,55,22,34],type:[0,0,31,22],route:[13,6,74,85]
+  };
+  function showCard(x){
+    const image=showImage(x,false);
+    image.draggable=false;
+    if(x.kind!=='elements'||!Object.hasOwn(frames,x.id))return image;
+    const [left,top,w,h]=frames[x.id];
+    const ratio=w/h*(x.id==='route'?1.75:2);
+    const frame=make('div',undefined,'q-detail');
+    frame.style.aspectRatio=String(ratio);
+    frame.style.width='min(100%, '+ratio*100+'cqh)';
+    image.style.width=10000/w+'%';
+    image.style.left=-left*100/w+'%';
+    image.style.top=-top*100/h+'%';
+    frame.append(image);
+    return frame;
+  }
+  function displayQuick(){
+    resetDrag();
+    const x=pending[0],seen=pool.length-pending.length;
+    $('q-count').textContent=(x?seen+1:seen)+' / '+pool.length;
+    $('q-progress').max=pool.length||1;
+    $('q-progress').value=seen;
+    $('q-review').textContent='已选 '+selected.size;
+    $('done').textContent='确认选材 · '+selected.size;
+    $('done').disabled=!selected.size;
+    $('q-undo').disabled=!actions.length;
+    $('q-batch').disabled=pending.length<2;
+    $('q-keep').disabled=$('q-skip').disabled=$('q-zoom').disabled=!x;
+    $('q-surface').hidden=$('q-caption').hidden=!x;
+    $('q-finished').hidden=!!x;
+    $('q-art').replaceChildren();
+    if(x){
+      $('q-art').append(showCard(x));
+      $('q-label').textContent=$('q-label').title=x.title;
+      $('q-subtitle').textContent=[topics(x)[0],x.subtitle||groups[x.kind]].filter(Boolean).join('　·　');
+      $('q-suggest').textContent=x.suggestion||'';
+      const url=safeLink(x.url);
+      $('q-url').hidden=!url;
+      if(url)$('q-url').href=url;else $('q-url').removeAttribute('href');
+    }else{
+      const n=pool.filter(x=>skipped.has(x.id)).length;
+      $('q-summary').textContent='这组已选 '+(pool.length-n)+' 张，跳过 '+n+' 张。可以切换来源或主题继续。';
+      $('q-again').disabled=!n;
+    }
+    saveProgress();
+  }
+  function remember(type){
+    actions.push({type,order:pending.slice()});
+    if(actions.length>100)actions.shift();
+  }
+  function vote(type){
+    if(!canVote())return;
+    remember(type);
+    const {id}=pending.shift();
+    if(type==='keep'){
+      history.length=0;
+      selected.set(id,{aspects:['整图'],note:''});
+      persist();
+    }else skipped.add(id);
+    displayQuick();
+  }
+  $('q-batch').onclick=()=>{
+    if(!canVote()||pending.length<2)return;
+    remember('move');
+    pending.push(...pending.splice(0,Math.min(8,Math.ceil(pending.length/2))));
+    displayQuick();
+  };
+  $('q-undo').onclick=()=>{
+    const last=actions.pop();
+    if(!last)return;
+    pending=last.order;
+    const {id}=pending[0];
+    if(last.type==='keep'){selected.delete(id);persist();}
+    if(last.type==='skip')skipped.delete(id);
+    displayQuick();
+  };
+  $('q-keep').onclick=()=>vote('keep');
+  $('q-skip').onclick=()=>vote('skip');
+  $('q-again').onclick=()=>{
+    for(const x of pool)skipped.delete(x.id);
+    reloadQuick(filter.value);
+  };
+  source.onchange=()=>{source.blur();reloadQuick();};
+  filter.onchange=()=>{filter.blur();reloadQuick(filter.value);};
+  $('q-zoom').onclick=()=>{
+    if(!canVote())return;
+    resetDrag();
+    $('q-heading').textContent=pending[0].title;
+    $('q-scroll').replaceChildren(showImage(pending[0],false));
+    $('q-dialog').showModal();
+    $('q-scroll').scrollTo(0,0);
+  };
+  $('q-dialog').onclose=()=>$('q-scroll').replaceChildren();
+  function mode(fast,review=false){
+    if(!ready||(!review&&fast===document.body.classList.contains('fast')))return;
+    resetDrag();
+    document.body.classList.toggle('fast',fast);
+    $('quick').hidden=!fast;
+    $('catalog-view').hidden=fast;
+    $('single').setAttribute('aria-pressed',String(fast));
+    $('table').setAttribute('aria-pressed',String(!fast));
+    if(fast){
+      reloadQuick(filter.value,pending[0]?.id);
+      $('rows').replaceChildren();
+      $('list').replaceChildren();
+    }else switchTab(review?'selected':source.value);
+    window.scrollTo(0,0);
+  }
+  $('q-review').onclick=$('q-list').onclick=()=>mode(false,true);
+  $('table').onclick=()=>mode(false);
+  $('single').onclick=()=>mode(true);
+  document.addEventListener('keydown',e=>{
+    if(!ready||$('quick').hidden||e.isComposing||e.altKey||e.shiftKey||
+      document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable]'))return;
+    const undo=e.key.toLowerCase()==='z';
+    if(!undo&&(e.ctrlKey||e.metaKey))return;
+    const id=undo?'q-undo':{ArrowLeft:'q-keep',ArrowRight:'q-skip',' ':'q-zoom'}[e.key];
+    if(typeof id!=='string')return;
+    e.preventDefault();
+    if(!e.repeat)$(id).click();
+  });
   async function init(){
     try{
       const saved=localStorage.getItem(key);
       const local=saved?JSON.parse(saved):null;
-      const draft=hosted&&(!local||local.confirmed)?await (await fetch('/selection')).json():local;
+      const draft=hosted&&(!local||local.confirmed)?(await (await fetch('/selection')).json())??local:local;
       if(draft)load(draft);
       $('state').textContent=draft?.confirmed?'清单已确认':draft?'已恢复草稿':data.personal?'私有 · 仅本机':'仅本机';
     }catch{notice('暂未恢复上次的清单，可从 JSON 导入。');}
-    render();
+    initQuick();
   }
   init();
 })();

@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {once}=require('node:events');
 const script=require.resolve('../tools/board');
 const selection={version:1,confirmed:true,kind:'figureatlas-selection',purpose:'宣传首图',brief:'蜜蜂授粉',notes:'不加说明',
-  items:[{id:'🐝',title:'小蜜蜂',kind:'elements',aspects:['配色','构图'],note:'加图例',suggestion:'手绘',rank:1}]};
+  items:[{id:'🐝',title:'小蜜蜂',kind:'elements',aspects:['整图'],note:'加图例',suggestion:'手绘',rank:1}]};
 
 async function board(t,stdin=false){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-board-'));
@@ -38,6 +38,8 @@ test('only the chosen HTML and confirmed JSON are served; snapshots survive edit
   assert.equal(page.headers.get('access-control-allow-origin'),null);
   assert.equal(await (await fetch(url+'selection')).json(),null);
   assert.equal((await send({...selection,confirmed:undefined})).status,400);
+  const mixed={...selection.items[0],aspects:['整图','配色']};
+  assert.equal((await send({...selection,items:[mixed]})).status,400);
   const first=await (await send(selection)).json();
   require('node:child_process').execFileSync(process.execPath,[require.resolve('../tools/brief'),latest,path.join(dir,'handoff')]);
   assert.equal(first.ok,true);

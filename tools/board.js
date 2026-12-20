@@ -19,7 +19,8 @@ function parse(bytes){
   if(!valid(s)||s?.version!==1||s.confirmed!==true||s.kind!=='figureatlas-selection'||![s.purpose,s.brief,s.notes].every(text)||
      !Array.isArray(s.items)||!s.items.length||!s.items.every(i=>i&&text(i.id)&&i.id.trim()&&['mine','papers','elements','style','custom'].includes(i.kind)&&
        [i.title,i.kind,i.note??'',i.suggestion??''].every(text)&&Array.isArray(i.aspects)&&i.aspects.length&&
-       i.aspects.every(a=>['构图','配色','角色','叙事','线条','字体','内容','用图标','标注','反馈','留白','主体'].includes(a)))||new Set(s.items.map(i=>String(i.id))).size!==s.items.length)
+       (!i.aspects.includes('整图')||i.aspects.length===1&&i.kind!=='custom')&&
+       i.aspects.every(a=>['构图','配色','角色','叙事','线条','字体','内容','用图标','标注','反馈','留白','主体','整图'].includes(a)))||new Set(s.items.map(i=>String(i.id))).size!==s.items.length)
     throw Error('Invalid selection');
   return s;
 }

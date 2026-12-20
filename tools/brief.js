@@ -3,9 +3,10 @@
 // This is a local handoff, never an agent invocation. Paths come only from the CLI.
 const fs=require('node:fs'),path=require('node:path');
 const kinds={papers:'论文',mine:'个人参考',elements:'图形素材',style:'风格',custom:'自选'};
-const aspects=['构图','配色','角色','叙事','线条','字体','内容','用图标','标注','反馈','留白','主体'];
+const aspects=['构图','配色','角色','叙事','线条','字体','内容','用图标','标注','反馈','留白','主体','整图'];
 const check=ok=>{if(!ok)throw Error('请选择已确认的 FigureAtlas 清单并检查各项参考范围');};
 const text=x=>typeof x==='string'&&x.length<=16000&&x.isWellFormed()&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\u202a-\u202e\u2066-\u2069]/.test(x);
+const includes=(item,key)=>item.aspects.includes('整图')||item.aspects.includes(key);
 function read(file){
   const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK);
   const max=2*1024*1024,bytes=Buffer.alloc(max+1);
@@ -39,7 +40,7 @@ function source(raw){
   return block('来源地址（仅供人工核验）',url.href);
 }
 function measurements(item,ordinal){
-  const asked=key=>item.aspects.includes(key);
+  const asked=key=>includes(item,key);
   const out={};
   if(asked('配色')&&item.colors?.length){
     check(Array.isArray(item.colors)&&item.colors.length<=32&&item.colors.every(c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c)));
@@ -76,14 +77,15 @@ function compile(data){
     check(item&&text(item.id)&&item.id.trim()&&!ids.has(item.id)&&text(item.title)&&item.title.trim()&&
       Object.hasOwn(kinds,item.kind)&&typeof item.kind==='string'&&
       Array.isArray(item.aspects)&&item.aspects.length>0&&item.aspects.length<=aspects.length&&item.aspects.every(x=>aspects.includes(x))&&
+      (!item.aspects.includes('整图')||item.aspects.length===1&&item.kind!=='custom')&&
       [item.subtitle,item.suggestion,item.layout,item.font,item.note,item.url].every(v=>v==null||text(v)));
     ids.add(item.id);
     const row=measurements(item,i+1);
     if(row)rows.push(row);
     md+='## '+(i+1)+' · '+kinds[item.kind]+'\n\n仅限 **'+item.aspects.join('、')+'**。\n\n'+
       block('名称',item.title)+block('说明',item.subtitle)+source(item.url)+
-      block('构图记录',item.aspects.includes('构图')&&item.layout)+block('色值',row?.colors)+
-      block('字体记录',item.aspects.includes('字体')&&item.font)+block('作者备注',item.note)+
+      block('构图记录',includes(item,'构图')&&item.layout)+block('色值',row?.colors)+
+      block('字体记录',includes(item,'字体')&&item.font)+block('作者备注',item.note)+
       block('候选建议（仅在所选范围内供作者复核）',item.suggestion);
   }
   md+='## 交接\n\n共 '+ids.size+' 项参考，其中 '+rows.length+' 项具有获选且可读取的配色、构图或字体信息。preference.json 只保存这些本地提示。其余要求请逐项人工核对。\n';

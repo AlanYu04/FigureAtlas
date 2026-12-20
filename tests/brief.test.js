@@ -45,9 +45,21 @@ test('reject malformed, unconfirmed, oversized, empty and unsafe payloads before
   const first=base.items[0];
   for(const data of [Buffer.from([255]),null,{}, {...base,version:2},{...base,kind:'draft'},{...base,confirmed:false},
     {...base,items:[]},{...base,items:[first,first]},{...base,items:[{...first,aspects:[]}]},
+    {...base,items:[{...first,aspects:['整图','配色']}]},
     {...base,items:[{...first,aspects:['所有内容']}]},{...base,notes:'X'.repeat(2100000)},
     {...base,items:[{...first,image:'data:image/png;base64,AA=='}]}]){
     assert.equal(run(data).status,1);
     assert.equal(fs.existsSync(path.join(cwd,'out')),false);
   }
+});
+
+test('whole-image choices carry all available style hints into a brief',t=>{
+  const {run,read}=fixture(t);
+  const result=run({...base,items:[{...base.items[0],aspects:['整图']}]});
+  assert.equal(result.status,0,result.stderr);
+  const [style]=JSON.parse(read('preference.json')).rows;
+  assert.equal(style.colors,'#165483');
+  assert.equal(style.layout,'循环');
+  assert.equal(style.font,'Georgia');
+  assert.match(read('BRIEF.md'),/整图/);
 });
