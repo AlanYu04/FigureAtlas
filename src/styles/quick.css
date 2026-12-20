@@ -154,13 +154,12 @@ body.fast{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax
 #starter-tabs button[aria-pressed=true]{background:var(--g);color:white;border-color:var(--g)}
 #starter-swatches span{width:18px;height:18px;border-radius:50%}
 #starter-zoom{display:block;width:100%;margin:12px 0;border:0;padding:0;cursor:zoom-in;background:white}
-#starter-art{display:block;width:100%;height:clamp(260px,min(50vw,100dvh - 224px),780px);object-fit:contain}
+#starter-art{display:block;width:100%;height:auto;max-height:max(220px,100dvh - 224px);object-fit:contain}
 #starter-task{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 @media(max-width:730px){
   #starter-open{padding:6px;font-size:12px}
   #starters{padding:12px}
   .starter-line{font-size:13px}
   #starter-tip{width:100%}
-  #starter-art{height:51vw}
 }
 @media(max-width:375px){header .bar{gap:2px}#starter-open,#profile-open,#done,.mode-tabs button{padding-inline:3px}}
