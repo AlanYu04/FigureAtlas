@@ -81,6 +81,10 @@ function main(){
   const page=fs.readFileSync(file);
   const selections=storage(target,{filename:'selection.json',decode:parse,snapshots:true});
   const profiles=storage(target,{filename:'profile.json',decode:parseProfile});
+  serve(page,port,{'/profile':profiles,'/selection':selections});
+}
+
+function serve(page,port,stores){
   const server=http.createServer({requestTimeout:15000,headersTimeout:10000},async(req,res)=>{
     const address=server.address();
     if(!address){res.destroy();return;}
@@ -95,18 +99,20 @@ function main(){
       res.end(JSON.stringify(value));
     }
     const fail=(code,error)=>json(code,{error});
-    const top=req.url==='/'&&req.method==='GET'&&h['sec-fetch-mode']==='navigate'&&h['sec-fetch-dest']==='document';
+    const home=req.url==='/'||(Object.hasOwn(stores,'/pick')&&req.url==='/?style');
+    const top=home&&req.method==='GET'&&h['sec-fetch-mode']==='navigate'&&h['sec-fetch-dest']==='document';
     if(h.host!==host||req.headersDistinct.host?.length!==1||(h.origin!==undefined&&h.origin!==origin)||
        (!top&&h['sec-fetch-site']&&!['same-origin','none'].includes(h['sec-fetch-site'])))return fail(403,'仅允许本机同源访问');
-    if(req.url==='/'&&req.method==='GET'){
+    if(home&&req.method==='GET'){
       res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
       return res.end(page);
     }
-    const store=req.url==='/profile'?profiles:req.url==='/selection'?selections:null;
+    const route=req.url.split('?')[0];
+    const store=Object.hasOwn(stores,route)&&(route===req.url||route==='/pick'&&/^\/pick\?revision=\d+$/.test(req.url))?stores[route]:null;
     if(!store)return fail(404,'未找到');
-    if(store===profiles&&h.origin!==origin&&h['sec-fetch-site']!=='same-origin')return fail(403,'请从本机选图页访问');
+    if(route!=='/selection'&&h.origin!==origin&&h['sec-fetch-site']!=='same-origin')return fail(403,'请从本机选图页访问');
     try{
-      if(req.method==='GET')return json(200,store.read());
+      if(req.method==='GET')return json(200,await store.read(req.url));
       if(req.method!=='POST')return fail(405,'不支持此方法');
       if(h.origin!==origin)return fail(403,'请从本机选图页提交');
       if(!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(h['content-type']||'')||h['content-encoding'])
@@ -120,8 +126,9 @@ function main(){
       }
       let record;
       try{record=store.decode(Buffer.concat(parts));}catch{return fail(400,'记录格式错误，禁止上传图片');}
-      const saved=store.save(record);
-      if(!saved)return fail(409,'偏好已在其他页面更新，请刷新后再试');
+      const saved=await store.save(record);
+      if(!saved)return fail(409,'记录已在其他页面更新，请刷新后再试');
+      if(saved.error)return fail(400,saved.error);
       return json(200,{ok:true,...saved});
     }catch{return fail(500,'无法安全读写记录，请检查保存目录和原文件');}
   });
@@ -129,7 +136,8 @@ function main(){
   server.listen(Number(port),'127.0.0.1',()=>console.log('http://127.0.0.1:'+server.address().port+'/'));
 }
 
-try{main();}catch{
+if(module.parent)module.exports={serve,storage,valid};
+else try{main();}catch{
   console.error('用法 node tools/board.js <独立页.html> <专用目录> [端口]。请检查路径、权限及已有选择记录。');
   process.exitCode=1;
 }

@@ -100,6 +100,12 @@
       if(numbers([story.title,...lines].join(' ')).some(n=>!allowed.has(n)))throw Error('模型引入了未提供的数值，请核对原文。');
     }
     const style=learn(story.steps);
+    if(request.accents!==undefined){
+      if(!Array.isArray(request.accents)||!request.accents.length||request.accents.length>8||
+        !request.accents.every(c=>typeof c==='string'&&/^#[a-f\d]{6}$/i.test(c)))
+        throw Error('强调色需要 1–8 个十六进制色值');
+      style.colors=[...request.accents];
+    }
     const sources=[];
     story.steps.forEach((s,i)=>{
       const known=style.icons[i];
@@ -119,7 +125,7 @@
     return {version:1,role,story,style,sources,mode:agents?'models':'offline',approval:'pending',
       candidates,index,reviews:vote.reviews};
   }
-  const api={run,roles,names,branchNames,parse};
+  const api={run,roles,names,branchNames,parse,match};
   globalThis.AtlasPilot=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

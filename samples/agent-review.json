@@ -1,0 +1,44 @@
+{
+  "task": {
+    "role": "方法",
+    "title": "Agent-guided figure design",
+    "parallel": true,
+    "steps": [
+      {
+        "label": "Two drafts",
+        "detail": "One outline",
+        "icon": "atlas-outline"
+      },
+      {
+        "label": "Content review",
+        "detail": "Check key terms",
+        "icon": "atlas-planner"
+      },
+      {
+        "label": "Layout review",
+        "detail": "Trace each branch",
+        "icon": "atlas-layers"
+      },
+      {
+        "label": "Style review",
+        "detail": "Match approved picks",
+        "icon": "atlas-picks"
+      },
+      {
+        "label": "Author",
+        "detail": "Choose a draft to edit",
+        "icon": "atlas-author"
+      }
+    ],
+    "mix": {
+      "density": "compact",
+      "title": "hide"
+    }
+  },
+  "keywords": [
+    "多智能体",
+    "scientific figures",
+    "agent collaboration"
+  ],
+  "count": 0
+}
