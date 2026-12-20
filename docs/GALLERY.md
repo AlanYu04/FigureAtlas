@@ -6,7 +6,7 @@
 
 [![从任务、提纲和候选图到评审、交付与采纳记忆的架构图](../samples/architecture.svg)](../samples/architecture.svg)
 
-[PowerPoint](../samples/architecture.pptx?raw=true) · [图层 JSON](../samples/architecture.json) · [首页立体插画](../media/method.png)
+[PowerPoint](../samples/architecture.pptx?raw=true) · [图层 JSON](../samples/architecture.json)
 
 技术版采用 FigureAtlas 原生图层，包含 24 个分组和 53 个文本框。用 PowerPoint 直接改字和连线，或将 JSON 交给 Figma 插件。每个图层都有唯一名称。下面的命令只改 A 稿的小船船身，B 稿和页眉里的船保持原色。
 
@@ -58,4 +58,4 @@ node tools/edit.js original/figure.scene.json Orbit stroke '#E65D24' | node tool
 
 在 [导出示例作品](AGENT_GUIDE.md#导出示例作品) 里可以找到上面几张图的重建命令。想在浏览器里直接改字、换色和移动分组，请看[本地编辑器录像](../media/walkthrough.mp4?raw=true)。
 
-首页的[宣传插画](../media/motivation.png)和[立体架构图](../media/method.png)由图像生成工具绘制，均为 PNG。这里提供另行制作的分层技术版和海图示例。
+首页的[宣传插画](../media/motivation.png)由图像生成工具绘制，格式为 PNG。这里提供另行制作的分层技术图和海图示例。

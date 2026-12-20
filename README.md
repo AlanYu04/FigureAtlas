@@ -6,13 +6,13 @@
 
 ## 智能体怎样协作
 
-![智能体协作架构。规划器结合任务与风格记忆生成提纲，本地绘图程序绘制 A、B 两稿。内容、布局和风格评审分别给出选择与理由，作者采纳的修改可供下次使用。](media/method.png)
+同一份提纲可以画成两种布局。先挑参考，再比较两稿。两稿都能导出，你可以自己决定用哪一份。
 
-上图是用图像生成工具绘制的 PNG 示意图。想自己改图层，见[可编辑的技术版](docs/GALLERY.md#可编辑架构图)。
+- **规划与绘制**　已有步骤时直接绘图。只有任务描述时，规划器先整理提纲。绘图程序为每份稿件创建具名图层，检查文字和布局。
+- **评审与选择**　默认在本机检查。启用模型后，三位评审分别从内容、布局和风格出发，读取两稿的摘要，返回选择与理由。先比较本机发现的问题数，数量相同再看多数票。
+- **保留修改**　确认参考只规定这次可以借鉴什么。定稿后用 `accept` 保存采纳的修改，下次通过 `--memory` 读取。
 
-[PowerPoint 源稿](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/architecture.pptx) · [SVG](samples/architecture.svg) · [Figma 插件用的图层 JSON](samples/architecture.json)
-
-规划器先把任务整理成提纲，本地绘图程序据此排出两稿，默认在本机检查。接入模型后，内容、布局和风格评审会并行比较两稿的摘要，分别给出选择和理由。两稿都能导出。你用 `accept` 确认后，系统才把采纳的修改记在本机，供下次绘图参考。
+[可编辑的技术图](docs/GALLERY.md#可编辑架构图) · [PowerPoint 源稿](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/architecture.pptx) · [SVG](samples/architecture.svg) · [Figma 图层 JSON](samples/architecture.json)
 
 <details>
 <summary>展开查看各模块传递的消息</summary>
