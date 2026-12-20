@@ -1,0 +1,81 @@
+# 给开发者和绘图智能体的本地接口
+
+0.3 提供 Node.js 22 模块、命令行和浏览器接口，三者调用同一份 [api.js](api.js)。输入是结构化数据，不需要服务端、模型密钥或图形界面。公开项目包不含任何人的快筛结果。
+
+## 从一张草图开始
+
+在项目根目录运行下面的命令。所有输出都写到标准输出，示例中用重定向存成新文件。
+
+```sh
+node atlas.js catalog
+printf '%s' '{"query":"小熊"}' | node atlas.js icons -
+printf '%s' '{"id":"fluent-bear"}' | node atlas.js icon - > bear.svg
+node render.js samples/failure.json > failure-draft.svg
+node atlas.js practice > practice.json
+node atlas.js sample practice.json > first-50.json
+node atlas.js research samples/brief.json > study.json
+```
+
+[brief.json](samples/brief.json) 是人工编写的演示任务，含正反例、候选和一张失败路径图。它与个人投票相互独立。如果已有自己的判断，换用网页导出的 `FigureAtlas-preference.json`。
+
+```sh
+node atlas.js rank FigureAtlas-preference.json > remaining.json
+node atlas.js research FigureAtlas-preference.json > palettes.json
+```
+
+## 给智能体的一次完整任务
+
+可以直接把下面这段任务交给可以读取项目和执行 Node 的智能体。
+
+> 阅读 API.md 和 LAYOUTS.md。先列出读者需要理解的一个问题，选择合适的模板。只使用我给出的术语、数据和已有投票。根据 catalog 和 icons 找到合法模板和图标 ID。将完整图稿放入 design，用 research 得到三份同内容配色方案，并给出每份方案的依据。调用 draw 生成三个 SVG 和各自的图稿 JSON。逐项核对标签、箭头方向、图例、表头、单位和分母。缺少数据时标注待填，不编造数字。把候选交给我选，不生成我的投票。确认后只修改指定字段，保留其他字段和上一版。
+
+这个脚本可直接运行，生成三份图稿和对应的 SVG。它用新目录保留旧稿。
+
+```sh
+node <<'NODE'
+const fs = require('node:fs');
+const {run} = require('./atlas.js');
+const task = require('./samples/brief.json');
+const study = run({...task, action:'research'});
+const dir = fs.mkdtempSync('atlas-drafts-');
+study.variants.forEach(({design,reference,source},i)=>{
+  const name = dir + '/option-' + (i+1);
+  fs.writeFileSync(name+'.json', JSON.stringify(design,null,2));
+  fs.writeFileSync(name+'.svg', run({action:'draw',design}));
+  console.log(name, reference, source);
+});
+NODE
+```
+
+换成自己的文件时，先读取偏好包，再把从工作台导出的图稿放入 `design`。不要把图片数据或凭据写进请求。图稿沿用模板和数值，比较只改变颜色。单独下载的图稿也可以直接用 `node render.js 文件名.json` 渲染。
+
+## 接口约定
+
+命令行使用 `node atlas.js 操作名 文件.json`。也可发完整请求到 `node atlas.js run -`，从标准输入读取一个带 `action` 的 JSON 对象。错误返回非零退出码，错误信息写到标准错误。SVG 返回原始 XML，其他操作返回 JSON。浏览器用 `AtlasAPI.run(request)`，Node 用 `require('./atlas.js').run(request)`。
+
+| action | 输入 | 输出 |
+| --- | --- | --- |
+| catalog | 空对象 | 模板、字体、色板、图标和支持的操作 |
+| icons | 可选 query、category | 与关键词匹配的条目，含 ID 和标签 |
+| icon | id | 自带来源声明的扩展素材或内置图标 SVG |
+| practice | 空对象 | 72 张合成练习设计与空 votes |
+| sample | rows、可选 votes 与 n | 按篇去重的未投票 ID，n 为 1 到 500，默认 50 |
+| rank | rows、votes | profile 与 ranked，每项含 id、score、reasons |
+| research | rows、votes，可选 query、role、design 或 type、title | 匹配数、偏好摘要、最多十条候选和三份配色方案 |
+| draw | design | 分层 SVG，使用与网页相同的校验与渲染 |
+
+每个 `row` 需要唯一字符串 `id`。可选 paperId、arxiv、source、title、caption、role、also、layout、tone、chart、colors、font、visual。颜色格式为以空格分隔的六位十六进制色值，带 #。visual 为 32 个 0 至 1 的数，前 16 项是 4 × 4 网格的墨迹密度，后 16 项为色彩分布，按行排列。缺失信息留空。字段定义见 [visual.js](visual.js) 和 [PREFERENCE.md](PREFERENCE.md)。
+
+每条 `vote` 使用 `{"id":"ref-1","choice":"keep"}` 或 `skip`。同一 ID 只接受一次，改判时替换原记录。先用 `sample` 取样，收集真实判断，再用 `rank` 为余下候选排序。用户复核前十张后追加新判断，重复调用即可。跨端复用时保存同一份偏好包，临时 ID 不能跨来源关联。使用自己的 ID 调用接口时，调用方负责保护 ID 和返回数据。
+
+网页偏好包不携带标题和摘要。在命令行用这类包搜索时，关键词只能命中已提供的标签。若需要查题名，请由本地调用者传入含 title 的 rows。单次 CLI 请求上限 32 MiB，最多 50,000 行，候选数与投票数的乘积至多一千万。大批次按论文划分，每批附带同一组已投票记录，用同一参考集合比较。
+
+## 模块关系与扩展
+
+- 采集与持久化由 [csv.js](csv.js)、[visual.js](visual.js) 和 [store.js](store.js) 管理。选图表与快筛共享同一数据库事务。图稿历史保存在独立的本地记录里。
+- [screen.js](screen.js) 管理人类确认、撤销和轮次。[preference.js](preference.js) 完成抽样、对照与重排。替换学习算法时，应保留投票语义和同篇排除规则，并重跑排序测试。
+- [api.js](api.js) 负责查询、试色和操作分发。[vectors.js](vectors.js) 提供受控素材，[design.js](design.js) 输出显式命名的文字和分组。图稿只能引用已有图标，不接受任意 SVG 字符串。
+- [catalog.js](catalog.js) 和 [desk.js](desk.js) 提供浏览器入口。引入其他编辑器时，建议用图稿 JSON 和语义分组作为适配边界，核对实际导入后的编辑能力。
+- 「自动研究」是针对本地图库的检索、取色、受控比较与人工复核。它不会联网检索新论文，不会把推荐结果回写成用户判断，也不会启动强化学习训练。
+
+修改后执行 `node --test tests/*.test.js`。重新生成离线文件用 `node bundle.js > FigureAtlas.html`。单独提取全部矢量素材用 `node tools/export-vectors.js my-icons`，目标目录须为新路径。

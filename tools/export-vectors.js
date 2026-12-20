@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+// Extract the reviewed, bundled artwork into a new directory. No network requests.
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const {items}=require('../vectors.js');
+const dest=process.argv[2];
+if(!dest||process.argv.length!==3)throw Error('node tools/export-vectors.js <新目录>');
+fs.mkdirSync(dest);
+const safe=s=>s.replace(/[\\/:*?"<>|]/g,'_');
+const cell=s=>'"'+s.replaceAll('"','""')+'"';
+const lines=['ID,中文名称,分类,关键词,SVG'];
+for(const {id,name,category,tags,svg} of items){
+  const file=safe(category)+'/'+safe(name)+'_'+id+'.svg';
+  fs.mkdirSync(path.join(dest,safe(category)),{recursive:true});
+  fs.writeFileSync(path.join(dest,file),svg,{flag:'wx'});
+  lines.push([id,name,category,tags,file].map(cell).join(','));
+}
+fs.writeFileSync(path.join(dest,'index.csv'),'\uFEFF'+lines.join('\r\n')+'\r\n');
+for(const file of ['VECTORS.md','licenses/lucide.txt','licenses/feather.txt','licenses/microsoft.txt','tools/vector-list.txt']){
+  fs.mkdirSync(path.dirname(path.join(dest,file)),{recursive:true});
+  fs.copyFileSync(path.join(__dirname,'..',file),path.join(dest,file));
+}
+console.log(items.length+' SVG');

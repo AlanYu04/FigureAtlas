@@ -1,0 +1,1367 @@
+{
+  "sample": "2026 年 ACL 长文和 CVPR 各取 10 篇，共 20 篇，每篇第 1、2 号图，含一张附录图。按既有候选表顺序便利抽样。",
+  "selection": "抽样与偏好和选图记录无关。逐图核对图注位置和图形边界，只统计图内可读文字，按 PDF 记录的字体名称判断。",
+  "unit": "同一图同一字体族只计一次，可同时出现多种字体。合并同族粗体斜体，含 Arial Black 归入 Arial。分组标题与标签均计入，示例材料和公式不计。",
+  "method": "PyMuPDF 1.27.2.2。以手工核对的图形边界筛选含拉丁字母或数字且文本框中心在图内的文字片段，去除字体子集前缀，按文本含义和位置人工区分图内分组标题、标签、示例材料和公式。",
+  "bounds": "bbox 为 PDF 点坐标 [左,上,右,下]，左上为原点，page 从 1 开始，不含图注与正文。",
+  "limits": "英文会议论文的前两张图偏向方法和首图，图中文字可能是位图、轮廓、匿名字体或部分丢失。出现次数不是市场占比，不推断中文字体流行度。部分字体仅显示于示例文本或公式。",
+  "figures": 40,
+  "paperCount": 20,
+  "statuses": {
+    "已识别": 26,
+    "未提取出图内文字": 13,
+    "字体名无法识别": 1
+  },
+  "identifiableByVenue": {
+    "ACL Long": 15,
+    "CVPR": 11
+  },
+  "figureFrequencies": {
+    "Arial": 10,
+    "Calibri": 3,
+    "Times New Roman": 3,
+    "Aptos": 2,
+    "Cascadia Mono": 2,
+    "Palatino": 2,
+    "Comic Sans MS": 2,
+    "Liberation Sans": 2,
+    "Verdana": 1,
+    "Segoe Print": 1,
+    "DejaVu Sans": 1,
+    "Cavolini": 1,
+    "Ink Free": 1,
+    "Georgia": 1,
+    "Nimbus Mono L": 1,
+    "Nimbus Roman No9 L": 1,
+    "Baloo Tamma 2": 1,
+    "Liberation Serif": 1,
+    "Baskerville Old Face": 1,
+    "Berlin Sans FB Demi": 1
+  },
+  "labelFrequencies": {
+    "Arial": 7,
+    "Calibri": 3,
+    "Times New Roman": 3,
+    "Aptos": 2,
+    "Cascadia Mono": 2,
+    "Palatino": 2,
+    "Liberation Sans": 2,
+    "Verdana": 1,
+    "Segoe Print": 1,
+    "DejaVu Sans": 1,
+    "Cavolini": 1,
+    "Ink Free": 1,
+    "Georgia": 1,
+    "Nimbus Roman No9 L": 1,
+    "Nimbus Mono L": 1,
+    "Comic Sans MS": 1,
+    "Baloo Tamma 2": 1,
+    "Liberation Serif": 1,
+    "Baskerville Old Face": 1
+  },
+  "headingFrequencies": {
+    "Arial": 9,
+    "Calibri": 2,
+    "Palatino": 2,
+    "Comic Sans MS": 2,
+    "Liberation Sans": 2,
+    "Cavolini": 1,
+    "Georgia": 1,
+    "Nimbus Roman No9 L": 1,
+    "Berlin Sans FB Demi": 1
+  },
+  "paperFrequencies": {
+    "Arial": 7,
+    "Calibri": 2,
+    "Aptos": 2,
+    "Times New Roman": 2,
+    "Comic Sans MS": 2,
+    "Segoe Print": 1,
+    "Verdana": 1,
+    "DejaVu Sans": 1,
+    "Cavolini": 1,
+    "Cascadia Mono": 1,
+    "Ink Free": 1,
+    "Georgia": 1,
+    "Palatino": 1,
+    "Nimbus Mono L": 1,
+    "Nimbus Roman No9 L": 1,
+    "Baloo Tamma 2": 1,
+    "Liberation Sans": 1,
+    "Liberation Serif": 1,
+    "Baskerville Old Face": 1,
+    "Berlin Sans FB Demi": 1
+  },
+  "informal": {
+    "families": [
+      "Cavolini",
+      "Comic Sans MS",
+      "Ink Free",
+      "Segoe Print"
+    ],
+    "figures": 5,
+    "papers": 5
+  },
+  "papers": [
+    {
+      "id": "ACL01",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.1480.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.1480/",
+      "title": "EvoSpark: Endogenous Interactive Agent Societies for Unified Long-Horizon Narrative Evolution",
+      "figures": [
+        {
+          "number": 1,
+          "page": 3,
+          "bbox": [
+            70.77,
+            67.69,
+            524.62,
+            378.46
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.1480.pdf#page=3",
+          "rawFonts": [
+            "Arial-BoldMT",
+            "ArialMT",
+            "Consolas",
+            "Consolas-Bold",
+            "TimesNewRomanPS-ItalicMT",
+            "TimesNewRomanPSMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Arial"
+          ],
+          "exampleFonts": [
+            "Consolas"
+          ],
+          "mathFonts": [
+            "Times New Roman"
+          ]
+        },
+        {
+          "number": 2,
+          "page": 4,
+          "bbox": [
+            69.23,
+            67.69,
+            292.31,
+            247.69
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.1480.pdf#page=4",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "ACL02",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.2144.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.2144/",
+      "title": "Rethinking Composed Image Retrieval Evaluation: A Fine-Grained Benchmark from Image Editing",
+      "figures": [
+        {
+          "number": 1,
+          "page": 2,
+          "bbox": [
+            69.23,
+            66.15,
+            526.15,
+            320.0
+          ],
+          "role": "定量实验",
+          "layout": "矩阵",
+          "charts": [
+            "柱状图",
+            "多层环形图"
+          ],
+          "source": "https://aclanthology.org/2026.acl-long.2144.pdf#page=2",
+          "rawFonts": [
+            "Arial-Black",
+            "Arial-BoldMT",
+            "SegoePrint-Bold",
+            "Verdana"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Verdana",
+            "Arial"
+          ],
+          "exampleFonts": [
+            "Segoe Print"
+          ],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 4,
+          "bbox": [
+            69.23,
+            64.62,
+            526.15,
+            283.08
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.2144.pdf#page=4",
+          "rawFonts": [
+            "Arial-BoldMT",
+            "CambriaMath",
+            "SegoePrint-Bold"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Segoe Print"
+          ],
+          "exampleFonts": [
+            "Segoe Print"
+          ],
+          "mathFonts": [
+            "Cambria Math"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ACL03",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.571.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.571/",
+      "title": "Investigating Cross-Modal Skill Injection: Scenarios, Methods, and Hyperparameters",
+      "figures": [
+        {
+          "number": 1,
+          "page": 2,
+          "bbox": [
+            69.23,
+            66.15,
+            526.15,
+            255.38
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.571.pdf#page=2",
+          "rawFonts": [
+            "Arial-BoldMT",
+            "ArialMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Arial"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 7,
+          "bbox": [
+            304.62,
+            66.15,
+            526.15,
+            206.15
+          ],
+          "role": "定量实验",
+          "layout": "单图",
+          "charts": [
+            "箱线图"
+          ],
+          "source": "https://aclanthology.org/2026.acl-long.571.pdf#page=7",
+          "rawFonts": [
+            "DejaVuSans"
+          ],
+          "status": "已识别",
+          "headingFonts": [],
+          "labelFonts": [
+            "DejaVu Sans"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "ACL04",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.1413.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.1413/",
+      "title": "Expect the Unexpected? Testing the Surprisal of Salient Entities",
+      "figures": [
+        {
+          "number": 1,
+          "page": 4,
+          "bbox": [
+            304.62,
+            504.62,
+            526.15,
+            650.77
+          ],
+          "role": "定量实验",
+          "layout": "单图",
+          "charts": [
+            "柱状图"
+          ],
+          "source": "https://aclanthology.org/2026.acl-long.1413.pdf#page=4",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 6,
+          "bbox": [
+            69.23,
+            458.46,
+            292.31,
+            604.62
+          ],
+          "role": "定量实验",
+          "layout": "单图",
+          "charts": [
+            "柱状图"
+          ],
+          "source": "https://aclanthology.org/2026.acl-long.1413.pdf#page=6",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "ACL05",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.421.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.421/",
+      "title": "CoSToM:Causal-oriented Steering for Intrinsic Theory-of-Mind Alignment in Large Language Models",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            303.08,
+            216.92,
+            526.15,
+            358.46
+          ],
+          "role": "动机",
+          "layout": "对照",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.421.pdf#page=1",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            69.23,
+            69.23,
+            526.15,
+            235.38
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.421.pdf#page=3",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "ACL06",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.1280.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.1280/",
+      "title": "Learning More from Less: Exploiting Counterfactuals for Data-Efficient Chart Understanding",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            304.62,
+            220.0,
+            526.15,
+            329.23
+          ],
+          "role": "动机",
+          "layout": "对照",
+          "charts": [
+            "柱状图"
+          ],
+          "source": "https://aclanthology.org/2026.acl-long.1280.pdf#page=1",
+          "rawFonts": [
+            "Calibri",
+            "Calibri-Bold"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Calibri"
+          ],
+          "labelFonts": [
+            "Calibri"
+          ],
+          "exampleFonts": [
+            "Calibri"
+          ],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 4,
+          "bbox": [
+            69.23,
+            67.69,
+            526.15,
+            276.92
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [
+            "柱状图"
+          ],
+          "source": "https://aclanthology.org/2026.acl-long.1280.pdf#page=4",
+          "rawFonts": [
+            "Calibri",
+            "Calibri-Bold",
+            "CambriaMath"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Calibri"
+          ],
+          "labelFonts": [
+            "Calibri"
+          ],
+          "exampleFonts": [
+            "Calibri"
+          ],
+          "mathFonts": [
+            "Cambria Math"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ACL07",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.1044.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.1044/",
+      "title": "See2Refine: Vision-Language Feedback Improves LLM-Based eHMI Action Designers",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            304.62,
+            216.92,
+            526.15,
+            423.08
+          ],
+          "role": "宣传首图",
+          "layout": "循环",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.1044.pdf#page=1",
+          "rawFonts": [
+            "Arial-BoldMT",
+            "ArialMT",
+            "Cavolini",
+            "Cavolini-Bold",
+            "Cavolini-Italic"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Cavolini"
+          ],
+          "labelFonts": [
+            "Cavolini",
+            "Arial"
+          ],
+          "exampleFonts": [
+            "Cavolini"
+          ],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            69.23,
+            66.15,
+            526.15,
+            247.69
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.1044.pdf#page=3",
+          "rawFonts": [
+            "Aptos",
+            "Aptos-Bold",
+            "Aptos-Italic",
+            "Arial-BoldMT",
+            "ArialMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Arial",
+            "Aptos"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "ACL08",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.236.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.236/",
+      "title": "PILOT: Planning via Internalized Latent Optimization Trajectories for Large Language Models",
+      "figures": [
+        {
+          "number": 1,
+          "page": 4,
+          "bbox": [
+            69.23,
+            64.62,
+            526.15,
+            266.15
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.236.pdf#page=4",
+          "rawFonts": [
+            "Arial-Black",
+            "Calibri-Bold",
+            "CambriaMath",
+            "CascadiaMono-Regular",
+            "InkFree",
+            "KristenITC-Regular"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Cascadia Mono",
+            "Calibri",
+            "Ink Free"
+          ],
+          "exampleFonts": [],
+          "mathFonts": [
+            "Kristen ITC",
+            "Cambria Math"
+          ]
+        },
+        {
+          "number": 2,
+          "page": 4,
+          "bbox": [
+            69.23,
+            329.23,
+            292.31,
+            429.23
+          ],
+          "role": "方法",
+          "layout": "对照",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.236.pdf#page=4",
+          "rawFonts": [
+            "Arial-Black",
+            "CascadiaMono-Regular"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Cascadia Mono"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "ACL09",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.269.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.269/",
+      "title": "OctoBench: Benchmarking Scaffold-Aware Instruction Following in Repository-Grounded Agentic Coding",
+      "figures": [
+        {
+          "number": 1,
+          "page": 2,
+          "bbox": [
+            69.23,
+            66.15,
+            526.15,
+            287.69
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.269.pdf#page=2",
+          "rawFonts": [
+            "Georgia",
+            "Georgia-Bold",
+            "Palatino-Italic",
+            "Palatino-Roman"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Georgia",
+            "Palatino"
+          ],
+          "labelFonts": [
+            "Palatino",
+            "Georgia"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            69.23,
+            66.15,
+            526.15,
+            261.54
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.269.pdf#page=3",
+          "rawFonts": [
+            "Palatino-Roman"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Palatino"
+          ],
+          "labelFonts": [
+            "Palatino"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "ACL10",
+      "venue": "ACL Long",
+      "url": "https://aclanthology.org/2026.acl-long.818.pdf",
+      "landing": "https://aclanthology.org/2026.acl-long.818/",
+      "title": "HiKEY: Hierarchical Multimodal Retrieval for Open-Domain Document Question Answering",
+      "figures": [
+        {
+          "number": 1,
+          "page": 3,
+          "bbox": [
+            69.23,
+            70.77,
+            526.15,
+            256.92
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.818.pdf#page=3",
+          "rawFonts": [
+            "Arial-BoldItalicMT",
+            "Arial-BoldMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Arial"
+          ],
+          "exampleFonts": [],
+          "mathFonts": [
+            "Arial"
+          ]
+        },
+        {
+          "number": 2,
+          "page": 18,
+          "bbox": [
+            304.62,
+            67.69,
+            526.15,
+            176.92
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://aclanthology.org/2026.acl-long.818.pdf#page=18",
+          "rawFonts": [
+            "CMMI5",
+            "CMMI6",
+            "CMR6",
+            "NimbusMonL-Regu",
+            "NimbusRomNo9L-Medi",
+            "NimbusRomNo9L-Regu"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Nimbus Roman No9 L"
+          ],
+          "labelFonts": [
+            "Nimbus Roman No9 L",
+            "Nimbus Mono L"
+          ],
+          "exampleFonts": [],
+          "mathFonts": [
+            "Computer Modern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVPR01",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_Unposed-to-3D_Learning_Simulation-Ready_Vehicles_from_Real-World_Images_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Unposed-to-3D_Learning_Simulation-Ready_Vehicles_from_Real-World_Images_CVPR_2026_paper.html",
+      "title": "Unposed-to-3D: Learning Simulation-Ready Vehicles from Real-World Images",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            55.38,
+            213.85,
+            558.46,
+            398.46
+          ],
+          "role": "宣传首图",
+          "layout": "对照",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_Unposed-to-3D_Learning_Simulation-Ready_Vehicles_from_Real-World_Images_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [
+            "CambriaMath",
+            "TimesNewRomanPS-BoldMT",
+            "TimesNewRomanPSMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [],
+          "labelFonts": [
+            "Times New Roman"
+          ],
+          "exampleFonts": [],
+          "mathFonts": [
+            "Cambria Math"
+          ]
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            55.38,
+            67.69,
+            558.46,
+            298.46
+          ],
+          "role": "方法",
+          "layout": "并行分支",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_Unposed-to-3D_Learning_Simulation-Ready_Vehicles_from_Real-World_Images_CVPR_2026_paper.pdf#page=3",
+          "rawFonts": [
+            "CambriaMath",
+            "TimesNewRomanPSMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [],
+          "labelFonts": [
+            "Times New Roman"
+          ],
+          "exampleFonts": [],
+          "mathFonts": [
+            "Cambria Math"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVPR02",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_Dr._Seg_Revisiting_GRPO_Training_for_Visual_Large_Language_Models_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Dr._Seg_Revisiting_GRPO_Training_for_Visual_Large_Language_Models_CVPR_2026_paper.html",
+      "title": "Dr. Seg: Revisiting GRPO Training for Visual Large Language Models through Perception-Oriented Design",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            315.38,
+            243.08,
+            556.92,
+            424.62
+          ],
+          "role": "宣传首图",
+          "layout": "单图",
+          "charts": [
+            "雷达图"
+          ],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_Dr._Seg_Revisiting_GRPO_Training_for_Visual_Large_Language_Models_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            55.38,
+            66.15,
+            298.46,
+            196.92
+          ],
+          "role": "动机",
+          "layout": "对照",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_Dr._Seg_Revisiting_GRPO_Training_for_Visual_Large_Language_Models_CVPR_2026_paper.pdf#page=3",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "CVPR03",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Rong_UNICBench_UNIfied_Counting_Benchmark_for_MLLM_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Rong_UNICBench_UNIfied_Counting_Benchmark_for_MLLM_CVPR_2026_paper.html",
+      "title": "UNICBench: UNIfied Counting Benchmark for MLLM",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            55.38,
+            206.15,
+            558.46,
+            367.69
+          ],
+          "role": "宣传首图",
+          "layout": "层级",
+          "charts": [
+            "多层环形图"
+          ],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Rong_UNICBench_UNIfied_Counting_Benchmark_for_MLLM_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [
+            "ComicSansMS",
+            "ComicSansMS-Bold",
+            "PingFangSC-Regular",
+            "PingFangSC-Semibold"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Comic Sans MS"
+          ],
+          "labelFonts": [
+            "Comic Sans MS"
+          ],
+          "exampleFonts": [
+            "PingFang SC"
+          ],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 4,
+          "bbox": [
+            55.38,
+            63.08,
+            558.46,
+            355.38
+          ],
+          "role": "定量实验",
+          "layout": "矩阵",
+          "charts": [
+            "环形图",
+            "多层环形图",
+            "散点图",
+            "箱线图",
+            "面积图",
+            "直方图",
+            "词云"
+          ],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Rong_UNICBench_UNIfied_Counting_Benchmark_for_MLLM_CVPR_2026_paper.pdf#page=4",
+          "rawFonts": [
+            "ArialMT",
+            "Consolas",
+            "TimesNewRomanPSMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Arial"
+          ],
+          "labelFonts": [
+            "Arial"
+          ],
+          "exampleFonts": [
+            "Consolas",
+            "Times New Roman"
+          ],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "CVPR04",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Wu_Modeling_Cross-vision_Synergy_for_Unified_Large_Vision_Model_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Wu_Modeling_Cross-vision_Synergy_for_Unified_Large_Vision_Model_CVPR_2026_paper.html",
+      "title": "Modeling Cross-vision Synergy for Unified Large Vision Model",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            315.38,
+            207.69,
+            556.92,
+            407.69
+          ],
+          "role": "动机",
+          "layout": "对照",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Wu_Modeling_Cross-vision_Synergy_for_Unified_Large_Vision_Model_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [
+            "Aptos",
+            "Aptos-Italic",
+            "ComicSansMS"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Comic Sans MS"
+          ],
+          "labelFonts": [],
+          "exampleFonts": [
+            "Aptos"
+          ],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            315.38,
+            66.15,
+            556.92,
+            229.23
+          ],
+          "role": "方法",
+          "layout": "并行分支",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Wu_Modeling_Cross-vision_Synergy_for_Unified_Large_Vision_Model_CVPR_2026_paper.pdf#page=3",
+          "rawFonts": [
+            "Aptos",
+            "Aptos-Bold"
+          ],
+          "status": "已识别",
+          "headingFonts": [],
+          "labelFonts": [
+            "Aptos"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "CVPR05",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Yue_SEA-Vision_A_Multilingual_Benchmark_for_Comprehensive_Document_and_Scene_Text_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Yue_SEA-Vision_A_Multilingual_Benchmark_for_Comprehensive_Document_and_Scene_Text_CVPR_2026_paper.html",
+      "title": "SEA-Vision: A Multilingual Benchmark for Comprehensive Document and Scene Text Understanding in Southeast Asia",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            315.38,
+            241.54,
+            556.92,
+            510.77
+          ],
+          "role": "宣传首图",
+          "layout": "矩阵",
+          "charts": [
+            "雷达图",
+            "柱状图"
+          ],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Yue_SEA-Vision_A_Multilingual_Benchmark_for_Comprehensive_Document_and_Scene_Text_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 2,
+          "bbox": [
+            55.38,
+            69.23,
+            558.46,
+            255.38
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [
+            "柱状图"
+          ],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Yue_SEA-Vision_A_Multilingual_Benchmark_for_Comprehensive_Document_and_Scene_Text_CVPR_2026_paper.pdf#page=2",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "CVPR06",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Efficient_Hybrid_SE3-Equivariant_Visuomotor_Flow_Policy_via_Spherical_Harmonics_for_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Efficient_Hybrid_SE3-Equivariant_Visuomotor_Flow_Policy_via_Spherical_Harmonics_for_CVPR_2026_paper.html",
+      "title": "Efficient Hybrid SE(3)-Equivariant Visuomotor Flow Policy via Spherical Harmonics for Robot Manipulation",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            315.38,
+            241.54,
+            556.92,
+            435.38
+          ],
+          "role": "宣传首图",
+          "layout": "对照",
+          "charts": [
+            "散点图"
+          ],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Efficient_Hybrid_SE3-Equivariant_Visuomotor_Flow_Policy_via_Spherical_Harmonics_for_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [
+            "TimesNewRomanPS-BoldMT",
+            "TimesNewRomanPSMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [],
+          "labelFonts": [
+            "Times New Roman"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            55.38,
+            66.15,
+            558.46,
+            260.0
+          ],
+          "role": "方法",
+          "layout": "分阶段",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Efficient_Hybrid_SE3-Equivariant_Visuomotor_Flow_Policy_via_Spherical_Harmonics_for_CVPR_2026_paper.pdf#page=3",
+          "rawFonts": [
+            "BalooTamma2-Regular",
+            "TimesNewRomanPS-ItalicMT",
+            "TimesNewRomanPSMT"
+          ],
+          "status": "已识别",
+          "headingFonts": [],
+          "labelFonts": [
+            "Baloo Tamma 2"
+          ],
+          "exampleFonts": [],
+          "mathFonts": [
+            "Times New Roman"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CVPR07",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Goswami_UniCorrn_Unified_Correspondence_Transformer_Across_2D_and_3D_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Goswami_UniCorrn_Unified_Correspondence_Transformer_Across_2D_and_3D_CVPR_2026_paper.html",
+      "title": "UniCorrn: Unified Correspondence Transformer Across 2D and 3D",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            55.38,
+            186.15,
+            558.46,
+            372.31
+          ],
+          "role": "宣传首图",
+          "layout": "矩阵",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Goswami_UniCorrn_Unified_Correspondence_Transformer_Across_2D_and_3D_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [
+            "LiberationSans-Bold"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Liberation Sans"
+          ],
+          "labelFonts": [
+            "Liberation Sans"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            55.38,
+            66.15,
+            558.46,
+            175.38
+          ],
+          "role": "方法",
+          "layout": "并行分支",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Goswami_UniCorrn_Unified_Correspondence_Transformer_Across_2D_and_3D_CVPR_2026_paper.pdf#page=3",
+          "rawFonts": [
+            "LiberationSans",
+            "LiberationSans-Bold",
+            "LiberationSerif"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Liberation Sans"
+          ],
+          "labelFonts": [
+            "Liberation Sans",
+            "Liberation Serif"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "CVPR08",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Shan_Talking_Together_Synthesizing_Co-Located_3D_Conversations_from_Audio_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Shan_Talking_Together_Synthesizing_Co-Located_3D_Conversations_from_Audio_CVPR_2026_paper.html",
+      "title": "Talking Together: Synthesizing Co-Located 3D Conversations from Audio",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            306.15,
+            213.85,
+            549.23,
+            381.54
+          ],
+          "role": "动机",
+          "layout": "对照",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Shan_Talking_Together_Synthesizing_Co-Located_3D_Conversations_from_Audio_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            46.15,
+            66.15,
+            549.23,
+            224.62
+          ],
+          "role": "方法",
+          "layout": "并行分支",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Shan_Talking_Together_Synthesizing_Co-Located_3D_Conversations_from_Audio_CVPR_2026_paper.pdf#page=3",
+          "rawFonts": [],
+          "status": "字体名无法识别",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "CVPR09",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Duan_Evidential_Neural_Radiance_Fields_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Duan_Evidential_Neural_Radiance_Fields_CVPR_2026_paper.html",
+      "title": "Evidential Neural Radiance Fields",
+      "figures": [
+        {
+          "number": 1,
+          "page": 2,
+          "bbox": [
+            55.38,
+            66.15,
+            558.46,
+            196.92
+          ],
+          "role": "定性实验",
+          "layout": "矩阵",
+          "charts": [
+            "热力图"
+          ],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Duan_Evidential_Neural_Radiance_Fields_CVPR_2026_paper.pdf#page=2",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 3,
+          "bbox": [
+            55.38,
+            66.15,
+            558.46,
+            283.08
+          ],
+          "role": "方法",
+          "layout": "对照",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Duan_Evidential_Neural_Radiance_Fields_CVPR_2026_paper.pdf#page=3",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    },
+    {
+      "id": "CVPR10",
+      "venue": "CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Huang_When_AVSR_Meets_Video_Conferencing_Dataset_Degradation_and_the_Hidden_CVPR_2026_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/CVPR2026/html/Huang_When_AVSR_Meets_Video_Conferencing_Dataset_Degradation_and_the_Hidden_CVPR_2026_paper.html",
+      "title": "When AVSR Meets Video Conferencing: Dataset, Degradation, and the Hidden Mechanism Behind Performance Collapse",
+      "figures": [
+        {
+          "number": 1,
+          "page": 1,
+          "bbox": [
+            315.38,
+            276.92,
+            556.92,
+            395.38
+          ],
+          "role": "动机",
+          "layout": "对照",
+          "charts": [],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Huang_When_AVSR_Meets_Video_Conferencing_Dataset_Degradation_and_the_Hidden_CVPR_2026_paper.pdf#page=1",
+          "rawFonts": [
+            "BaskOldFace",
+            "BerlinSansFBDemi-Bold"
+          ],
+          "status": "已识别",
+          "headingFonts": [
+            "Berlin Sans FB Demi"
+          ],
+          "labelFonts": [
+            "Baskerville Old Face"
+          ],
+          "exampleFonts": [],
+          "mathFonts": []
+        },
+        {
+          "number": 2,
+          "page": 7,
+          "bbox": [
+            55.38,
+            66.15,
+            298.46,
+            420.0
+          ],
+          "role": "定量实验",
+          "layout": "矩阵",
+          "charts": [
+            "密度图"
+          ],
+          "source": "https://openaccess.thecvf.com/content/CVPR2026/papers/Huang_When_AVSR_Meets_Video_Conferencing_Dataset_Degradation_and_the_Hidden_CVPR_2026_paper.pdf#page=7",
+          "rawFonts": [],
+          "status": "未提取出图内文字",
+          "headingFonts": [],
+          "labelFonts": [],
+          "exampleFonts": [],
+          "mathFonts": []
+        }
+      ]
+    }
+  ],
+  "papersWithNamedFonts": 14
+}

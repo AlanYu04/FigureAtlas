@@ -1,0 +1,67 @@
+{
+  "type": "failure",
+  "role": "动机",
+  "design": {
+    "type": "failure",
+    "title": "哪一步导致末班车查询出错？",
+    "note": "示意 · 固定问题与时刻表，只修改证据选择步骤。",
+    "stages": [
+      "询问末班车发车时间",
+      "错误选择首班车字段",
+      "根据问题匹配末班字段"
+    ],
+    "series": [
+      "",
+      ""
+    ],
+    "table": "",
+    "colors": [
+      "#164576",
+      "#0b8271",
+      "#e3a442",
+      "#a7c9de"
+    ],
+    "icon": "fluent-bear",
+    "font": "yahei"
+  },
+  "rows": [
+    {
+      "id": "ref-1",
+      "role": "动机",
+      "layout": "对照",
+      "tone": "冷暖对照",
+      "colors": "#254e80 #d58232 #107765 #98bdd5"
+    },
+    {
+      "id": "ref-2",
+      "role": "动机",
+      "layout": "分阶段",
+      "tone": "暖色",
+      "colors": "#844331 #cb7147 #985441 #f3c695"
+    },
+    {
+      "id": "ref-3",
+      "role": "动机",
+      "layout": "对照",
+      "tone": "冷暖对照",
+      "colors": "#185962 #a34027 #8968aa #ffd09b"
+    },
+    {
+      "id": "ref-4",
+      "role": "动机",
+      "layout": "分阶段",
+      "tone": "冷色",
+      "colors": "#234072 #836aba #327c94 #77a8b1"
+    }
+  ],
+  "votes": [
+    {
+      "id": "ref-1",
+      "choice": "keep"
+    },
+    {
+      "id": "ref-2",
+      "choice": "skip"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>FigureAtlas · 科研绘图工作台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<header class="mast"><div class="wide">
+  <div class="brand"><svg width="33" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 24 17 31 32 24" fill="none" stroke="#1c3d5a" stroke-width="3.2"/><path d="M2 17 17 24 32 17" fill="none" stroke="#0c9b81" stroke-width="3.2"/><path d="M1 10 17 2 33 10 17 18Z" fill="#087360"/><path d="M9 10 17 6 25 10 17 14Z" fill="#fbca6b"/></svg>Figure<span>Atlas</span></div>
+  <nav aria-label="主导航"><button data-tab="screen">快筛</button><button data-tab="gallery">选图表</button><button data-tab="shelf">矢量素材</button><button data-tab="explore">自动研究</button><button data-tab="desk">素材设计</button><button data-tab="studio">改稿实验</button><button data-tab="research">策略评测</button></nav>
+  <div id="storage" role="status">正在加载</div>
+</div></header>
+<main class="wide">
+<section id="screen">正在读取参考图…</section>
+<section id="shelf" hidden></section>
+<section id="explore" hidden></section>
+<section id="studio" hidden>
+  <div class="intro line"><div><p class="kicker">FIGUREATLAS　/　AGENT RL</p>
+    <h1>三次改稿，什么时候该停？</h1>
+    <p>你来决定每次修改是否值得。智能体根据你的反馈选择下一步，也可以提前交稿。</p></div>
+    <div class="tools"><button id="guide" aria-label="查看实验说明">实验说明</button><button id="restart">开始新一轮</button></div>
+  </div>
+  <div class="stage">
+    <div class="leftStack">
+      <article class="paper">
+        <div class="bar line">
+          <select id="paper" aria-label="论文示例"><option value="0">公交时刻表</option><option value="1">图书馆问答</option></select>
+          <div class="tabs" id="figures" aria-label="切换论文插图"></div>
+        </div>
+        <div class="canvas">
+          <div class="line canvasTop">
+            <div id="compare" class="tabs">
+              <button data-view="start">初稿</button><button data-view="now">已采纳</button><button data-view="offer">新提案</button>
+            </div>
+            <button id="svg" title="导出画布上显示的版本">↓ 下载 SVG</button>
+          </div>
+          <div class="sheet"><img id="drawing" alt=""></div>
+          <div class="line info"><p id="figNote"></p><button id="zoom">放大 ↗</button></div>
+        </div>
+        <div class="fields"><label for="term">检索模块名称</label><input id="term" type="text" maxlength="10" placeholder="字段匹配"><small>同篇三图同步，智能体不能改名。</small></div>
+      </article>
+      <article class="history paper">
+        <div class="line"><h2>本轮记录</h2><button id="trace">导出轨迹 JSON</button></div>
+        <div id="rounds"></div>
+        <label class="hint consent"><input type="checkbox" id="includeHistory" autocomplete="off">导出时附带个人偏好和历史反馈摘要，供自己复现</label>
+        <div class="prediction">
+          <h2>下一轮会记住什么？</h2>
+          <div id="memory"></div><p class="hint" id="memoryNote"></p>
+        </div>
+      </article>
+    </div>
+    <div class="rightStack">
+      <article class="advisor paper">
+        <div class="line"><h2>智能体建议</h2><span class="chip" id="step"></span></div>
+        <div class="budget" id="budget" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="advice" aria-live="polite"></div>
+        <div class="answers"><button id="reject">不采用</button><button class="primary" id="accept">采纳修改</button></div>
+        <div class="line smallBtns"><button id="undo">↶ 撤销反馈</button><button id="stop">结束本轮</button></div>
+        <details><summary>为什么提议这一步？</summary><p class="hint">Q 值估算这一步及后续的净收益。越高越优先，停止的收益为 0。估算来自模拟训练与本机的反馈。</p><div id="ranking"></div></details>
+      </article>
+      <article class="paper preferences">
+        <div class="line"><h2>画风与锁定</h2><small>锁定后不再提议</small></div>
+        <div id="dimensions"></div>
+        <p class="hint">手调属性或改变锁定会从当前稿开始新一轮。历史反馈保留在本机。</p>
+        <div class="line"><button id="remember">记住当前画风</button><button id="recall">应用我的画风</button></div>
+      </article>
+      <div class="privacy"><span id="feedback"></span><button id="forget">清除学习记录</button></div>
+    </div>
+  </div>
+</section>
+<section id="gallery" hidden></section>
+<section id="desk" hidden>
+  <div class="intro line"><div><p class="kicker">FIGUREATLAS　/　DESIGN</p>
+    <h1>从参考到自己的图</h1><p>选择模板，填入自己的内容。可从选图表带入配色，全程离线。</p></div>
+    <div class="tools"><button id="d-undo">撤销</button><button id="d-redo">重做</button><button id="d-spec">导出图稿 JSON</button><button id="d-export" class="primary">下载分层 SVG</button></div>
+  </div>
+  <div class="d-types" id="d-types" aria-label="构图模板"></div>
+  <div class="d-grid">
+    <div class="d-work">
+      <article class="paper">
+        <div class="line d-pad"><h2 id="d-heading">预览</h2><small id="d-sync" role="status"></small></div>
+        <div class="canvas"><div class="sheet"><img id="d-preview" alt="我的图稿"></div></div>
+        <div class="d-pad">
+          <p id="d-guide" class="hint"></p>
+          <label>标题<input maxlength="32" id="d-title"></label>
+          <div id="d-stages" class="d-fields"></div>
+          <div id="d-data" hidden>
+            <label>数据<textarea rows="4" id="d-table" maxlength="250" spellcheck="false"></textarea></label>
+            <div id="d-series" class="d-fields"></div>
+            <p class="hint" id="d-format"></p>
+          </div>
+          <label>图下注释<input id="d-note" maxlength="45"></label>
+          <p role="alert" id="d-error"></p>
+        </div>
+      </article>
+      <article class="paper d-pad">
+        <div class="line"><h2>修改记录</h2><div class="tools"><button id="d-restore">导入图稿</button><input id="d-project" type="file" accept=".json" hidden><button id="d-log">导出记录 JSON</button></div></div>
+        <p class="hint">提交一处修改后自动保存。最多保留 80 版，记录包含所有版本及隐藏的文字和数据，仅供自己留档。对外分享可用 SVG。回看旧版再修改会单独追加一版。图稿 JSON 仅保留当前模板用到的内容。导入记录时恢复选中版本。</p>
+        <div id="d-history"></div>
+        <button id="d-erase">清除旧版本</button>
+      </article>
+    </div>
+    <div class="d-side">
+      <article class="paper d-pad">
+        <div class="line"><h2>我的画风</h2><button id="d-style">保存为常用</button></div>
+        <div id="d-schemes"></div>
+        <div class="line d-paints" id="d-paints"></div>
+        <button id="d-fromstudio" style="margin-top:10px">沿用改稿实验的已采纳配色</button>
+        <p id="d-contrast" class="hint"></p>
+        <label>字体<select id="d-font"></select></label><p class="hint" id="d-fontnote"></p>
+        <div class="d-actions"><button id="d-recall">套用常用画风</button><button id="d-drop">忘记常用画风</button>
+        <button id="d-out">导出画风</button><button id="d-in">导入画风</button><input type="file" id="d-file" accept=".json" hidden></div>
+        <p class="hint">画风包含四种颜色、字体和图标。内容不跟随画风导出。</p>
+      </article>
+      <article class="paper d-pad">
+        <div class="line"><h2>图标与图案</h2><button id="open-shelf">素材库</button><button id="d-icon">下载图标</button></div>
+        <div id="d-icons"></div><p id="d-iconnote" class="hint"></p>
+        <div id="d-local" hidden><h3>私有素材</h3><input id="d-find" type="search" placeholder="搜图标、图案或样板" aria-label="搜索私有素材">
+          <div id="d-assets"></div><p class="hint">点击下载原始 SVG。私有素材只供本机参考，复用前请核对许可。</p></div>
+      </article>
+    </div>
+  </div>
+  <dialog id="d-reset"><h2>只保留当前稿？</h2><p>旧版本和重做记录会被清空。已保存的常用画风不受影响。</p><form method="dialog" class="tools"><button>取消</button><button value="erase">清除旧版本</button></form></dialog>
+</section>
+<section id="research" hidden>
+  <div class="intro line"><div><p class="kicker">EXPERIMENT　/　01</p><h1>记住作者的画风，值得吗？</h1>
+    <p>两组模拟实验，比较跨轮记忆和单轮决策。这里不使用你的选择，也没有真人数据。</p></div>
+    <div class="tools"><button id="report">下载结果</button><button id="run" class="primary">重跑单轮实验</button></div></div>
+  <article class="paper bench">
+    <div class="line"><h2>单轮对照 · 每轮平均净收益</h2><select id="distribution" aria-label="模拟作者分布"><option value="aligned">与训练同分布</option><option value="independent">属性相互独立</option><option value="shifted">配色关联反转</option></select></div>
+    <p id="benchStatus" role="status"></p>
+    <div id="benchTable"></div>
+    <p id="interpretation"></p>
+    <p class="hint">净收益 = 采纳的属性数 − 0.45 × 审核次数。成功指所有未锁属性与模拟目标一致。贝叶斯上界知道人群概率，但看不到单个目标。</p>
+  </article>
+  <div class="methods">
+    <article class="paper"><h2>训练与评测</h2><p>Q 学习从模拟反馈中更新每步动作的长期价值。两种学习策略各训练 60,000 轮，用三个种子重复。评测枚举 8 种初稿、7 种锁定状态、8 种目标，按设定概率加权。</p></article>
+    <article class="paper"><h2>模型能看到什么？</h2><p>智能体看到当前图的三项样式、锁定、剩余机会及与历史反馈相容的目标。模拟作者只在提议的每一项都符合偏好时采纳。真实作者可以自由决定。</p></article>
+    <article class="paper"><h2>可证伪的假设</h2><p>如果画风属性存在关联，第一次提议的结果可能令第二步更准确。对比只看当步的学习、条件贪心与分布变化，检查这种优势是否稳定。</p></article>
+  </div>
+  <article class="paper replay"><div class="line"><h2>同一份初稿，两种策略</h2><button id="nextCase">换个案例 →</button></div><div id="case"></div></article>
+</section>
+<footer class="line"><span>FigureAtlas　·　离线版 0.5</span><span id="boundaries">仅本地运行　/　训练使用模拟反馈</span></footer>
+</main>
+<dialog id="help">
+  <h2>怎样试一轮改稿？</h2><ol>
+    <li>打开任意一篇示例，替换检索模块名称，锁定想保留的属性。</li>
+    <li>对照「已采纳」与「新提案」。接受整组或拒绝，最多三次。若没有正收益的建议，智能体会主动停下。</li>
+    <li>本轮依据你的选择排除不相符的目标。撤销会恢复之前的判断。切换论文或新开一轮时，最近 128 轮有效反馈将用于重新估计画风偏好和训练策略。</li>
+    <li>切换到「选图表」管理参考素材。选图记录与改稿反馈分开，代选不会变成训练奖励。选一张参考图，点击「用这组配色」，就能带入「素材设计」。</li>
+  </ol><p>这里训练的是样式决策策略。图形来自原创 SVG 模板，内容、实验数字和手改标题不在动作范围内。策略评测只反映模拟规则下的表现。</p>
+  <form method="dialog"><button class="primary">开始体验</button></form>
+</dialog>
+<dialog id="lightbox"><form method="dialog"><button>关闭</button></form><img alt="示例图大图"></dialog>
+<dialog id="resetDialog"><h2>清除本机学习记录？</h2><p>将删除本机保存的改稿反馈和个人默认画风，恢复模拟训练策略。保留当前图稿、标题和选图表。</p><form method="dialog" class="tools"><button>取消</button><button value="clear">确认清除</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="library-data">null</script>
+<script type="application/json" id="personal-data">null</script>
+<script type="application/json" id="vector-data">null</script>
+<script src="examples.js"></script>
+<script src="references.js"></script>
+<script src="vectors.js"></script>
+<script src="design.js"></script>
+<script src="visual.js"></script>
+<script src="preference.js"></script>
+<script src="api.js"></script>
+<script src="groups.js"></script>
+<script src="screen.js"></script>
+<script src="catalog.js"></script>
+<script src="desk.js"></script>
+<script src="csv.js"></script>
+<script src="store.js"></script>
+<script src="agent.js"></script>
+<script src="personalize.js"></script>
+<script src="evaluate.js"></script>
+<script src="gallery.js"></script>
+<script src="research.js"></script>
+<script src="studio.js"></script>
+</body></html>
