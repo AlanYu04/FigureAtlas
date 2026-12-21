@@ -111,6 +111,15 @@ const result=(id,section='5',number='3',paperId=id)=>({
 test('only explicit chapter, page, figure number and main use qualify for body experiments',()=>{
   const row=result('main');
   assert.equal(G.bodySection(row),'5');
+  assert.equal(G.bodySection({...row,sectionVerified:false}),'');
+  for(const section of ['5.1','5.2.1']){
+    const item={...row,section,sectionVerified:true};
+    assert.equal(G.bodySection(item),'5');
+    assert.deepEqual(G.scope([item],'experiment',false,'five'),[item]);
+  }
+  for(const section of ['5.','5..1','5.a','5.1x','2.4']){
+    assert.equal(G.bodySection({...row,sectionVerified:true,section}),'');
+  }
   assert.equal(G.bodySection({...row,section:3,page:4,number:2,role:'定性实验'}),'3');
   for(const invalid of [{role:'宣传首图',also:'实验',chart:'柱状图'},{number:'1'},{page:'3'},
       {section:'2'},{section:'5.1'},{section:'5e0'},{section:true},{section:''},{number:'2a'},{page:null}]){

@@ -1,7 +1,7 @@
 'use strict';
 // The calling agent owns the conversation. The session receives only a drawing plan and short tags.
 const Pilot=require('./pilot'),Mix=require('./board-mix'),Plan=require('./chat-plan');
-const {rank,projection}=require('./recommend'),{tag,facets}=require('./vocabulary');
+const {rank,projection,primaryRole,experimentCandidate}=require('./recommend'),{tag,facets}=require('./vocabulary');
 const Starter=globalThis.AtlasStarter;
 const check=(ok,why='请检查绘图请求')=>{if(!ok)throw Error(why);};
 const empty=()=>({version:1,revision:0,profiles:{},job:null});
@@ -28,6 +28,20 @@ function session(library,history=[]){
   const rows=library.rows.map(tag),byId=new Map(rows.map(x=>[x.id,x]));
   const pools={style:rows,colors:rows.filter(x=>x.colors),layout:rows.filter(r=>projection(r)||globalThis.AtlasMemory.layoutHint(r))};
   const paper=globalThis.AtlasPreference.paper;
+  const seenPapers=job=>new Set(job.votes.map(v=>paper(byId.get(v.id))));
+  const enabled=(job,axis)=>!(axis==='layout'&&job.task.mix.layout||axis==='colors'&&(job.task.mix.palette||job.task.accents));
+  function capacity(job){
+    const papers=seenPapers(job),unavailable=new Set(job.unavailable);
+    for(const axis of job.axes||['layout','colors']){
+      if(!enabled(job,axis))continue;
+      for(const row of pools[axis]){
+        if(unavailable.has(row.id)||job.task.role==='实验'&&!experimentCandidate(row))continue;
+        papers.add(paper(row));
+        if(papers.size>=100)return 100;
+      }
+    }
+    return papers.size;
+  }
   // Old whole-image judgments inform ranking only. A match needs both the stable ID and title.
   const prior=new Map();
   for(const item of history){
@@ -40,15 +54,18 @@ function session(library,history=[]){
   function next(state){
     const job=state.job,role=job.task.role,p=profile(state,role);
     // Explicit votes on layout never become colour votes. Do not show two copies of one paper.
-    const seen=new Set(job.votes.map(v=>paper(byId.get(v.id))));
+    const seen=seenPapers(job);
     const axes=job.axes||['layout','colors'];
     const start=(job.votes.length-(job.offset||0))%axes.length;
-    for(const axis of [...axes.slice(start),...axes.slice(0,start)]){
-      if(axis==='layout'&&job.task.mix.layout||axis==='colors'&&(job.task.mix.palette||job.task.accents))continue;
-      const unavailable=new Set(job.unavailable);
+    const rotation=[...axes.slice(start),...axes.slice(0,start)];
+    // Try every useful axis of the requested purpose before broadening a small catalogue.
+    const passes=job.openRole?[false]:[true,false];
+    const unavailable=new Set(job.unavailable);
+    for(const primaryOnly of passes)for(const axis of rotation){
+      if(!enabled(job,axis))continue;
       const pool=pools[axis].filter(row=>!unavailable.has(row.id));
       const seenIds=pool.filter(row=>seen.has(paper(row))).map(row=>row.id);
-      const options={role,axis:axis==='style'?undefined:axis,seen:seenIds,recent:job.votes.filter(v=>v.axis===axis),keywords:job.keywords,prefer:p.prefer,avoid:p.avoid,limit:1,
+      const options={role,primaryOnly,axis:axis==='style'?undefined:axis,seen:seenIds,recent:job.votes.filter(v=>v.axis===axis),keywords:job.keywords,prefer:p.prefer,avoid:p.avoid,limit:1,
         votes:[...historical(role),...p.votes.filter(v=>v.axis===axis)]};
       // If the catalogue is small, a new round can revisit older references, never this round's.
       const [candidate]=rank(pool,options);
@@ -201,7 +218,8 @@ function session(library,history=[]){
     const learned=merge(profileWithoutJob(state,role),words(data.prefer),words(data.avoid));
     state.profiles[role]=learned;
     const keywords=words(data.keywords??(refine?old.keywords:[]));
-    state.job={task,count,keywords,preset,phase:'references',votes:[],nav:[],skipped:0};
+    const openRole=!refine&&raw.role==null&&!learnedRole;
+    state.job={task,count,keywords,preset,openRole,phase:'references',votes:[],nav:[],skipped:0};
     // Validate using the same generator as the last vote before opening a round.
     if(count)draw(structuredClone(state));
     recommend(state);
@@ -239,11 +257,12 @@ function session(library,history=[]){
       return;
     }
     if(more&&j.phase==='saved')check(canContinue(state),'没有更多可选参考');
+    if(more&&j.phase==='references')check(j.count<capacity(j),'没有更多可选参考');
     const {phase,card,index,limit,count,skipped}=j;
     j.nav.push({phase,card,index,limit,count,skipped,seen:j.votes.length});
     if(j.phase==='references'){
       if(action==='finish'){finish(state);return;}
-      if(more){check(j.count<Math.min(100,rows.length));j.count=Math.min(100,rows.length,j.count+6);return;}
+      if(more){j.count=Math.min(capacity(j),j.count+6);return;}
       check(['keep','skip'].includes(action));
       const {id,axis,reasons}=j.card;
       j.votes.push({id,axis,choice:action,reason:reasons[0]});
@@ -251,7 +270,7 @@ function session(library,history=[]){
       return;
     }
     if(more&&j.phase==='saved'){
-      j.count=Math.min(100,rows.length,Math.max(j.count,j.votes.length+10));
+      j.count=Math.min(capacity(j),Math.max(j.count,j.votes.length+10));
       j.phase='references';recommend(state);return;
     }
     if(more&&['drafts','exhausted'].includes(j.phase)){
@@ -266,7 +285,7 @@ function session(library,history=[]){
     else j.index++;
   }
   function canContinue(state){
-    return state.job.votes.length<Math.min(100,rows.length)&&!!next(state);
+    return state.job.votes.length<capacity(state.job)&&!!next(state);
   }
   function status(state){
     const j=state.job;
@@ -280,9 +299,10 @@ function session(library,history=[]){
     const info={revision:state.revision,library:rows.length,profiles,phase:j?.phase||'idle'};
     if(!j)return info;
     const picks=j.votes.filter(v=>v.choice==='keep').map(({id,axis})=>{
-      const {title,source,number,layout,layoutHint,colors,publicationStatus,captionSource,venue,year}=byId.get(id)||{};
+      const {title,source,number,layout,layoutHint,colors,publicationStatus,captionSource,venue,year,
+        role,roleConfidenceBand,section,sectionTitle,sectionVerified}=byId.get(id)||{};
       const provenance=(publicationStatus||captionSource)?{publicationStatus,captionSource,venue,year}:{};
-      return {id,axis,title,source,number,...provenance,...(axis==='layout'?{layout,layoutHint}:axis==='colors'?{colors}:{layout,layoutHint,colors})};
+      return {id,axis,title,source,number,role,roleConfidenceBand,section,sectionTitle,sectionVerified,...provenance,...(axis==='layout'?{layout,layoutHint}:axis==='colors'?{colors}:{layout,layoutHint,colors})};
     });
     return {...info,learn:!!j.learn,role:j.task.role,keywords:j.keywords,picks,seen:j.votes.length,
       skippedDrafts:j.skipped,
@@ -291,14 +311,18 @@ function session(library,history=[]){
   function view(state,draft){
     const j=state.job,revision=state.revision;
     if(!j)return {phase:'idle',revision};
-    const refs=j.phase==='references',card=j.card;
+    const refs=j.phase==='references',card=j.card,total=refs?capacity(j):0;
     const common={revision,phase:j.phase,learn:!!j.learn,kept:j.votes.filter(v=>v.choice==='keep').length,
       canUndo:!!j.nav.length,
-      canMore:refs?j.count<Math.min(100,rows.length):j.phase==='saved'?canContinue(state):j.phase!=='chosen'&&j.limit<j.tasks.length};
+      canMore:refs?j.count<total:j.phase==='saved'?canContinue(state):j.phase!=='chosen'&&j.limit<j.tasks.length};
     if(j.phase==='saved')return {...common,total:j.votes.length,counts:Object.fromEntries(unique([...j.axes,...j.votes.map(v=>v.axis)]).map(axis=>
       [axis,j.votes.filter(v=>v.axis===axis&&v.choice==='keep').length]))};
     if(refs){
-      const {title,colors,number,publicationStatus,venue,year}=byId.get(card.id);
+      const {title,colors,number,publicationStatus,venue,year,role,roleConfidenceBand,section,sectionTitle,sectionVerified}=byId.get(card.id);
+      const chapter=[section?(sectionVerified===true?'前置章节 §':'§')+section:'',sectionTitle,sectionVerified===false?'章节待核':''].filter(Boolean).join(' ');
+      const purpose=!role?'用途待核':primaryRole(role)===j.task.role?role:'跨类参考「'+role+'」';
+      const note=roleConfidenceBand==='low'?'分类待核':'';
+      const reasons=card.reasons.filter(r=>r!=='用途相符'&&r!=='正文实验');
       const origin=publicationStatus?[venue,year].filter(Boolean).join(' '):'';
       const label=publicationStatus==='preprint-unconfirmed'?'预印本（发表状态待核）':'';
       const heading=[origin,label,title].filter(Boolean).join(' · ');
@@ -306,7 +330,8 @@ function session(library,history=[]){
       try{image=library.image(card.id);}catch{image=null;} // Advance without inventing a vote.
       return {...common,title:heading+(number?' · Fig. '+number:''),axis:card.axis,
         image,colors:colors?.split(' ').filter(Boolean)||[],
-        reason:card.reasons.slice(0,2).join(' · '),index:j.votes.length+1,total:Math.min(rows.length,j.count)};
+        reason:[purpose,note,chapter,...reasons.slice(0,2)].filter(Boolean).join(' · '),
+        index:j.votes.length+1,total:Math.min(total,j.count)};
     }
     return {...common,title:j.task.title,index:j.index+1,total:j.limit,
       image:'data:image/svg+xml;base64,'+Buffer.from(globalThis.AtlasScene.svg(draft.scene)).toString('base64'),

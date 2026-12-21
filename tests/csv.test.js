@@ -25,6 +25,17 @@ test('body experiment attribution survives export without changing the original 
   assert.deepEqual(parse(serialize([row])),[row]);
 });
 
+test('section evidence and catalogue highlights are independent of a decision', () => {
+  const row={...record,section:'5.2.1',sectionVerified:true,roleConfidenceBand:'medium',featured:false};
+  assert.deepEqual(parse(serialize([row])),[row]);
+  const [item]=parse('论文题名,章节已核,图库精选\n样例,否,是');
+  assert.equal(item.featured,true);
+  assert.equal(item.sectionVerified,false);
+  assert.equal(item.decision,'');
+  assert.throws(()=>parse('title,featured\nexample,maybe'),/图库精选/);
+  assert.throws(()=>parse('title,roleConfidenceBand\nexample,unknown'),/置信/);
+});
+
 test('paper catalog preserves hints without inventing a role or decision', () => {
   assert.deepEqual(parse(catalog + candidate + '\r\n\r\n'), [record]);
   const changed = candidate.replace('1,', '77,').replace('https://example.org/p', '');

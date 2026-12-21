@@ -12,7 +12,7 @@
     ['智能体','agent','agents','agentic'],['多智能体','multi-agent','multi-agents','multiagent','multi agent systems'],
     ['强化学习','reinforcement learning','rl'],['检索','retrieval','retrieve'],['检索增强','rag','retrieval augmented'],
     ['记忆','memory'],['规划','planning','planner'],['推理','reasoning'],['多模态','multimodal','multi-modal'],
-    ['方法','method','framework','architecture','架构'],['动机','motivation'],['宣传首图','teaser'],['实验','experiments','results'],
+    ['方法','method','framework','architecture','架构'],['动机','motivation'],['宣传首图','teaser','宣传'],['实验','experiment','experiments','results','定性实验','定量实验'],
     ['并行','parallel','并行分支'],['循环','loop','cycle'],['分阶段','pipeline','stages'],['层级','hierarchy'],
     ['对照','comparison','对比'],['冷色','cool'],['暖色','warm'],['手写体','手写','Chalkboard SE','handwritten']
   ]){
@@ -81,15 +81,33 @@
     }
     return same?change:'';
   }
-  function rank(rows,{role,keywords=[],prefer=[],avoid=[],votes=[],seen=[],limit=8,axis,recent}={}){
+  function primaryRole(value){
+    const key=normalize(value);
+    return aliases.get(key)?.[0]||key;
+  }
+  const firstFigure=row=>/^(?:(?:fig(?:ure)?\.?|图)\s*)?0*1(?:\s*(?:[a-z]|\([a-z]\)))?\.?$/i.test(String(row.number||'').trim());
+  const experimentCandidate=row=>!firstFigure(row)&&(!row.role||primaryRole(row.role)==='实验');
+  const hasSection=row=>row.sectionVerified===true&&Number(row.number)>1&&/^[1-9]\d*(?:\.\d+)*$/.test(row.section)&&parseInt(row.section,10)>=3;
+  function rank(rows,{role,keywords=[],prefer=[],avoid=[],votes=[],seen=[],limit=8,axis,recent,primaryOnly}={}){
     if(axis!==undefined&&!Object.hasOwn(axes,axis))throw Error('请选择构图 layout 或配色 colors');
     if(!Number.isSafeInteger(limit)||limit<=0)return [];
-    const byId=new Map();
-    for(const row of rows)if(typeof row?.id==='string'&&row.id&&!byId.has(row.id))byId.set(row.id,row);
-    const decisions=new Map();
+    const byId=new Map(),target=primaryRole(role);
     const inScope=v=>v&&(!v.axis||v.axis===(axis||'style'));
-    for(const v of votes.filter(inScope)){
-      if(!byId.has(v?.id)||!['keep','skip'].includes(v.choice))continue;
+    const scoped=votes.filter(v=>inScope(v)&&['keep','skip'].includes(v.choice));
+    // Reclassification changes eligibility, not the author's earlier style evidence.
+    // These references and their sibling figures are excluded by taken below.
+    const referenced=new Set([...seen,...scoped.map(v=>v.id)]);
+    for(const row of rows){
+      if(typeof row?.id!=='string'||!row.id||byId.has(row.id))continue;
+      if(!referenced.has(row.id)){
+        if(target==='实验'&&!experimentCandidate(row))continue;
+        if(primaryOnly&&target!==primaryRole(row.role))continue;
+      }
+      byId.set(row.id,row);
+    }
+    const decisions=new Map();
+    for(const v of scoped){
+      if(!byId.has(v.id))continue;
       decisions.delete(v.id);
       decisions.set(v.id,v);
     }
@@ -101,7 +119,7 @@
       taken.add(pref.paper(row));
       remember(facets(row,axis));
     }
-    const context=terms(keywords),want=terms(prefer),avoidTerms=terms(avoid),purpose=terms(role);
+    const context=terms(keywords),want=terms(prefer),avoidTerms=terms(avoid);
     const features=Array.from(byId.values(),r=>evidence(r,axis));
     const kept=history.filter(v=>v.choice==='keep'),skipped=history.filter(v=>v.choice==='skip');
     const penalties=new Map(skipped.length?pref.rank(features,skipped).map(h=>[h.id,h]):[]);
@@ -120,7 +138,9 @@
       if(taken.has(paper))continue;
       const common=words(row.topics,row.category);
       const relevant=matches(words(common,row.title,row.caption,row.chart,row.layout,projection(row)),context);
-      const sameRole=matches(words(row.role,row.also,row.category),purpose).length>0;
+      const sameRole=!!target&&target===primaryRole(row.role);
+      const body=sameRole&&target==='实验'&&hasSection(row);
+      const confidence=row.roleConfidenceBand==='high'?8:row.roleConfidenceBand==='low'?-12:0;
       const style=axis?words(...axes[axis].filter(k=>k!=='visual').map(k=>row[k])):
         words(common,row.layout,projection(row),row.tone,row.chart,row.font,row.colors);
       const liked=matches(style,want),avoided=matches(style,avoidTerms);
@@ -130,12 +150,15 @@
         (headline.length?Math.min(16,10+3*headline.length):0):0;
       const explicit=liked.length?20+10*liked.length/want.length:0;
       const penalty=penalties.get(row.id);
-      const score=topic+(sameRole?17:0)+explicit-(avoided.length?65:0)+
+      // Catalogue curation is a small tie-breaker, independent of past author feedback.
+      const curated=sameRole&&target==='实验'&&row.featured===true;
+      const score=topic+(sameRole?17+confidence:0)+(body?6:0)+(curated?4:0)+explicit-(avoided.length?65:0)+
         hit.score*.24+(penalty?.score||0)*.06;
       const reasons=[];
       if(relevant.length)reasons.push('主题匹配「'+(headline[0]||relevant[0]).label+'」');
-      if(sameRole)reasons.push('用途相符');
+      if(sameRole)reasons.push(body?'正文实验':'用途相符');
       if(liked.length)reasons.push('偏好「'+liked[0].label+'」');
+      if(curated)reasons.push('图库精选');
       if(avoided.length)reasons.push('降低「'+avoided[0].label+'」的优先级');
       if(hit.score)reasons.push(...hit.reasons);
       if(penalty?.score)reasons.push(...penalty.reasons);
@@ -145,7 +168,8 @@
         avoid:avoided.length>0,key:mode(attrs),probe:contrast(reference,attrs)});
     }
 
-    // The first card must also rotate when callers request just one and re-rank after each vote.
+    // A direct query can fall back across roles if there are too few distinct primary papers.
+    const strict=primaryOnly??(!!target&&new Set(candidates.filter(c=>c.sameRole).map(c=>c.paper)).size>=limit);
     // Imported CSV order is not a chronological sequence of this session's gestures.
     const widen=turns.length>=3&&turns.slice(-3).every(v=>v.choice==='skip');
     const result=[];
@@ -154,7 +178,7 @@
       const explore=widen||turn%4===0||(!kept.length&&turn<=3&&turn>1);
       const rotate=modes.size>1&&turn%4===2;
       // A rare layout from another subject should not leapfrog a close topical match.
-      const eligible=item=>!taken.has(item.paper);
+      const eligible=item=>!taken.has(item.paper)&&(!strict||item.sameRole);
       const onTopic=candidates.some(item=>eligible(item)&&item.topic);
       const relevant=item=>eligible(item)&&(!onTopic||item.topic);
       const onRole=candidates.some(item=>relevant(item)&&item.sameRole);
@@ -198,6 +222,6 @@
     }
     return result;
   }
-  globalThis.AtlasRecommend={rank,projection};
+  globalThis.AtlasRecommend={rank,projection,primaryRole,experimentCandidate};
   if(typeof module!=='undefined')module.exports=globalThis.AtlasRecommend;
 })();

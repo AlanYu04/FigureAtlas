@@ -262,3 +262,85 @@ test('author collection overrides a historical reference’s machine category',a
   a.equal(s.job.tasks[0].mix.layout,'arc');
   a.equal(s.job.tasks[0].mix.font,'Georgia');
 });
+
+test('explicit reference requests stay in their primary role through tune, skips and axis rotation',async()=>{
+  for(const role of facets.role)for(const learn of [true,false]){
+    const base={colors:'#234567',number:'4'};
+    const rows=[{...base,id:'wrong',role:role==='方法'?'动机':'方法',also:role,title:'Agent',layout:'矩阵'},
+      ...Array.from({length:4},(_,i)=>({...base,id:String(i),role,title:'Study '+i}))];
+    const app=session({rows}),s=empty();
+    if(learn)app.learn(s,{role,count:4});else await app.ask(s,{task:{...task,role},count:4});
+    app.tune(s,{keywords:['智能体']});
+    for(let i=0;i<4;i++){
+      a.notEqual(s.job.card.id,'wrong');
+      app.act(s,'skip');
+    }
+    a.equal(s.job.phase,learn?'saved':'drafts');
+  }
+});
+
+test('show chapter and purpose on an experiment card and preserve both on approved picks',()=>{
+  const app=session({rows:[
+    {id:'lead',role:'实验',title:'Lead',number:'1'},
+    {id:'body',role:'实验',title:'Body',number:'3',section:'5.1',sectionTitle:'Ablation',roleConfidenceBand:'high'}
+  ]}),s=empty();
+  app.learn(s,{role:'实验',axes:['style'],count:2,keywords:['Lead']});
+  a.equal(s.job.card.id,'body');
+  a.match(app.view(s).reason,/实验.*5\.1.*Ablation/);
+  app.act(s,'keep');
+  const info=app.status(s);
+  a.equal(info.phase,'saved');
+  a.equal(info.picks[0].role,'实验');
+  a.equal(info.picks[0].section,'5.1');
+  a.equal(info.picks[0].sectionTitle,'Ablation');
+});
+
+test('small catalogues flag cross-role fallback and never use a lead as an experiment substitute',()=>{
+  const rows=[{id:'m',role:'architecture',title:'System',number:1},
+    {id:'t',role:'宣传首图',title:'Teaser',number:1},
+    {id:'e',role:'实验',title:'Performance',number:3}];
+  const app=session({rows}),s=empty();
+  app.learn(s,{role:'方法',count:2,axes:['style']});
+  a.doesNotMatch(app.view(s).reason,/跨类/);
+  app.act(s,'skip');
+  a.match(app.view(s).reason,/跨类参考/);
+  app.learn(s,{role:'实验',count:2,axes:['style']});
+  a.equal(app.view(s).total,1);
+  a.equal(app.view(s).canMore,false);
+  a.throws(()=>app.act(s,'more'));
+  app.act(s,'skip');
+  a.equal(s.job.phase,'saved');
+});
+
+test('available capacity excludes missing previews and papers outside active axes',()=>{
+  const rows=[{id:'a',role:'实验',title:'A',number:2,colors:'#123456'},
+    {id:'b',role:'实验',title:'B',number:3,colors:'#234567'},
+    {id:'layout',role:'实验',title:'Layout',number:4,layout:'循环'},
+    {id:'lead',role:'实验',title:'Lead',number:1,colors:'#abcdef'}];
+  const app=session({rows}),s=empty();
+  app.learn(s,{role:'实验',axes:['colors'],count:1});
+  a.equal(app.view(s).canMore,true);
+  app.act(s,'unavailable');
+  a.equal(app.view(s).total,1);
+  a.equal(app.view(s).canMore,false);
+  a.throws(()=>app.act(s,'more'));
+  app.act(s,'keep');
+  a.equal(app.view(s).canMore,false);
+});
+
+test('retune replaces an unswiped card after reclassification and preserves prior decisions',()=>{
+  const lead={id:'lead',title:'Lead',role:'实验',number:1,colors:'#112233'};
+  const rows=[lead,{id:'one',title:'Current',role:'实验',number:2,colors:'#112233'},
+    {id:'two',title:'Other',role:'实验',number:3,colors:'#ffeedd'}];
+  const app=session({rows},[{...lead,collection:'experiment',decision:'keep',auto:false}]),s=empty();
+  app.learn(s,{role:'实验',axes:['colors'],count:2});
+  a.equal(s.job.card.id,'one');
+  a.match(s.job.card.reasons.join(' '),/配色接近保留组/);
+  app.act(s,'keep');
+  s.job.card.id='lead';
+  const before=structuredClone(s);
+  app.tune(s,{});
+  a.equal(s.job.card.id,'two');
+  before.job.card=s.job.card;
+  a.deepEqual(s,before);
+});

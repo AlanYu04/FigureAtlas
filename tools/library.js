@@ -37,12 +37,25 @@ function metadata(item){
   // Allowlist only ranking and provenance fields. Never import votes, notes, ranks or image paths.
   for(const k of ['role','layout','layoutHint','tone','font','chart','also','arxiv','category','venue'])
     if(item[k]!==undefined)row[k]=text(item[k]);
+  if(item.sectionTitle!==undefined)row.sectionTitle=text(item.sectionTitle);
+  if(item.sectionVerified!==undefined){
+    if(typeof item.sectionVerified!=='boolean')throw Error('请检查章节核验状态');
+    row.sectionVerified=item.sectionVerified;
+  }
+  if(item.featured!==undefined){
+    if(typeof item.featured!=='boolean')throw Error('请检查图库精选标记');
+    row.featured=item.featured;
+  }
+  if(item.roleConfidenceBand!==undefined){
+    if(!['high','medium','low'].includes(item.roleConfidenceBand))throw Error('请检查用途置信等级');
+    row.roleConfidenceBand=item.roleConfidenceBand;
+  }
   if(item.publicationStatus!==undefined){
     if(!['accepted','preprint-unconfirmed'].includes(item.publicationStatus))throw Error('请检查发表状态');
     row.publicationStatus=item.publicationStatus;
   }
   if(item.captionSource!==undefined)row.captionSource=text(item.captionSource);
-  for(const k of ['paperId','number','page','year']){
+  for(const k of ['paperId','number','page','year','section']){
     if(item[k]!==undefined)row[k]=Number.isSafeInteger(item[k])?String(item[k]):text(item[k]);
   }
   if(item.topics!==undefined){

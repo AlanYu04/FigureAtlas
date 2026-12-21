@@ -175,3 +175,67 @@ test('spatial hints support retrieval, preference and layout-only feedback',()=>
   const opts={axis:'colors',votes:[keep('old')],prefer:['上二下一']};
   assert.deepEqual(rank(rows,opts),rank(rows.map(({id})=>({id})),opts));
 });
+
+test('a full slate of primary matches wins over topic, alternate use and exploration',()=>{
+  const rows=[
+    {id:'secondary',role:'动机',also:'方法',title:'Agent memory',layout:'循环'},
+    {id:'category',role:'宣传首图',category:'方法',title:'Agent planning'},
+    {id:'a',role:'方法',title:'System'},
+    {id:'b',role:'method',title:'Architecture'}
+  ];
+  const hits=rank(rows,{role:'方法',keywords:['智能体'],limit:2,recent:[skip('1'),skip('2'),skip('3')]});
+  assert.deepEqual(ids(hits).sort(),['a','b']);
+});
+
+test('experiment ranking prefers body sections and never includes a first figure',()=>{
+  const rows=[
+    {id:'first',role:'实验',number:'1',title:'Agent',section:'5'},
+    {id:'other',role:'实验',number:'Figure 1',title:'Agent zoo'},
+    {id:'legacy',role:'实验',number:'3',title:'My agents'},
+    {id:'low',role:'实验',number:'4',section:'4',title:'Study',roleConfidenceBand:'low'},
+    {id:'verified',role:'实验',number:5,section:'5.1',sectionVerified:true,title:'Benchmark',roleConfidenceBand:'high'}
+  ];
+  for(const number of ['Figure 1 (a)','Fig. 1.','图 01b','1 (c)']){
+    assert.deepEqual(rank([{...rows[0],number}],{role:'实验'}),[]);
+  }
+  const hits=rank(rows,{role:'实验',limit:3});
+  assert.deepEqual(ids(hits),['verified','legacy','low']);
+});
+
+test('a featured chart breaks ties without overriding the requested subject',()=>{
+  const standard={id:'one',role:'实验',title:'Robotic agents',number:'4'};
+  const picked={...standard,id:'two',title:'Other',featured:true};
+  const opts={role:'实验',limit:1};
+  const [best]=rank([standard,picked],opts);
+  assert.equal(best.id,'two');
+  assert.ok(best.reasons.includes('图库精选'));
+  assert.deepEqual(ids(rank([standard,picked],{...opts,keywords:['robotic']})),['one']);
+});
+
+test('an unrelated tentative chapter cannot suppress a requested preprint chart',()=>{
+  const unrelated={id:'tentative',role:'实验',number:2,title:'Other',section:'3',sectionTitle:'Methods',sectionVerified:false,roleConfidenceBand:'low'};
+  const radar={id:'radar',role:'实验',number:4,title:'Agent',chart:'雷达图',roleConfidenceBand:'high',publicationStatus:'preprint-unconfirmed'};
+  const opts={role:'实验',keywords:['agent','雷达图'],limit:1};
+  assert.deepEqual(ids(rank([unrelated,radar],opts)),['radar']);
+  assert.deepEqual(rank([unrelated],opts),rank([{...unrelated,section:undefined}],opts));
+  assert.deepEqual(rank([unrelated],opts),rank([{...unrelated,sectionVerified:undefined}],opts));
+  const body={...radar,id:'body',title:'Agent team',section:'5.1',sectionVerified:true};
+  assert.deepEqual(ids(rank([radar,body],opts)),['body']);
+});
+
+test('reclassified first figures inform the selected axis without entering the experiment feed',()=>{
+  const rows=[
+    {id:'lead',role:'宣传首图',number:1,paperId:'a',colors:'#001122'},
+    {id:'sibling',role:'实验',number:4,paperId:'a',colors:'#001122'},
+    {id:'near',role:'实验',number:3,colors:'#001122'},
+    {id:'far',role:'实验',number:2,colors:'#ffeecc'},
+    {id:'other',role:'方法',number:3,colors:'#001122'}
+  ];
+  const opts={role:'实验',primaryOnly:true,axis:'colors',recent:[]};
+  const kept=rank(rows,{...opts,votes:[keep('lead')]});
+  assert.deepEqual(ids(kept),['near','far']);
+  assert.match(kept[0].reasons.join(' '),/配色接近保留组/);
+  assert.deepEqual(ids(rank(rows,{...opts,votes:[skip('lead')]})),['far','near']);
+  assert.deepEqual(ids(rank(rows,{...opts,seen:['lead']})).sort(),['far','near']);
+  assert.deepEqual(rank(rows,{...opts,votes:[{...keep('lead'),axis:'layout'}]}),rank(rows,opts));
+});

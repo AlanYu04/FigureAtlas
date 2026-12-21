@@ -26,7 +26,6 @@ else:
 CHART = re.compile(r'ablation|quantitative|sensitivity|performance|accuracy|trade.off|analysis of|effect of|curves?|heat.?map|radar|bar plot|convergence|scaling law', re.I)
 THEME = re.compile(r'\bagents?\b|multi.agent|memory|retrieval|planning|reasoning|robot learning|tool use', re.I)
 EXCLUDE = re.compile(r'nsfw|nudity|\bnude\b|porn|sexual|undress|malware|cryptanalysis|pathogen|virulence|virolo|protein design|toxin', re.I)
-STYLE = re.compile(r'motivat|challenge|limitation|problem|failure|contrast|counterexample|comparison', re.I)
 HOST = {
     'CVPR2026': 'openaccess.thecvf.com',
     'ICCV2025': 'openaccess.thecvf.com',
@@ -72,14 +71,16 @@ def verified_link(row):
 
 def infer_role(row):
     caption = row['caption']
-    if CHART.search(caption):
-        return '实验'
+    first = int(row['number']) == 1
     if re.search(r'\b(architecture|framework|pipeline|workflow|proposed method|algorithm)\b', caption, re.I):
-        return '方法'
-    if STYLE.search(caption):
-        return '动机'
-    if re.search(r'\b(teaser|highlights?|key results|contributions?)\b',caption,re.I):
+        if not CHART.search(caption) or re.search(r'\b(overview|diagram|illustration)\b', caption, re.I):
+            return '方法'
+    if first and re.search(r'\b(teaser|highlights?|key results|contributions?)\b', caption, re.I):
         return '宣传首图'
+    if re.search(r'\b(motivation|challenges?|limitations?|failure cases?|problem setup)\b', caption, re.I):
+        return '动机'
+    if not first and CHART.search(caption):
+        return '实验'
     return '待核'
 
 
@@ -138,9 +139,9 @@ def shortlist(index, old):
                 continue
             if json.loads(r['qa_flags']) or json.loads(r['delivery_risk'])['risk_severity'] or EXCLUDE.search(title+caption):
                 continue
-            topic, chart = bool(THEME.search(title)), bool(CHART.search(caption))
+            topic = bool(THEME.search(title))
             area = infer_role(r)
-            priority = 6*chart + 5*topic + 2*(area=='动机') + (r['venue'].endswith('2026'))
+            priority = 6*(area=='实验') + 5*topic + 2*(area=='动机') + (r['venue'].endswith('2026'))
             if k in best and best[k][0] >= priority:
                 continue
             row = dict(id='paper-'+hashlib.sha256(k.encode()).hexdigest()[:20],

@@ -21,7 +21,9 @@
     return Number.isSafeInteger(value)&&value>0?value:0;
   }
   function bodySection(row){
-    const section=positive(row.section);
+    if(row.sectionVerified===false)return '';
+    const dotted=row.sectionVerified===true&&typeof row.section==='string'&&/^[1-9]\d*(?:\.\d+)+$/.test(row.section);
+    const section=positive(dotted?row.section.split('.')[0]:row.section);
     return section>=3&&positive(row.number)>1&&positive(row.page)>=4&&role(row.role)==='experiment'
       ?String(section):'';
   }

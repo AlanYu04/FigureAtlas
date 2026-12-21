@@ -33,7 +33,12 @@ class CollectorTests(unittest.TestCase):
                     row['pdf_url'].replace('A_', 'B_')):
             self.assertFalse(collect.verified_link(dict(row, pdf_url=bad)))
         self.assertEqual(collect.infer_role(dict(number='1', caption='Our system architecture.')), '方法')
-        self.assertEqual(collect.infer_role(dict(number='1', caption='Ablation results.')), '实验')
+        self.assertEqual(collect.infer_role(dict(number='1', caption='Ablation results.')), '待核')
+        cases = [('2','Ablation results.', '实验'), ('1','Key results and accuracy.', '宣传首图'),
+                 ('1','Overview of the architecture and accuracy.', '方法'),
+                 ('1','Failure cases for an agent.', '动机'), ('1','Comparison.', '待核')]
+        for number, caption, role in cases:
+            self.assertEqual(collect.infer_role(dict(number=number, caption=caption)), role)
         self.assertEqual(collect.infer_role(dict(number='1', caption='Example.')), '待核')
 
     def test_crop_needs_matching_caption_and_recovers_preview(self):
@@ -71,7 +76,19 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collect.restore(self.root), [])
         self.assertEqual(len(list((self.root/'invalid').glob('*.json'))),1)
 
-    def test_rate_limit_persists_between_runs(self):
+    @patch.object(collect.shutil, 'disk_usage')
+    def test_low_space_stops_before_download(self, usage):
+        usage.return_value.free = 6 * 1024**3
+        item = dict(title='A', id=self.key, source='https://example.org/a')
+        (self.root/'catalog.jsonl').write_text('')
+        with patch.object(collect, 'shortlist', return_value=[item]), patch.object(collect, 'download') as download:
+            collect.collect(self.root, self.root, 1)
+            download.assert_not_called()
+        self.assertEqual(json.loads((self.root/'acquisition.json').read_text())['state'], 'paused')
+
+    @patch.object(collect.shutil, 'disk_usage')
+    def test_rate_limit_persists_between_runs(self, usage):
+        usage.return_value.free = 10 * 1024**3
         item = dict(venue='ICLR', year=2026, title='A', id=self.key, role='方法', source='https://example.org/a')
         (self.root/'catalog.jsonl').write_text('')
         with patch.object(collect, 'shortlist', return_value=[item]), \
@@ -89,7 +106,9 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collect.norm('Ａ figure'), collect.norm('A FIGURE'))
         self.assertEqual(collect.source_key('https://example.org/a/#Figure'), 'https://example.org/a')
 
-    def test_transient_failure_is_not_a_permanent_reject(self):
+    @patch.object(collect.shutil, 'disk_usage')
+    def test_transient_failure_is_not_a_permanent_reject(self, usage):
+        usage.return_value.free = 10 * 1024**3
         item = dict(venue='ICLR',year=2026,title='A',id=self.key,role='方法',source='https://example.org/a')
         (self.root/'catalog.jsonl').write_text('')
         with patch.object(collect,'shortlist',return_value=[item]), \

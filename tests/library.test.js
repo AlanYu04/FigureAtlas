@@ -136,3 +136,23 @@ test('a preprint is labeled before selection and retains its provenance after se
   write([{...raw,publicationStatus:'verified by user'}]);
   assert.throws(()=>load(file,previews),/发表状态/);
 });
+
+test('chapter evidence and confidence are validated without requiring them in legacy rows',t=>{
+  const {previews,file,write}=temp(t);
+  const item={id:'section',title:'Study',section:'5.1',sectionTitle:'Ablations',roleConfidenceBand:'high'};
+  write([{...item,sectionVerified:true,featured:true},{id:'number',title:'Study II',section:4,sectionVerified:false}]);
+  const [row,other]=load(file,previews).rows;
+  assert.equal(row.section,'5.1');
+  assert.equal(row.sectionTitle,'Ablations');
+  assert.equal(row.roleConfidenceBand,'high');
+  assert.equal(other.section,'4');
+  assert.equal(row.sectionVerified,true);
+  assert.equal(row.featured,true);
+  write([{...item,featured:'yes'}]);
+  assert.throws(()=>load(file,previews),/精选/);
+  assert.equal(other.sectionVerified,false);
+  write([{...item,sectionVerified:'false'}]);
+  assert.throws(()=>load(file,previews),/章节/);
+  write([{...item,roleConfidenceBand:'user-approved'}]);
+  assert.throws(()=>load(file,previews),/置信/);
+});

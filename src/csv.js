@@ -4,7 +4,8 @@
   const optional = {
     also: '副用途', chart: '图形', colors: '配色', tone: '色调',
     confidence: '置信度', basis: '分类依据', font: '字体', rank: '风格序号', collection: '快筛归类',
-    section: '正文节号', sectionTitle: '章节标题',
+    section: '正文节号', sectionTitle: '章节标题', sectionVerified: '章节已核',
+    roleConfidenceBand: '用途置信等级', featured: '图库精选',
     publicationStatus: '发表状态', captionSource: '图注来源',
   };
   const columns = {
@@ -166,6 +167,16 @@
       if (row.decision === undefined) fail(line, '选择应为精选、跳过、待定或留空');
       row.auto = autoValues.get(row.auto.trim().toLowerCase());
       if (row.auto === undefined) fail(line, '代选应为是或否');
+      for (const field of ['sectionVerified', 'featured']) {
+        if (row[field] === undefined) continue;
+        const token = row[field].trim().toLowerCase();
+        if (!token) delete row[field];
+        else if (autoValues.has(token)) row[field] = autoValues.get(token);
+        else fail(line, columns[field] + '应为是或否');
+      }
+      if (row.roleConfidenceBand !== undefined && !['high','medium','low'].includes(row.roleConfidenceBand)) {
+        fail(line, '用途置信等级应为 high、medium 或 low');
+      }
       row.parts = decodeParts(row.parts, line);
       result.push(row);
     }
