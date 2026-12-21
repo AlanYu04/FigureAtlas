@@ -6,6 +6,10 @@
   const uri=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   function shelf(root,{download,insert}){
     const V=AtlasVectors;
+    const credits={
+      lucide:'Lucide · ISC / MIT',fluent:'Microsoft Fluent Emoji · MIT',
+      tabler:'Tabler Icons · MIT',flat:'Icons8 Flat Color Icons · MIT',research:'FigureAtlas · 原创'
+    };
     root.innerHTML=`<div class="fa-head"><div><small>VECTOR LIBRARY</small><h1>矢量素材</h1></div>
     <div class="fa-tools"><input id="vc-search" type="search" aria-label="搜索矢量素材" placeholder="小熊、机器人、火焰、冻结…">
     <select id="vc-category" aria-label="素材分类"></select>
@@ -16,7 +20,7 @@
     <aside class="qs-side" id="vc-side"><img id="vc-preview" alt="">
     <h2 id="vc-name"></h2><strong id="vc-format"></strong><p id="vc-label"></p><code id="vc-id"></code>
     <button id="vc-use" class="primary">用于图稿</button><button id="vc-out">下载 SVG</button>
-    <p>示意图中的主图标可替换。线性图标沿用主色，卡通图保留原色。部分图表不显示图标。</p>
+    <p>示意图中的主图标可替换。线性图标沿用主色，彩色插图保留原色。部分图表不显示图标。</p>
     <small id="vc-attribution"></small></aside></div>`;
     const $=id=>document.getElementById('vc-'+id);
     $('category').add(new Option('全部分类',''));
@@ -31,13 +35,13 @@
       $('format').textContent=item.nativeReady?'可导出 Figma 与 PPT 原生对象':'仅支持 SVG，原生导出前请更换图标';
       $('label').textContent=item.category+' · '+item.tags;
       $('id').textContent=item.id;
-      $('attribution').textContent=item.id.startsWith('lucide-')?'Lucide · ISC / MIT':'Microsoft Fluent Emoji · MIT';
+      $('attribution').textContent=credits[item.id.split('-')[0]];
       for(const b of $('items').children)b.setAttribute('aria-pressed',String(b.value===item.id));
     }
     function show(){
       const list=V.search($('search').value.trim(),$('category').value,$('native').value==='native');
       if(!$('search').value.trim()&&!$('category').value){
-        const leaders=['fluent-bear','lucide-flame','lucide-snowflake','fluent-student','fluent-robot','fluent-teacher'];
+        const leaders=['fluent-bear','lucide-flame','lucide-snowflake','fluent-student','fluent-robot','fluent-teacher','research-agent-team','research-attention','research-error-bars','flat-heat-map','tabler-chart-sankey'];
         list.sort((a,b)=>(leaders.includes(a.id)?leaders.indexOf(a.id):100)-(leaders.includes(b.id)?leaders.indexOf(b.id):100));
       }
       const block=list.slice(page*42,(page+1)*42);
@@ -53,7 +57,7 @@
       $('prev').disabled=page===0;$('next').disabled=(page+1)*42>=list.length;
       select(block[0]);
     }
-    for(const q of ['全部','火焰','冻结','小熊','导师','机器人','学生','机械臂','动物','表情','多智能体','数据']){
+    for(const q of ['全部','火焰','冻结','小熊','导师','机器人','学生','机械臂','动物','表情','多智能体','数据','实验','热力图','误差棒']){
       const btn=node('button',q);
       btn.onclick=()=>{$('category').value='';$('search').value=q==='全部'?'':q;page=0;show();};
       $('chips').append(btn);

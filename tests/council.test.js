@@ -118,3 +118,12 @@ test('optional reviewers see the parallel structure and bounded step captions on
   for(const c of inputs)c.story={...story,parallel:true,steps:[story.steps[0],{label:'Layout',detail:'Spacing',raw:'private'},...story.steps.slice(1)]};
   await agents.evaluate({...request,candidates:inputs});
 });
+
+test('new source IDs must resolve exactly even when their segments match other icons',async()=>{
+  const council=create({url,model:'local',send:async()=>response({...story,steps:[
+    {label:'Ship',icon:'tabler-chart'},{label:'Map',icon:'flat-heat'},
+    {label:'Port',icon:'research-agent'},{label:'Review',icon:'RESEARCH-CRITIC'}
+  ]})});
+  const result=await council.outline(request);
+  assert.deepEqual(result.steps,[{label:'Ship'},{label:'Map'},{label:'Port'},{label:'Review',icon:'research-critic'}]);
+});

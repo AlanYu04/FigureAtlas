@@ -1,14 +1,14 @@
 // In a fork the middle steps are peers. Changing layout never changes those edges.
 (()=>{
   'use strict';
-  const paper='#FFFFFF',ink={field:'#182E32',press:'#362631',studio:'#202B44'};
+  const ink={field:'#182E32',press:'#362631',studio:'#202B44'};
   function draw(story,style,layout){
     const {title,steps}=story,n=steps.length,branches=n-2;
     if(![4,5].includes(n)||!['arc','flow','fold'].includes(layout))throw Error('并行图需要起点、2–3 个并行步骤和终点');
     const S=globalThis.AtlasScene,{frame,span}=globalThis.AtlasCompose;
     const kind=style.starter||'field',palette=style.palette||kind;
     if(!Object.hasOwn(ink,kind)||!Object.hasOwn(ink,palette))throw Error('请检查图标和配色');
-    const dark=ink[palette],colors=style.colors?.length?style.colors:['#075F5B','#26558A','#AD4523','#F3B64A'];
+    const paper=style.scheme?.background??'#FFFFFF',dark=style.scheme?.text??ink[palette],colors=style.colors?.length?style.colors:['#075F5B','#26558A','#AD4523','#F3B64A'];
     const compact=style.density==='compact',vertical=layout==='fold',arc=layout==='arc';
     const top=style.title==='hide'?0:106;
     const h=(vertical?830:arc?branches*295:branches*247)+(compact?0:80);

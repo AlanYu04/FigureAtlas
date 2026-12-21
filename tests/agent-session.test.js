@@ -196,3 +196,37 @@ test('resuming an ask as learn keeps reference votes, discards pending drafts an
   assert.equal(final.selected,undefined);
   assert.deepEqual(fs.readdirSync(dir),['session.json']);
 });
+
+test('suggest returns local suggestions without creating state or mutating an active round',async t=>{
+  const {dir,cli,get,vote,restart}=await studio(t);
+  const request={role:'方法',keywords:['智能体'],labels:['训练','冻结','工具调用']};
+  const initial=cli('suggest',request);
+  assert.equal(initial.revision,0);
+  assert.equal(initial.palettes.length,3);
+  assert.equal(initial.icons[2].options[0].id,'research-tool-call');
+  assert.ok(!fs.existsSync(path.join(dir,'session.json')));
+  cli('learn',{role:request.role,axes:['palette','icons','font'],keywords:['火焰'],count:3});
+  const before=await get();
+  assert.equal(before.axis,'palette');
+  const {ok,...icon}=await vote(before.revision,'keep');
+  assert.equal(ok,true);
+  assert.equal(icon.axis,'icons');
+  await restart();
+  assert.deepEqual(await get(),icon);
+  const bytes=fs.readFileSync(path.join(dir,'session.json'));
+  const answer=cli('suggest',request);
+  assert.equal(answer.revision,icon.revision);
+  assert.deepEqual(answer.activeScheme.series,before.colors);
+  assert.deepEqual(await get(),icon);
+  assert.deepEqual(bytes,fs.readFileSync(path.join(dir,'session.json')));
+  const type=await vote(icon.revision,'keep');
+  assert.equal(type.axis,'font');
+  const end=await vote(type.revision,'keep');
+  assert.equal(end.phase,'saved');
+  assert.deepEqual(end.counts,{palette:1,icons:1,font:1});
+  const drafts=cli('ask',{task:{steps:['提问','训练','生成']},count:0});
+  await vote(drafts.revision,'keep');
+  const chosen=cli('status');
+  assert.deepEqual(chosen.selected.scheme.series,before.colors);
+  assert.ok(fs.existsSync(path.join(dir,chosen.output,'figure.pptx')));
+});

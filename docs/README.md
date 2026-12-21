@@ -12,7 +12,7 @@
 | 在 Figma 里编辑分组、路径和文字 | [导入图层](../figma/README.md) |
 | 让推荐反映自己的选择 | [个人偏好与排序](PREFERENCE.md) |
 | 根据图的用途选择版式 | [构图手册](LAYOUTS.md) |
-| 挑图标和字体 | [图标目录](VECTORS.md) · [字体记录](FONTS.md) |
+| 挑图标、色板和字体 | [图标目录](VECTORS.md) · [整理色板](PALETTES.md) · [字体记录](FONTS.md) |
 | 扩充参考图、提取特征和迁移会话 | [自建参考库](PRIVATE_LIBRARY.md) |
 | 根据关键词查论文出处 | [论文检索](PAPERS.md) |
 | 让脚本批量处理图稿 | [命令行和 JavaScript 接口](API.md) |

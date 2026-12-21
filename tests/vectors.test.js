@@ -11,8 +11,8 @@ test('the offline vector catalog is equally accessible in Node and in a standalo
   assert.doesNotMatch(script,/<\/script/i);
   vm.runInContext(script,ctx);
   assert.equal(ctx.AtlasVectors.items.length,catalog.items.length);
-  assert.equal(catalog.items.length,1849);
-  assert.equal(new Set(catalog.items.map(x=>x.category)).size,20);
+  assert.equal(catalog.items.length,5120);
+  assert.equal(new Set(catalog.items.map(x=>x.category)).size,27);
   assert.equal(catalog.items.filter(x=>x.id.startsWith('fluent-')).length,1164);
   assert.equal(ctx.AtlasVectors.get('fluent-bear').svg,catalog.get('fluent-bear').svg);
   assert.equal(catalog.get('__proto__'),undefined);
@@ -21,9 +21,9 @@ test('the offline vector catalog is equally accessible in Node and in a standalo
 test('all icons have distinct geometry, passive SVG and a portable copyright notice',()=>{
   const shapes=new Set();
   for(const item of catalog.items){
-    assert.match(item.id,/^(?:lucide|fluent)-[a-z0-9-]+$/);
+    assert.match(item.id,/^(?:lucide|fluent|flat|research|tabler)-[a-z0-9-]+$/);
     assert.strictEqual(catalog.get(item.id),item);
-    assert.match(item.svg,/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 (24 24|32 3[23])"/);
+    assert.match(item.svg,/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 (24 24|48 48|32 3[23])"/);
     assert.match(item.svg,/<metadata>[^<]*Copyright[^<]*<\/metadata>/);
     assert.doesNotMatch(item.svg,/href\s*=|url\(|<script|<style|<image|\son[a-z]+=|\sid=|<foreignObject/i);
     const geometry=item.svg.split('</metadata>')[1].replace(/ (?:fill|stroke|opacity)="[^"]*"/g,'');
@@ -62,12 +62,54 @@ test('native badges agree with editable template conversion for every bundled it
   const {fromDesign}=require('../src/template.js');
   const spec=globalThis.AtlasDesign.initial();
   const ready=catalog.search('','',true);
-  assert.equal(ready.length,1767);
+  assert.equal(ready.length,5038);
   assert(ready.every(item=>item.nativeReady===true));
   assert.equal(catalog.search('fluent-jellyfish','',true).length,0);
   for(const icon of catalog.items){
     const convert=()=>fromDesign({...spec,icon:icon.id});
     if(icon.nativeReady)assert.doesNotThrow(convert,icon.id);
     else assert.throws(convert,/不支持原生导出/,icon.id);
+  }
+});
+
+test('extended research symbols are searchable and editable offline',()=>{
+  for(const [source,count] of Object.entries({tabler:2964,flat:291,research:16})){
+    const assets=catalog.items.filter(x=>x.id.startsWith(source+'-'));
+    assert.equal(assets.length,count);
+    assert(assets.every(x=>x.nativeReady));
+  }
+  for(const [query,id] of [
+    ['智能体 线稿','tabler-robot'],['桑基图','tabler-chart-sankey'],
+    ['热力图 彩色','flat-heat-map'],['多智能体','research-agent-team'],
+    ['置信区间','research-confidence-band'],['RLHF','research-preference-pair'],
+    ['小提琴图','research-violin'],['LoRA','research-lora']
+  ])assert(catalog.search(query,'',true).some(item=>item.id===id),query);
+});
+
+test('English search respects word boundaries across new and legacy sources',()=>{
+  for(const [query,miss] of [['bear','fluent-person-beard'],['bear','flat-bearish'],['train','lucide-flame'],['trainable','tabler-train']]){
+    assert(!catalog.search(query).some(x=>x.id===miss),query);
+  }
+  assert(catalog.search('trainable').some(x=>x.id==='lucide-flame'));
+  assert(catalog.search('train').some(x=>x.id==='tabler-train'));
+});
+
+test('shelf credits the selected icon source',()=>{
+  const element=()=>({children:[],value:'',add(){},append(child){this.children.push(child);},
+    replaceChildren(){this.children=[];},setAttribute(){}});
+  const elements=new Map();
+  const document={createElement:element,getElementById(id){
+    if(!elements.has(id))elements.set(id,element());
+    return elements.get(id);
+  }};
+  const ctx=vm.createContext({AtlasVectors:catalog,document,Option:class{},Image:class{}});
+  vm.runInContext(fs.readFileSync(require.resolve('../src/catalog.js'),'utf8'),ctx);
+  ctx.AtlasCatalog.shelf(element(),{});
+  for(const [id,source] of [['fluent-bear','Microsoft'],['lucide-flame','Lucide'],['tabler-robot','Tabler'],['flat-heat-map','Icons8'],['research-agent-team','FigureAtlas']]){
+    const input=elements.get('vc-search');
+    input.value=id;
+    input.oninput();
+    assert.equal(elements.get('vc-id').textContent,id);
+    assert(elements.get('vc-attribution').textContent.startsWith(source));
   }
 });

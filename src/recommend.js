@@ -40,13 +40,122 @@
   // A projected panel arrangement is a search cue only. Never add edges to a drawing.
   const projection=row=>row.layoutHint&&!['未知','待核','待标注','未识别','?'].includes(row.layoutHint)?row.layoutHint:'';
   const axes={layout:['layout','layoutHint','visual','chart'],colors:['colors','tone']};
-  function evidence(row,axis){
-    const fields=axis?axes[axis]:['layout','visual','chart','colors','tone','font'];
-    const result={id:row.id,paperId:row.id};
-    for(const field of fields)result[field]=row[field];
-    // Namespace the separate hint inside the ranker's private categorical features.
-    if(axis!=='colors'&&projection(row))result.layout=[row.layout,'projection:'+projection(row)].join('、');
-    return result;
+  // Each neighbour is one actual decision. Joint matches keep a cool grid and
+  // a warm loop distinct, even when every attribute occurs equally often.
+  const dimensions=[
+    ['layout','构图',3],['layoutHint','分区',2],['chart','图形',2],
+    ['tone','色调',1],['font','字体',1],['colors','配色',4],['visual','图面密度',5]
+  ];
+  const linear=Array.from({length:256},(_,i)=>{
+    const c=i/255;
+    return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+  });
+  function oklab(hex){
+    const [r,g,b]=[1,3,5].map(i=>linear[parseInt(hex.slice(i,i+2),16)]);
+    const l=Math.cbrt(.412221*r+.536333*g+.051446*b);
+    const m=Math.cbrt(.211903*r+.680700*g+.107397*b);
+    const s=Math.cbrt(.088302*r+.281719*g+.629979*b);
+    return [.210454*l+.793618*m-.004072*s,1.977998*l-2.428592*m+.450594*s,
+      .025904*l+.782772*m-.808676*s];
+  }
+  function nearestColors(a,b){
+    let sum=0;
+    for(const x of a){
+      let d=Infinity;
+      for(const y of b)d=Math.min(d,(x[0]-y[0])**2+(x[1]-y[1])**2+(x[2]-y[2])**2);
+      sum+=1/(1+d/.0144);
+    }
+    return sum/a.length;
+  }
+  function descriptor(row,fields,axis){
+    return fields.map(([key])=>{
+      const value=row[key];
+      if(key==='visual'){
+        if(!Array.isArray(value)||value.length!==32)return;
+        // The second half measures chroma, which layout-only votes cannot authorize.
+        const ink=axis==='layout'?value.slice(0,16):value;
+        return Array.from(ink).every(v=>Number.isFinite(v)&&v>=0&&v<=1)?ink:undefined;
+      }
+      const items=String(value||'').split(key==='colors'?/[\s,、]+/:/[、,，;；]/)
+        .map(v=>v.trim()).filter(v=>v&&!/^(?:未知|待核|待标注|未识别|\?)$/.test(v));
+      const unique=[...new Set(items)].slice(0,8);
+      const result=key==='colors'?unique.filter(v=>/^#[0-9a-f]{6}$/i.test(v)).map(oklab):unique;
+      return result.length?result:undefined;
+    });
+  }
+  function similarity(key,a,b){
+    if(key==='colors')return (nearestColors(a,b)+nearestColors(b,a))/2;
+    if(key==='visual'){
+      let d=0;
+      for(let i=0;i<a.length;i++)d+=(a[i]-b[i])**2;
+      return 1/(1+d/(.01*a.length));
+    }
+    let overlap=0;
+    for(const x of a)if(b.includes(x))overlap++;
+    return overlap/(a.length+b.length-overlap);
+  }
+
+  // Compatibility path for sparse votes and explicit control comparisons.
+  function average(byId,kept,skipped,axis){
+    const features=Array.from(byId.values(),row=>{
+      const out={id:row.id,paperId:row.id};
+      for(const k of axis?axes[axis]:['layout','visual','chart','colors','tone','font'])out[k]=row[k];
+      if(axis!=='colors'&&projection(row))out.layout=[row.layout,'projection:'+projection(row)].join('、');
+      if(axis==='layout'&&Array.isArray(out.visual)&&out.visual.length===32)
+        out.visual=out.visual.slice(0,16).concat(Array(16).fill(0));
+      return out;
+    });
+    const penalties=new Map(skipped.length?pref.rank(features,skipped).map(h=>[h.id,h]):[]);
+    return pref.rank(features,kept).map(h=>{
+      const penalty=penalties.get(h.id),reasons=[];
+      if(h.score)reasons.push(...h.reasons);
+      if(penalty?.score)reasons.push(...penalty.reasons);
+      return {id:h.id,score:h.score*.24+(penalty?.score||0)*.06,reasons};
+    });
+  }
+
+  function affinity(byId,history,axis){
+    const fields=dimensions.filter(([k])=>!axis||axes[axis].includes(k));
+    const examples=history.map(v=>({choice:v.choice,values:descriptor(byId.get(v.id),fields,axis)}))
+      .filter(r=>r.values.some(Boolean));
+    if(!examples.length)return ()=>({score:0,reasons:[],conflict:false});
+    // Very sparse annotations should not outweigh measurements shared by many votes.
+    const weights=fields.map(([, ,weight],i)=>{
+      const n=examples.reduce((s,r)=>s+Number(!!r.values[i]),0);
+      return weight*n/(n+2);
+    });
+    const scale=weights.reduce((a,b)=>a+b,0);
+    const empty=()=>({peak:0,second:0,sum:0,n:0,reason:'',matches:0});
+    // The nearest two keep a minority style visible. The mean limits the impact
+    // of a single exceptional vote. A long run of skips cannot swamp a small group.
+    const value=g=>!g.n?0:.4*g.sum/g.n+.6*(g.peak+g.second)/Math.min(2,g.n);
+    return row=>{
+      const x=descriptor(row,fields,axis),positive=empty(),negative=empty();
+      for(const ex of examples){
+        let total=0,best=0,label='',matches=0;
+        for(let i=0;i<fields.length;i++){
+          if(!x[i]||!ex.values[i])continue;
+          const sim=similarity(fields[i][0],x[i],ex.values[i]);
+          const contribution=weights[i]*sim;
+          total+=contribution;
+          if(sim>.6)matches++;
+          if(contribution>best){best=contribution;label=fields[i][1];}
+        }
+        const g=ex.choice==='keep'?positive:negative,score=total/scale;
+        g.n++;g.sum+=score;
+        if(score>g.peak){
+          g.second=g.peak;g.peak=score;g.reason=label;g.matches=matches;
+        }else if(score>g.second)g.second=score;
+      }
+      const pos=value(positive),neg=value(negative),reasons=[];
+      if(pos>0)reasons.push(positive.reason+'接近保留组'+(positive.matches>=2?'，多项特征组合相近':''));
+      if(neg>0)reasons.push(negative.reason+'接近跳过组');
+      const conflict=Math.min(positive.peak,negative.peak)>.65&&Math.abs(positive.peak-negative.peak)<.12;
+      // A skip in isolation is ambiguous. As both groups accumulate, compare
+      // them symmetrically to discount styles prevalent throughout the library.
+      const balance=Math.min(1,Math.max(0,Math.min(positive.n,negative.n)-1)/4);
+      return {score:(24-12*balance)*pos-(6+6*balance)*neg,reasons,conflict};
+    };
   }
   function facets(row,axis){
     const features=[];
@@ -88,11 +197,13 @@
   const firstFigure=row=>/^(?:(?:fig(?:ure)?\.?|图)\s*)?0*1(?:\s*(?:[a-z]|\([a-z]\)))?\.?$/i.test(String(row.number||'').trim());
   const experimentCandidate=row=>!firstFigure(row)&&(!row.role||primaryRole(row.role)==='实验');
   const hasSection=row=>row.sectionVerified===true&&Number(row.number)>1&&/^[1-9]\d*(?:\.\d+)*$/.test(row.section)&&parseInt(row.section,10)>=3;
-  function rank(rows,{role,keywords=[],prefer=[],avoid=[],votes=[],seen=[],limit=8,axis,recent,primaryOnly}={}){
+  function rank(rows,{role,keywords=[],prefer=[],avoid=[],votes=[],seen=[],limit=8,axis,recent,primaryOnly,strategy='auto'}={}){
+    if(!['auto','average','neighbors'].includes(strategy))throw Error('Unknown ranking strategy');
     if(axis!==undefined&&!Object.hasOwn(axes,axis))throw Error('请选择构图 layout 或配色 colors');
     if(!Number.isSafeInteger(limit)||limit<=0)return [];
     const byId=new Map(),target=primaryRole(role);
-    const inScope=v=>v&&(!v.axis||v.axis===(axis||'style'));
+    const inScope=v=>v&&!v.auto&&!v.parts?.length&&!String(v.scope||'').trim()&&(!target||!v.role||primaryRole(v.role)===target)&&
+      (!v.axis||v.axis===(axis||'style'));
     const scoped=votes.filter(v=>inScope(v)&&['keep','skip'].includes(v.choice));
     // Reclassification changes eligibility, not the author's earlier style evidence.
     // These references and their sibling figures are excluded by taken below.
@@ -120,10 +231,11 @@
       remember(facets(row,axis));
     }
     const context=terms(keywords),want=terms(prefer),avoidTerms=terms(avoid);
-    const features=Array.from(byId.values(),r=>evidence(r,axis));
-    const kept=history.filter(v=>v.choice==='keep'),skipped=history.filter(v=>v.choice==='skip');
-    const penalties=new Map(skipped.length?pref.rank(features,skipped).map(h=>[h.id,h]):[]);
-    const turns=recent?recent.filter(inScope):history;
+    const kept=history.filter(v=>v.choice==='keep');
+    const skipped=history.filter(v=>v.choice==='skip');
+    const joint=strategy==='neighbors'||(strategy==='auto'&&Math.min(kept.length,skipped.length)>=3);
+    const predict=joint&&affinity(byId,history,axis);
+    const turns=recent?recent.filter(v=>inScope(v)&&['keep','skip'].includes(v.choice)):history;
     const mode=attrs=>attrs.filter(Boolean).join('|');
     const attributesFor=id=>attributes(facets(byId.get(id)||{},axis));
     const modes=new Set(kept.map(v=>mode(attributesFor(v.id))).filter(Boolean));
@@ -133,8 +245,11 @@
     const anchor=turns.findLast(v=>v.choice==='keep');
     const reference=anchor&&attributesFor(anchor.id);
     const candidates=[];
-    for(const hit of pref.rank(features,kept)){
-      const row=byId.get(hit.id),paper=pref.paper(row);
+    // Reuse the deterministic cold-start tie order without collapsing sibling figures.
+    const order=joint?pref.rank(Array.from(byId.keys(),id=>({id,paperId:id}))):average(byId,kept,skipped,axis);
+    for(const entry of order){
+      const {id}=entry;
+      const row=byId.get(id),paper=pref.paper(row);
       if(taken.has(paper))continue;
       const common=words(row.topics,row.category);
       const relevant=matches(words(common,row.title,row.caption,row.chart,row.layout,projection(row)),context);
@@ -149,23 +264,22 @@
       const topic=relevant.length?42+14*relevant.length/context.length+
         (headline.length?Math.min(16,10+3*headline.length):0):0;
       const explicit=liked.length?20+10*liked.length/want.length:0;
-      const penalty=penalties.get(row.id);
+      const hit=joint?predict(row):entry;
       // Catalogue curation is a small tie-breaker, independent of past author feedback.
       const curated=sameRole&&target==='实验'&&row.featured===true;
       const score=topic+(sameRole?17+confidence:0)+(body?6:0)+(curated?4:0)+explicit-(avoided.length?65:0)+
-        hit.score*.24+(penalty?.score||0)*.06;
+        hit.score;
       const reasons=[];
       if(relevant.length)reasons.push('主题匹配「'+(headline[0]||relevant[0]).label+'」');
       if(sameRole)reasons.push(body?'正文实验':'用途相符');
       if(liked.length)reasons.push('偏好「'+liked[0].label+'」');
       if(curated)reasons.push('图库精选');
       if(avoided.length)reasons.push('降低「'+avoided[0].label+'」的优先级');
-      if(hit.score)reasons.push(...hit.reasons);
-      if(penalty?.score)reasons.push(...penalty.reasons);
+      reasons.push(...hit.reasons);
       if(!reasons.length)reasons.push('补充候选');
       const tags=facets(row,axis),attrs=attributes(tags);
       candidates.push({id:row.id,paper,score,reasons,tags,topic,sameRole,
-        avoid:avoided.length>0,key:mode(attrs),probe:contrast(reference,attrs)});
+        avoid:avoided.length>0,conflict:hit.conflict,key:mode(attrs),probe:contrast(reference,attrs)});
     }
 
     // A direct query can fall back across roles if there are too few distinct primary papers.
@@ -197,6 +311,9 @@
         if(canExplore(item)){
           if(explore){
             const novel=item.tags.filter(tag=>!known.has(tag)).length;
+            if(!widen&&turns.length&&item.conflict){
+              extra=12;why='保留和跳过记录有分歧，探索相近样式';
+            }
             if(novel){
               extra=(widen?55:38)*novel/item.tags.length;
               why=widen?'连续跳过，扩大探索范围':'探索未看过的样式';
@@ -206,8 +323,8 @@
               }
             }
           }else if(minViews<maxViews&&modes.has(item.key)&&(exposure.get(item.key)||0)===minViews){
-            // On rotation slots outweigh the full positive similarity span (24 pts).
-            extra=26;
+            // On rotation slots outweigh the full similarity span (at most 30 pts).
+            extra=joint?31:26;
             why='尝试另一种已选组合';
           }
         }
@@ -222,6 +339,6 @@
     }
     return result;
   }
-  globalThis.AtlasRecommend={rank,projection,primaryRole,experimentCandidate};
+  globalThis.AtlasRecommend={rank,oklab,projection,primaryRole,experimentCandidate};
   if(typeof module!=='undefined')module.exports=globalThis.AtlasRecommend;
 })();

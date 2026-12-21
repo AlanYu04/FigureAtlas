@@ -38,8 +38,9 @@
     current=next;
     ready=false;
     const {phase,axis,index,total,title,reason,image,colors,canMore,canUndo,kept}=next;
-    const ref=phase==='references',palette=ref&&axis==='colors',draft=phase==='drafts';
-    const label=ref?(palette?'配色':axis==='style'?'画风':'构图'):'这张';
+    const names={style:'画风',colors:'配色',layout:'构图',palette:'色板',icons:'图标',font:'字体'};
+    const ref=phase==='references',palette=ref&&['colors','palette'].includes(axis),draft=phase==='drafts';
+    const label=ref?names[axis]:'这张';
     const headings={
       saved:'偏好已保存',references:'这张只看'+label,drafts:'挑一张草稿',chosen:'已选定',idle:'等待助手发来候选',exhausted:'这批看完了'
     };
@@ -86,7 +87,6 @@
     $('blank').hidden=visible;
     $('blank').textContent=voting()?'这张图暂时无法显示。':phase==='idle'?'收到候选后会自动更新。':phase==='exhausted'?'可以回到对话继续调整。':'图稿已导出。';
     if(phase==='saved'){
-      const names={style:'画风',colors:'配色',layout:'构图'};
       $('blank').textContent='已看 '+total+' 张，留下 '+kept+' 张';
       $('caption').hidden=false;
       $('title').textContent=Object.entries(next.counts).map(([key,n])=>names[key]+' '+n).join('　·　');

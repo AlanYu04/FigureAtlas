@@ -41,7 +41,7 @@
     const close=element('button','取消'),auto=element('button','自动匹配');
     close.onclick=()=>dialog.close();
     function choose(id){dialog.close();onSelect(id);}
-    auto.onclick=()=>choose(null);
+    auto.onclick=()=>choose(undefined);
     header.append(heading,close);
     const controls=element('div'),input=element('input');
     controls.className='bar';

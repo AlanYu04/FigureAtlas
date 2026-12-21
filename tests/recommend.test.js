@@ -239,3 +239,82 @@ test('reclassified first figures inform the selected axis without entering the e
   assert.deepEqual(ids(rank(rows,{...opts,seen:['lead']})).sort(),['far','near']);
   assert.deepEqual(rank(rows,{...opts,votes:[{...keep('lead'),axis:'layout'}]}),rank(rows,opts));
 });
+
+test('joint tastes prefer two recurring combinations over a blend of unrelated liked attributes',()=>{
+  const a={layout:'循环',colors:'#1133dd',tone:'冷色',font:'Georgia'};
+  const b={layout:'双栏',colors:'#e83c1a',tone:'暖色',font:'Arial'};
+  const history=[a,b,a,b,a,b].map((r,i)=>({...r,id:'h'+i}));
+  const pool=[...history,{...a,id:'left'},{...b,id:'right'},
+    {...a,id:'mixed',layout:b.layout,font:b.font}];
+  const options={votes:history.map(x=>keep(x.id)),recent:[],limit:1,strategy:'neighbors'};
+  const score=r=>rank([...history,r],options)[0].score;
+  assert.ok(score(pool[6])>score(pool[8]));
+  assert.ok(score(pool[7])>score(pool[8]));
+  assert.deepEqual(rank(pool,options),rank(pool.slice().reverse(),options));
+  assert.match(rank(pool,options)[0].reasons.join(' '),/组合/);
+});
+
+test('layout similarity ignores chroma and automatic, partial or cross-purpose votes',()=>{
+  const grid=x=>[...Array(16).fill(.14),...Array(16).fill(x)];
+  const rows=sample.map((r,i)=>({...r,visual:grid(i/4)}));
+  const opts={role:'方法',axis:'layout',votes:[keep('a'),skip('b')]};
+  const original=rank(rows,opts);
+  assert.deepEqual(original,rank(rows.map(x=>({...x,visual:grid(.6)})),opts));
+  for(const extra of [{auto:true},{parts:['配色']},{scope:'use once'},{role:'实验'}]){
+    assert.deepEqual(original,rank(rows,{...opts,votes:[...opts.votes,{...keep('c'),...extra}]}));
+  }
+});
+
+test('uncertainty probes require real competing decisions and do not promote another subject',()=>{
+  const rows=[
+    {id:'liked',layout:'矩阵',title:'Agent 1'}, {id:'skipped',layout:'矩阵',title:'Agent 2'},
+    {id:'sure',layout:'对照',title:'Agent 3'}, {id:'known',layout:'对照',title:'Agent 4'},
+    {id:'both',layout:'矩阵',title:'Agent 5'}, {id:'other',layout:'矩阵',title:'Sailing'}
+  ];
+  const votes=[keep('liked'),skip('skipped'),keep('sure')];
+  const opts={axis:'layout',keywords:['agent'],limit:1,votes,strategy:'neighbors'};
+  const [probe]=rank(rows,opts);
+  assert.equal(probe.id,'both');
+  assert.match(probe.reasons[0],/分歧/);
+  assert.equal(probe.explore,true);
+  assert.equal(rank(rows,{...opts,recent:[]})[0].id,'known');
+  assert.doesNotMatch(JSON.stringify(rank(rows,{...opts,votes:votes.slice(1)})),/分歧/);
+});
+
+test('automatic strategy waits for both kinds of evidence and supports a baseline',()=>{
+  const rows=Array.from({length:12},(_,i)=>({id:'p'+i,layout:i%2?'循环':'折返',colors:i%3?'#00aabb':'#ffeebb'}));
+  const votes=[keep('p0'),keep('p1'),keep('p2'),skip('p3'),skip('p4'),skip('p5')];
+  const run=(n,strategy)=>rank(rows,{strategy,votes:votes.slice(0,n)});
+  assert.deepEqual(run(5),run(5,'average'));
+  assert.deepEqual(run(6),run(6,'neighbors'));
+  assert.notDeepEqual(run(6),run(6,'average'));
+  assert.throws(()=>run(6,'invalid'),/strategy/);
+});
+
+test('replay keeps each held paper out of training, excludes partial votes and checks coverage',()=>{
+  const {replay}=require('../tools/replay-ranker');
+  const rows=Array.from({length:60},(_,i)=>({id:'row-'+i,paperId:i>>1,title:'private title '+(i>>1),
+    role:i%2?'动机':'方法',layout:i%3?'折返':'循环'}));
+  const votes=rows.map(({id,title},i)=>({id,title,decision:i%4<2?'keep':'skip',role:'方法',auto:false}));
+  votes[0].auto=true;
+  votes[2].scope='partial';
+  votes[4].axis='colors';
+  votes[6].parts=['layout'];
+  votes[8].title='different';
+  const seen=new Set();
+  const result=replay(rows,votes,(pool,opts)=>{
+    const training=new Set(opts.votes.map(x=>x.id));
+    const sources=new Set(pool.filter(x=>training.has(x.id)).map(x=>x.paperId));
+    for(const x of pool.filter(x=>!training.has(x.id))){
+      assert.equal(sources.has(x.paperId),false);
+      assert.equal(seen.has(x.paperId),false);
+      seen.add(x.paperId);
+    }
+    return rank(pool,opts);
+  });
+  assert.equal(seen.size,25);
+  assert.equal(result.find(x=>x.role==='方法').slots,15);
+  assert.equal(result.find(x=>x.role==='动机').skipped,'insufficient support');
+  assert.doesNotMatch(JSON.stringify(result),/private title|row-/);
+  assert.throws(()=>replay(rows,votes,()=>[]),/coverage/);
+});

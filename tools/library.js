@@ -128,4 +128,8 @@ function load(file,previewDir){
   }
   return {rows,image};
 }
-module.exports={load};
+function palettes(file){
+  if(file===undefined)return undefined;
+  return JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(read(file,2*MiB)));
+}
+module.exports={load,palettes};

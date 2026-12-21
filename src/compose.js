@@ -68,6 +68,7 @@
        steps.some(step=>!valid(step?.label,34)||(step.detail!==undefined&&!valid(step.detail,24))))throw Error('需要标题与 3 至 5 个步骤，请检查文字长度');
     if(!['flow','arc','fold'].includes(layout))throw Error('未知构图');
     if(story.parallel===true)return globalThis.AtlasParallel.draw(story,style,layout);
+    const paper=style.scheme?.background??'#FFFFFF';
     const colors=Array.isArray(style.colors)?style.colors.filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)):[];
     if(!colors.length)colors.push(...fallback);
     const arc=layout==='arc',fold=layout==='fold';
@@ -87,7 +88,7 @@
     scene.font=style.font||'Georgia';
     rect('Paper',0,0,W,H,paper);
     const palette=style.palette??starter;
-    const dark=palette==='field'?'#182E32':palette==='press'?'#362631':palette==='studio'?'#202B44':mix(ink,colors[0],.24);
+    const dark=style.scheme?.text??(palette==='field'?'#182E32':palette==='press'?'#362631':palette==='studio'?'#202B44':mix(ink,colors[0],.24));
     const titleY=rows?.titleY??H*(arc ? .856:.142);
     if(style.title!=='hide')text('Title',title,center?85:77,titleY-size*.61,center?1430:1290,size,dark,true,center?'center':'left');
 

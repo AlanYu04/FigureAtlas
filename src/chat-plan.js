@@ -89,10 +89,11 @@
       const same=previous.filter(s=>s.label===label);
       const kept=same.length===1&&input.steps.filter(s=>typeof s?.label==='string'&&s.label.trim()===label).length===1
         ?same[0].icon:undefined;
-      const icon=(remote?kept:item.icon)||globalThis.AtlasStarterIcons.match(label)||Pilot.match(label);
+      const requested=remote?kept:item.icon;
+      const icon=requested===null?null:requested||Pilot.suggestIcon(label,true);
       if(icon&&!globalThis.AtlasStarterIcons.has(icon)&&!globalThis.AtlasVectors.get(icon)?.nativeReady)
         throw Error('请使用本地图标。');
-      steps.push({label,...(detail?{detail}:{}),...(icon?{icon}:{})});
+      steps.push({label,...(detail?{detail}:{}),...(icon!==undefined?{icon}:{})});
     }
     if(steps.length<(input.parallel?4:3))throw Error(hint);
     return {title:clean(input.title,60),parallel:input.parallel,steps};

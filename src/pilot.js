@@ -25,13 +25,39 @@
   const rules=Object.entries(words).map(([id,p])=>[id.startsWith('lucide-')?id:'fluent-'+id,
     new RegExp(p.replace(/^([^a-z]+)\|([a-z].*)$/, '$1|\\b(?:$2)\\b'),'i')]);
   // The known patterns above use only parenthesized alternatives for a handful of English plurals.
+  const specific=[
+    ['lucide-flame',/不冻结|未冻结|不再冻结|\b(?:not frozen|unfrozen)\b/i],
+    ['lucide-snowflake',/不可训练|不训练|冻结|\b(?:non[- ]?trainable|not trainable|frozen|freeze)\b/i],
+    ['lucide-flame',/可训练|解冻|\b(?:unfreeze|trainable|train(?:ing)? (?:a |the )?model|fine[- ]?tun(?:e|ing))\b/i],
+    ['research-agent-team',/多智能体|multi[- ]?agents?\b/i],
+    ['research-agent-memory',/智能体记忆|agent memory/i],
+    ['research-critic',/评审智能体|critic agent/i],
+    ['research-tool-call',/工具调用|tool call/i],
+    ['research-reward',/奖励模型|reward model/i],
+    ['research-preference-pair',/偏好对比|偏好学习|\b(?:dpo|rlhf)\b/i],
+    ['research-retrieval',/检索增强|\brag\b/i],
+    ['research-lora',/低秩适配|\blora\b/i],
+    ['research-gripper',/夹爪|gripper/i]
+  ];
+  function special(label){
+    return specific.find(([id,re])=>re.test(label)&&V.get(id)?.nativeReady)?.[0];
+  }
   function match(label){
+    const specialized=special(label);
+    if(specialized)return specialized;
     const direct=rules.find(([id,re])=>re.test(label)&&V.get(id)?.nativeReady);
     if(direct)return direct[0];
-    const tokens=label.toLowerCase().match(/[a-z]{3,}/g)||[];
-    const possible=V.items.filter(v=>v.nativeReady&&((v.name.length>=2&&label.includes(v.name))||
-      tokens.includes(v.id.replace(/^[^-]+-/,''))));
+    const tokens=' '+label.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';
+    const possible=V.items.filter(v=>{
+      if(!v.nativeReady)return false;
+      if(/[\u3400-\u9fff]/u.test(v.name)&&v.name.length>=2&&label.includes(v.name))return true;
+      const slug=v.id.slice(v.id.indexOf('-')+1).replaceAll('-',' ');
+      return slug.length>=3&&tokens.includes(' '+slug+' ');
+    });
     return possible.sort((a,b)=>b.name.length-a.name.length)[0]?.id;
+  }
+  function suggestIcon(label,starter){
+    return special(label)||(starter&&globalThis.AtlasStarterIcons?.match(label))||match(label);
   }
   function parse(brief,role){
     const heading=/^([^:：\n]{1,60})[:：]\s*(.+)$/s.exec(brief);
@@ -50,7 +76,7 @@
       if(!check(label,34))throw Error('每一步需要 1–34 个字符，请简写长句。');
       if(s?.icon!=null&&!V.get(s.icon)?.nativeReady&&!globalThis.AtlasStarterIcons?.has(s.icon))throw Error('请选择支持原生图层的图标 ID');
       if(s?.detail!==undefined&&!check(s.detail,24))throw Error('步骤说明需要 1–24 个字符');
-      return {label:label.trim(),...(s?.icon?{icon:s.icon}:{}),...(s?.detail?{detail:s.detail.trim()}:{})};
+      return {label:label.trim(),...(s?.icon!==undefined?{icon:s.icon}:{}),...(s?.detail?{detail:s.detail.trim()}:{})};
     });
     return {title:raw.title.trim(),steps};
   }
@@ -72,6 +98,20 @@
     ];
     const index=a.issues===b.issues?(readability[0]<12&&legible===1?1:0):+(b.issues<a.issues);
     return {index,reviews};
+  }
+  function scheme(raw){
+    const hex=c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c);
+    const {background,text,accent,series}=raw||{};
+    if(!hex(background)||!hex(text)||!Array.isArray(series)||series.length<2||series.length>8||
+      !series.every(hex)||accent!==series[0]||new Set(series.map(s=>s.toLowerCase())).size!==series.length)
+      throw Error('请检查背景、文字和色板，强调色应为首色');
+    const luminance=c=>[1,3,5].reduce((sum,i,j)=>{
+      const v=parseInt(c.slice(i,i+2),16)/255;
+      return sum+[.2126,.7152,.0722][j]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    },.05);
+    const ratio=luminance(background)/luminance(text);
+    if(Math.max(ratio,1/ratio)<4.5)throw Error('色板文字与背景对比度不足');
+    return {background,text,accent,series:[...series]};
   }
   async function run(request,agents){
     const {role='方法',brief='',required=[],preference,reference,memory}=request;
@@ -106,10 +146,15 @@
         throw Error('强调色需要 1–8 个十六进制色值');
       style.colors=[...request.accents];
     }
+    if(request.scheme!==undefined){
+      style.scheme=scheme(request.scheme);
+      style.colors=style.scheme.series.slice();
+    }
     const sources=[];
     story.steps.forEach((s,i)=>{
       const known=style.icons[i];
-      const suggested=(style.starter&&globalThis.AtlasStarterIcons?.match(s.label))||match(s.label);
+      if(s.icon===null){sources.push('无图标');return;}
+      const suggested=suggestIcon(s.label,style.starter);
       sources.push(supplied&&s.icon?'指定':known?'记忆':s.icon?'模型':suggested?'匹配':'抽象');
       const icon=(supplied&&s.icon)||known||s.icon||suggested;
       if(icon)s.icon=icon;
@@ -125,7 +170,7 @@
     return {version:1,role,story,style,sources,mode:agents?'models':'offline',approval:'pending',
       candidates,index,reviews:vote.reviews};
   }
-  const api={run,roles,names,branchNames,parse,match};
+  const api={run,scheme,suggestIcon,roles,names,branchNames,parse,match};
   globalThis.AtlasPilot=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

@@ -44,6 +44,21 @@ node tools/agent.js status "$URL"
 node tools/agent.js tags
 ```
 
+### 只查素材与推荐
+
+助手可在已有服务上调用 `suggest`。它读取同用途选择和本次主题，返回构图参考、色板、字体、逐步图标候选及理由。每项最多三条，最多八个图标主题。没有合适图标时返回空列表。查询不会切换当前卡片、记录选择或生成草稿。结果只供参考，作者没有选中的素材不能作为作者认可的证据。
+
+```sh
+echo '{"role":"方法","keywords":["多智能体","检索"],"labels":["智能体记忆","工具调用","冻结","可训练"]}' | node tools/agent.js suggest "$URL"
+```
+
+不配置外部色板时可选三套预设。用[私有库生成色板](PALETTES.md)后，可在启动时显式传入目录。给已有会话换色板前先结束当前筛选，保留旧目录以便复原。下方预览命令会输出一个可离线查阅的 HTML，不连接服务，不写投票。
+
+```sh
+node tools/material-index.js .private/palettes/palettes.json .private/materials.html
+FIGUREATLAS_PALETTES=.private/palettes/palettes.json node tools/agent.js start .private/my-studio 0 .private/catalog.json .private/previews .private/manual.csv
+```
+
 ### 单独学偏好或自定义画风
 
 按论文标题、图注和方法提取检索词。不需要文章也能启动 `learn`。下例给方法图预留 50 次判断，三个维度轮换，每次一张。只想选颜色时用 `"axes":["colors"]`。可用用途有方法、动机、宣传首图和实验。
@@ -53,6 +68,23 @@ echo '{"role":"方法","keywords":["多智能体"],"axes":["style","colors","lay
 ```
 
 `style` 看整体画风，可影响字体、配色和构图。单独选 `colors` 或 `layout` 只更新对应方面。`count` 是整轮目标，默认 50，范围 1–100。图库只有 12 个示例时最多看到 12 张。去重或字段缺失可能使实际数量更少。左选右跳，按 Z 撤销，点击「结束筛选」可提前停止。
+
+可从以下六项中任选一项或多项。未传 `axes` 时保留原来的整图、配色、构图三项。想让作者单独比较色板、字体或图标时，选择相应的素材维度。图标检索用短词，先把论文术语拆成「冻结」「智能体」「工具调用」等具体形象。只有三个字体样张，所需字体须在查看设备上可用。
+
+| 作者想选什么 | `axes` 项 | 一次看到的内容 |
+| --- | --- | --- |
+| 整体画风 | `style` | 一张完整参考图 |
+| 构图 | `layout` | 同用途论文的构图示例 |
+| 论文原色 | `colors` | 原图及其提取的色值 |
+| 成套配色 | `palette` | 背景、文字与分组色示意，柱高只作示例 |
+| 图标 | `icons` | 一枚支持原生图层的矢量素材 |
+| 字体 | `font` | 同一组字母、数字与短句 |
+
+```sh
+echo '{"role":"方法","keywords":["多智能体","工具调用","冻结"],"axes":["layout","palette","icons","font"],"count":20}' | node tools/agent.js learn "$URL"
+```
+
+作者明确指定色板时，可在 `task.paletteId` 填入 `suggest` 返回的 ID。它与 `task.accents`、`task.mix.palette` 分开使用。针对步骤指定 `steps[i].icon` 会锁定该图标。已导出的 `task.json` 包含背景、文字和系列色，可在原会话以外重新打开。
 
 筛选中作者想改检索词，用 `tune`。下例只影响本轮主题。作者明确想长期延续的偏好才写入 `prefer` 或 `avoid`，每个词至多 48 字。`learn` 不接受图稿参数 `mix`。
 

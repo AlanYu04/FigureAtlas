@@ -22,9 +22,11 @@
   }
   function taskFor(state,layout){
     const {role,starter,title,parallel,mix,steps}=state;
-    return {role,starter,title:title.trim()||role,parallel,mix:{...mix,layout:layout||mix.layout},
+    const colors=state.scheme?{scheme:globalThis.AtlasPilot.scheme(state.scheme)}:
+      state.accents?{accents:[...state.accents]}:{};
+    return {...colors,role,starter,title:title.trim()||role,parallel,mix:{...mix,layout:layout||mix.layout},
       steps:steps.map(({label,detail,icon})=>({label:label.trim(),
-        ...(detail?.trim()?{detail:detail.trim()}:{}),...(icon?{icon}:{})}))};
+        ...(detail?.trim()?{detail:detail.trim()}:{}),...(icon!==undefined?{icon}:{})}))};
   }
   async function readTask(task){
     // Only the drawing fields exported here enter the editor. Never restore a profile or run a model.
@@ -33,6 +35,8 @@
         !Array.isArray(steps)||typeof parallel!=='boolean')throw Error('请选择自由组合导出的任务文件。');
     const settings={...defaults(starter,role),...globalThis.AtlasStarter.validateMix(mix)};
     const request={role,starter,title,parallel,mix:settings,steps};
+    if(task.scheme!==undefined)request.scheme=globalThis.AtlasPilot.scheme(task.scheme);
+    else if(task.accents!==undefined)request.accents=task.accents;
     const {story}=await globalThis.AtlasPilot.run(request);
     return {...request,steps:story.steps.map(({label,detail},i)=>({label,detail,icon:steps[i].icon}))};
   }
@@ -115,6 +119,7 @@
         $('check').textContent='请补充图中内容';
       }
     }
+    function clearColors(){delete state.scheme;delete state.accents;}
     function sync(){
       feedbackPreview();
       for(const k of ['layout','palette','icons'])press(k,state.mix[k]);
@@ -123,7 +128,7 @@
       $('visible').checked=state.mix.title==='show';
       $('font').value=state.mix.font;
       $('density').value=state.mix.density;
-      $('color-name').textContent=themes[state.mix.palette];
+      $('color-name').textContent=state.scheme||state.accents?'自定义配色':themes[state.mix.palette];
       $('saved').hidden=!stored();
       $('help').textContent=state.parallel?'首尾衔接，中间各项并行。点图标更换。':'按步骤顺序绘制。点图标更换。';
       $('add').disabled=state.steps.length>=5;
@@ -179,7 +184,7 @@
     function option(k,id,label){
       const b=document.createElement('button');
       b.value=id;b.setAttribute('aria-label',label);b.title=label;
-      b.onclick=()=>{state.mix[k]=id;sync();};
+      b.onclick=()=>{if(k==='palette')clearColors();state.mix[k]=id;sync();};
       $(k).append(b);
       return b;
     }
@@ -205,23 +210,25 @@
     };
     $('restore').onclick=()=>{
       previous=null;$('undo').hidden=true;
-      state.mix=defaults(state.starter,state.role);status('已恢复'+preset(state.starter).name+'，保留图中内容。');sync();
+      clearColors();state.mix=defaults(state.starter,state.role);status('已恢复'+preset(state.starter).name+'，保留图中内容。');sync();
     };
     $('pref').onclick=()=>{
       const next=recommend(author.preference(state.role),state.role,state.mix);
       if(!next){status('先在「我的偏好」里为本用途保存并启用参考。');return;}
       previous=null;$('undo').hidden=true;
+      if(next.palette!==state.mix.palette)clearColors();
       state.mix=next;status('已按确认过的参考推荐。图标保持原样。');sync();
     };
     $('pin').onclick=()=>{
       try{
+        if(state.scheme||state.accents){status('请下载任务 JSON 保留自定义配色。');return;}
         localStorage.setItem(storage(),JSON.stringify(validateMix(state.mix)));
         $('saved').hidden=false;status('本机已记住「'+state.role+'」的画风，不保存文字和素材。');
       }catch{status('浏览器未允许保存。可下载任务 JSON。');}
     };
     $('load').onclick=()=>{
       const saved=stored();
-      if(saved){previous=null;$('undo').hidden=true;state.mix={...state.mix,...saved};status('已套用「'+state.role+'」的上次组合。');sync();}
+      if(saved){previous=null;$('undo').hidden=true;clearColors();state.mix={...state.mix,...saved};status('已套用「'+state.role+'」的上次组合。');sync();}
       else status('未找到可用组合。');
     };
     $('clear').onclick=()=>{
@@ -266,13 +273,17 @@
       feedbackPreview();
       if($('apply').disabled)return;
       previous=Object.fromEntries(Object.keys(proposal).map(k=>[k,{from:state.mix[k],to:proposal[k]}]));
+      if(proposal.palette){previous.palette.colors={scheme:state.scheme,accents:state.accents};clearColors();}
       state.mix={...state.mix,...proposal};
       feedback.value='';$('undo').hidden=false;sync();
       status('已预览改动。满意后可点击「记住这套」。');
     };
     $('undo').onclick=()=>{
       for(const [k,{from,to}] of Object.entries(previous)){
-        if(state.mix[k]===to)state.mix[k]=from;
+        if(state.mix[k]===to){
+          state.mix[k]=from;
+          if(k==='palette')Object.assign(state,previous[k].colors);
+        }
       }
       previous=null;$('undo').hidden=true;sync();status('已撤回反馈改动。');
     };
