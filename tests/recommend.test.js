@@ -318,3 +318,36 @@ test('replay keeps each held paper out of training, excludes partial votes and c
   assert.doesNotMatch(JSON.stringify(result),/private title|row-/);
   assert.throws(()=>replay(rows,votes,()=>[]),/coverage/);
 });
+
+test('topic coverage comes before novelty and title bonuses, with one vote per alias group',()=>{
+  const rows=[
+    {id:'one',title:'Multi-agent framework',role:'方法',layout:'循环',roleConfidenceBand:'high'},
+    {id:'both',title:'System',caption:'Multi-agent planning',role:'方法',layout:'并行分支',roleConfidenceBand:'low'},
+    {id:'none',title:'Other',role:'方法',layout:'矩阵'}
+  ];
+  const opts={role:'方法',keywords:['多智能体','multi-agent','规划'],prefer:['循环'],recent:[skip('a'),skip('b'),skip('c')]};
+  const results=rank(rows,opts);
+  assert.deepEqual(ids(results),['both','one','none']);
+  assert.deepEqual(results.map(r=>r.keywordMatch),[
+    {matched:['多智能体','规划'],missing:[]},
+    {matched:['多智能体'],missing:['规划']},
+    {matched:[],missing:['多智能体','规划']}
+  ]);
+  assert.equal(rank(rows,{...opts,avoid:['并行分支']})[0].id,'one');
+  assert.deepEqual(rank(rows.slice().reverse(),opts),results);
+  assert.equal(rank(rows,{keywords:[]})[0].keywordMatch,undefined);
+});
+
+test('keyword matching keeps experimental chart aliases together and never combines fields into a phrase',()=>{
+  const rows=[
+    {id:'a',title:'Tool',caption:'Calling the baseline',role:'实验',number:4},
+    {id:'b',title:'Analysis',caption:'Tool calling',role:'实验',chart:'柱状图',number:3},
+    {id:'c',title:'Tool calling with bar charts',role:'实验',number:1}
+  ];
+  const {tag}=require('../src/vocabulary');
+  assert.ok(tag({title:'Agent tool calls'}).topics.includes('工具调用'));
+  const results=rank(rows.map(tag),{role:'实验',keywords:['工具调用','bar chart','柱状图']});
+  assert.deepEqual(ids(results),['b','a']);
+  assert.deepEqual(results[0].keywordMatch.matched,['工具调用','bar chart']);
+  assert.deepEqual(results[1].keywordMatch.matched,[]);
+});

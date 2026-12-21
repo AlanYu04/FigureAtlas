@@ -1,7 +1,7 @@
 'use strict';
 // The calling agent owns the conversation. The session receives only a drawing plan and short tags.
 const Pilot=require('./pilot'),Mix=require('./board-mix'),Plan=require('./chat-plan');
-const {rank,projection,primaryRole,experimentCandidate}=require('./recommend'),{tag,facets}=require('./vocabulary');
+const {rank,refreshKeywords,projection,primaryRole,experimentCandidate}=require('./recommend'),{tag,facets}=require('./vocabulary');
 const Starter=globalThis.AtlasStarter;
 const {catalogue,isAsset,identity,axes:assetAxes}=require('./materials');
 const allAxes=['style','colors','layout',...assetAxes];
@@ -289,12 +289,20 @@ function session(library,history=[],palettes){
   function profileWithoutJob(state,role){
     return profile({...state,job:null},role);
   }
+  // Keep the reference ID when undo revisits a card after a query change.
+  // This also lets older sessions explain a card without rewriting their votes.
+  function explainCard(card,j){
+    return isAsset(card.axis)?card:refreshKeywords(card,byId.get(card.id),j.keywords);
+  }
   function tune(state,data){
     const j=state.job;
     check(j?.phase==='references','请在选参考时调整关键词');
     const role=j.task.role;
     state.profiles[role]=merge(state.profiles[role],words(data.prefer),words(data.avoid));
-    if(data.keywords)j.keywords=words(data.keywords);
+    if(data.keywords){
+      j.keywords=words(data.keywords);
+      for(const prior of j.nav)if(prior.phase==='references')prior.card=explainCard(prior.card,j);
+    }
     if(data.mix){check(!j.learn,'偏好采集不设置画稿参数');Object.assign(j.task.mix,Starter.validateMix(data.mix));}
     if(!j.learn)draw(structuredClone(state));
     recommend(state);
@@ -377,7 +385,8 @@ function session(library,history=[],palettes){
   function view(state,draft){
     const j=state.job,revision=state.revision;
     if(!j)return {phase:'idle',revision};
-    const refs=j.phase==='references',card=j.card,total=refs?capacity(state):0;
+    const refs=j.phase==='references',total=refs?capacity(state):0;
+    const card=refs&&j.keywords?.length&&!j.card.keywordMatch?explainCard(j.card,j):j.card;
     const common={revision,phase:j.phase,learn:!!j.learn,kept:j.votes.filter(v=>v.choice==='keep').length,
       canUndo:!!j.nav.length,
       canMore:refs?j.count<total:j.phase==='saved'?canContinue(state):j.phase!=='chosen'&&j.limit<j.tasks.length};
@@ -396,8 +405,8 @@ function session(library,history=[],palettes){
       let image;
       try{image=library.image(card.id);}catch{image=null;} // Advance without inventing a vote.
       return {...common,title:heading+(number?' · Fig. '+number:''),axis:card.axis,
-        image,colors:colors?.split(' ').filter(Boolean)||[],
-        reason:[purpose,note,chapter,...reasons.slice(0,2)].filter(Boolean).join(' · '),
+        image,colors:colors?.split(' ').filter(Boolean)||[],...(card.keywordMatch?{keywordMatch:card.keywordMatch}:{}),
+        reason:[purpose,note,chapter,...reasons.slice(0,card.keywordMatch?3:2)].filter(Boolean).join(' · '),
         index:j.votes.length+1,total:Math.min(total,j.count)};
     }
     return {...common,title:j.task.title,index:j.index+1,total:j.limit,
@@ -422,9 +431,9 @@ function session(library,history=[],palettes){
     const recent=ctx.recent.filter(v=>v.axis==='layout');
     const layouts=rank(pools.layout,{role,axis:'layout',primaryOnly:true,keywords,limit:3,
       prefer:p.prefer,avoid:p.avoid,recent,votes:[...past,...p.votes.filter(v=>v.axis==='layout')],
-      seen:ctx.recent.filter(v=>!isAsset(v.axis)).map(v=>v.id)}).map(({id,reasons})=>{
+      seen:ctx.recent.filter(v=>!isAsset(v.axis)).map(v=>v.id)}).map(({id,reasons,keywordMatch})=>{
         const r=byId.get(id);
-        return {id,reasons,layout:r.layoutHint||r.layout,geometry:globalThis.AtlasMemory.layoutHint(r)};
+        return {id,reasons,...(keywordMatch?{keywordMatch}:{}),layout:r.layoutHint||r.layout,geometry:globalThis.AtlasMemory.layoutHint(r)};
       });
     return {revision:state.revision,role,layout:mix.layout,layouts,iconStyle:mix.icons,activeScheme:assets.allowedScheme(p.scheme,p)?p.scheme:undefined,
       palettes:find('palette'),fonts:find('font'),icons:labels.map(label=>({label,options:find('icons',[label])}))};

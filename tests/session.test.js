@@ -344,3 +344,66 @@ test('retune replaces an unswiped card after reclassification and preserves prio
   before.job.card=s.job.card;
   a.deepEqual(s,before);
 });
+
+test('the assistant and the picker distinguish partial and exhausted keyword matches from browsing',()=>{
+  const rows=[
+    {id:'a',role:'方法',title:'Agent memory',layout:'循环'},
+    {id:'b',role:'方法',title:'Agent review',layout:'分阶段'},
+    {id:'c',role:'方法',title:'Other',layout:'层级'}
+  ];
+  const app=session({rows,image:()=>null}),s=empty();
+  const options={role:'方法',keywords:['智能体','记忆']};
+  const rec=app.suggest(s,options);
+  a.deepEqual(rec.layouts.map(r=>r.keywordMatch.matched.length),[2,1,0]);
+  a.deepEqual(rec.layouts[1].keywordMatch.missing,['记忆']);
+  a.deepEqual(s,empty());
+  app.learn(s,{...options,axes:['layout'],count:3});
+  a.match(app.view(s).reason,/智能体.*记忆/);
+  app.act(s,'skip');
+  a.match(app.view(s).reason,/命中 1\/2/);
+  app.act(s,'skip');
+  a.match(app.view(s).reason,/关键词未命中/);
+  a.deepEqual(app.view(s).keywordMatch.matched,[]);
+  const none=app.suggest(empty(),{role:'方法',keywords:['no-such-thing']});
+  a.ok(none.layouts.every(r=>r.keywordMatch.matched.length===0));
+  a.ok(app.suggest(empty(),{role:'方法'}).layouts.every(r=>!r.keywordMatch));
+});
+
+test('retuning and undo keep the original reference but explain the current keywords',()=>{
+  const rows=[{id:'yes',role:'方法',title:'Agent memory',layout:'循环'},
+    {id:'other',role:'方法',title:'Survey of tool users',layout:'分阶段'}];
+  const app=session({rows,image:()=>null}),s=empty();
+  const query={role:'方法',keywords:['tool calling']};
+  a.ok(app.suggest(s,query).layouts.every(v=>!v.keywordMatch.matched.length));
+  app.learn(s,{role:'方法',keywords:['智能体','记忆'],prefer:['循环'],axes:['layout'],count:2});
+  const old=app.view(s);
+  app.act(s,'keep');
+  app.tune(s,{keywords:query.keywords});
+  app.act(s,'undo');
+  const card=app.view(s);
+  a.equal(card.title,old.title);
+  a.match(card.reason,/偏好「循环」/);
+  a.match(card.reason,/关键词未命中/);
+  a.deepEqual(card.keywordMatch,{matched:[],missing:['tool calling']});
+  app.act(s,'skip');
+  app.tune(s,{keywords:[]});
+  app.act(s,'undo');
+  a.equal(app.view(s).keywordMatch,undefined);
+  a.doesNotMatch(app.view(s).reason,/关键词未命中/);
+});
+
+test('exploring previously seen examples cannot hide a missed query',()=>{
+  const app=session({rows:[
+    {id:'a',role:'方法',title:'A',layout:'循环'},
+    {id:'b',role:'方法',title:'B',layout:'分阶段'}
+  ],image:()=>null}),s=empty();
+  const data={role:'方法',axes:['layout'],keywords:['no-such-topic'],count:2};
+  app.learn(s,data);
+  app.act(s,'skip');app.act(s,'skip');
+  app.learn(s,data);
+  app.act(s,'skip');
+  const {reason}=app.view(s);
+  a.match(reason,/重看/);
+  a.match(reason,/探索/);
+  a.match(reason,/关键词未命中/);
+});

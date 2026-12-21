@@ -11,6 +11,12 @@
   for(const group of [
     ['智能体','agent','agents','agentic'],['多智能体','multi-agent','multi-agents','multiagent','multi agent systems'],
     ['强化学习','reinforcement learning','rl'],['检索','retrieval','retrieve'],['检索增强','rag','retrieval augmented'],
+    ['工具调用','tool calling','tool call','tool calls','tool use'],['机器人','robot','robots','robotics'],
+    ['语言模型','llm','llms','language model','language models'],['扩散','diffusion'],
+    ['柱状图','条形图','bar chart','bar charts','bar plot','bar plots'],
+    ['折线图','line plot','line plots','line chart','line charts'],
+    ['散点图','scatter plot','scatter plots','scatterplot'],['雷达图','radar chart','radar plot'],
+    ['热力图','热图','heatmap','heatmaps','heat map'],['环形图','donut chart','doughnut chart'],
     ['记忆','memory'],['规划','planning','planner'],['推理','reasoning'],['多模态','multimodal','multi-modal'],
     ['方法','method','framework','architecture','架构'],['动机','motivation'],['宣传首图','teaser','宣传'],['实验','experiment','experiments','results','定性实验','定量实验'],
     ['并行','parallel','并行分支'],['循环','loop','cycle'],['分阶段','pipeline','stages'],['层级','hierarchy'],
@@ -39,6 +45,34 @@
   // relevant figures, so postpone paper-level de-duplication until all signals are combined.
   // A projected panel arrangement is a search cue only. Never add edges to a drawing.
   const projection=row=>row.layoutHint&&!['未知','待核','待标注','未识别','?'].includes(row.layoutHint)?row.layoutHint:'';
+  function topicHits(row,context){
+    if(!context.length)return [];
+    // Avoid joining a title ending in “tool” to a caption starting with “calling”.
+    const fields=[row.topics,row.category,row.title,row.caption,row.chart,row.layout,projection(row)];
+    return matches(fields.flat().filter(Boolean).map(field=>words(field)).join('\n'),context);
+  }
+  function keywordReason({matched,missing}){
+    const summary=matched.slice(0,3).join('、')+(matched.length>3?'…':'');
+    if(!matched.length)return '关键词未命中，补充参考';
+    if(!missing.length)return '主题匹配「'+summary+'」';
+    return '命中 '+matched.length+'/'+(matched.length+missing.length)+' 个关键词「'+summary+'」';
+  }
+  // Annotate an existing card without changing the score or the reasons it was selected.
+  function annotate(card,context,hits){
+    const {keywordMatch:old,...out}=card;
+    const previous=old&&keywordReason(old);
+    const reasons=card.reasons.filter(r=>previous?r!==previous:!r.startsWith('主题匹配「'));
+    if(context.length){
+      out.keywordMatch={matched:hits.map(t=>t.label),missing:context.filter(t=>!hits.includes(t)).map(t=>t.label)};
+      reasons.unshift(keywordReason(out.keywordMatch));
+    }
+    out.reasons=reasons.length?reasons:['补充候选'];
+    return out;
+  }
+  function refreshKeywords(card,row,keywords){
+    const context=terms(keywords);
+    return annotate(card,context,topicHits(row,context));
+  }
   const axes={layout:['layout','layoutHint','visual','chart'],colors:['colors','tone']};
   // Each neighbour is one actual decision. Joint matches keep a cool grid and
   // a warm loop distinct, even when every attribute occurs equally often.
@@ -252,7 +286,7 @@
       const row=byId.get(id),paper=pref.paper(row);
       if(taken.has(paper))continue;
       const common=words(row.topics,row.category);
-      const relevant=matches(words(common,row.title,row.caption,row.chart,row.layout,projection(row)),context);
+      const relevant=topicHits(row,context);
       const sameRole=!!target&&target===primaryRole(row.role);
       const body=sameRole&&target==='实验'&&hasSection(row);
       const confidence=row.roleConfidenceBand==='high'?8:row.roleConfidenceBand==='low'?-12:0;
@@ -270,15 +304,13 @@
       const score=topic+(sameRole?17+confidence:0)+(body?6:0)+(curated?4:0)+explicit-(avoided.length?65:0)+
         hit.score;
       const reasons=[];
-      if(relevant.length)reasons.push('主题匹配「'+(headline[0]||relevant[0]).label+'」');
       if(sameRole)reasons.push(body?'正文实验':'用途相符');
       if(liked.length)reasons.push('偏好「'+liked[0].label+'」');
       if(curated)reasons.push('图库精选');
       if(avoided.length)reasons.push('降低「'+avoided[0].label+'」的优先级');
       reasons.push(...hit.reasons);
-      if(!reasons.length)reasons.push('补充候选');
       const tags=facets(row,axis),attrs=attributes(tags);
-      candidates.push({id:row.id,paper,score,reasons,tags,topic,sameRole,
+      candidates.push({id:row.id,paper,score,reasons,tags,matched:relevant,sameRole,
         avoid:avoided.length>0,conflict:hit.conflict,key:mode(attrs),probe:contrast(reference,attrs)});
     }
 
@@ -293,8 +325,16 @@
       const rotate=modes.size>1&&turn%4===2;
       // A rare layout from another subject should not leapfrog a close topical match.
       const eligible=item=>!taken.has(item.paper)&&(!strict||item.sameRole);
-      const onTopic=candidates.some(item=>eligible(item)&&item.topic);
-      const relevant=item=>eligible(item)&&(!onTopic||item.topic);
+      // Exhaust the best available keyword coverage before exploring looser matches.
+      // An avoided style never displaces an otherwise suitable partial match.
+      let coverage=0,allowedCoverage=0;
+      for(const item of candidates)if(eligible(item)){
+        coverage=Math.max(coverage,item.matched.length);
+        if(!item.avoid)allowedCoverage=Math.max(allowedCoverage,item.matched.length);
+      }
+      const relevant=item=>eligible(item)&&(allowedCoverage
+        ?!item.avoid&&item.matched.length===allowedCoverage
+        :item.matched.length===coverage);
       const onRole=candidates.some(item=>relevant(item)&&item.sameRole);
       const canExplore=item=>!item.avoid&&(!onRole||item.sameRole);
       let minViews=Infinity,maxViews=0;
@@ -334,11 +374,12 @@
       }
       if(!best)break;
       taken.add(best.paper);remember(best.tags);expose(best.key);
-      const reasons=reason?[reason,...best.reasons]:best.reasons;
-      result.push({id:best.id,score:Math.round(points*100)/100,reasons,explore:!!reason});
+      const entry=annotate({id:best.id,score:Math.round(points*100)/100,reasons:best.reasons,explore:!!reason},context,best.matched);
+      if(reason)entry.reasons.unshift(reason);
+      result.push(entry);
     }
     return result;
   }
-  globalThis.AtlasRecommend={rank,oklab,projection,primaryRole,experimentCandidate};
+  globalThis.AtlasRecommend={rank,refreshKeywords,oklab,projection,primaryRole,experimentCandidate};
   if(typeof module!=='undefined')module.exports=globalThis.AtlasRecommend;
 })();
