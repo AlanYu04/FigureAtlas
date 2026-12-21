@@ -110,3 +110,29 @@ test('projection hints pass through JSON metadata separately from layout',t=>{
   assert.equal(row.layoutHint,'上二下一');
   assert.equal(row.layout,'分阶段');
 });
+
+test('a preprint is labeled before selection and retains its provenance after selection',t=>{
+  const {file,previews,write}=temp(t);
+  const raw={id:'pre-2601.00123',title:'Comparison',number:2,year:2026,venue:'arXiv',
+    publicationStatus:'preprint-unconfirmed',captionSource:'machine summary',source:'https://arxiv.org/abs/2601.00123'};
+  write([raw]);
+  fs.writeFileSync(path.join(previews,raw.id+'.png'),png);
+  const lib=load(file,previews);
+  const {session,empty}=require('../src/session');
+  const app=session(lib),state=empty();
+  app.learn(state,{count:1,axes:['style']});
+  const view=app.view(state);
+  assert.match(view.title,/^arXiv 2026 · 预印本（发表状态待核） · Comparison · Fig. 2/);
+  app.act(state,'keep');
+  const [pick]=app.status(state).picks;
+  assert.equal(pick.publicationStatus,raw.publicationStatus);
+  assert.equal(pick.captionSource,'machine summary');
+  assert.equal(pick.source,raw.source);
+  write([{...raw,publicationStatus:undefined}]);
+  const captionOnly=session(load(file,previews)),second=empty();
+  captionOnly.learn(second,{count:1,axes:['style']});
+  captionOnly.act(second,'keep');
+  assert.equal(captionOnly.status(second).picks[0].captionSource,'machine summary');
+  write([{...raw,publicationStatus:'verified by user'}]);
+  assert.throws(()=>load(file,previews),/发表状态/);
+});

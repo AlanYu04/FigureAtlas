@@ -37,6 +37,11 @@ function metadata(item){
   // Allowlist only ranking and provenance fields. Never import votes, notes, ranks or image paths.
   for(const k of ['role','layout','layoutHint','tone','font','chart','also','arxiv','category','venue'])
     if(item[k]!==undefined)row[k]=text(item[k]);
+  if(item.publicationStatus!==undefined){
+    if(!['accepted','preprint-unconfirmed'].includes(item.publicationStatus))throw Error('请检查发表状态');
+    row.publicationStatus=item.publicationStatus;
+  }
+  if(item.captionSource!==undefined)row.captionSource=text(item.captionSource);
   for(const k of ['paperId','number','page','year']){
     if(item[k]!==undefined)row[k]=Number.isSafeInteger(item[k])?String(item[k]):text(item[k]);
   }

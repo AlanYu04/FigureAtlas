@@ -14,6 +14,12 @@ const record = {
   decision: '', parts: [], note: '', scope: '', auto: false,
 };
 
+test('publication status and machine captions survive CSV round trips', () => {
+  const row = {...record, publicationStatus:'preprint-unconfirmed', captionSource:'machine summary'};
+  assert.deepEqual(parse(serialize([row])), [row]);
+  assert.deepEqual(parse('论文题名,发表状态,图注来源\n样例,accepted,pdf')[0].publicationStatus, 'accepted');
+});
+
 test('body experiment attribution survives export without changing the original role', () => {
   const row={...record,section:'5',sectionTitle:'Ablations, Results',role:'定量实验',number:'6',page:'9',collection:'实验'};
   assert.deepEqual(parse(serialize([row])),[row]);

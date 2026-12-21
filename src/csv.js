@@ -5,6 +5,7 @@
     also: '副用途', chart: '图形', colors: '配色', tone: '色调',
     confidence: '置信度', basis: '分类依据', font: '字体', rank: '风格序号', collection: '快筛归类',
     section: '正文节号', sectionTitle: '章节标题',
+    publicationStatus: '发表状态', captionSource: '图注来源',
   };
   const columns = {
     id: '记录ID', title: '论文题名', venue: '会议', year: '会议年份',

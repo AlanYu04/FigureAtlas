@@ -26,6 +26,12 @@ python -m unittest discover -s tests -p 'test_atlas*.py'
 
 从零开始时可以准备空的 `catalog.jsonl` 和仅有表头的 `labels.csv`，再进行补采。只要已有归档，也可以跳过联网步骤。
 
+## 会议论文和预印本
+
+混合来源时，在选图索引里保留可回查的论文链接、图号、会议或平台及年份。JSON 可另填 `publicationStatus` 和 `captionSource`，CSV 对应“发表状态”和“图注来源”。这两列可留空。仅在核对录用清单后填 `accepted`。公开预印本尚未查到正式发表记录时填 `preprint-unconfirmed`，选图页会显示“发表状态待核”。平台热度和图面检查都不能证明论文经过评审。
+
+图注来自自动摘要时，在 `captionSource` 中写明生成来源，引用前回到原文核对。首图中的结果展示可单独标注图形类型。要标为正文实验图，还应核对章节和图注。自动收录和质量筛查不会产生个人选择记录。
+
 ## 采集与检查
 
 ```sh

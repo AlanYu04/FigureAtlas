@@ -280,8 +280,9 @@ function session(library,history=[]){
     const info={revision:state.revision,library:rows.length,profiles,phase:j?.phase||'idle'};
     if(!j)return info;
     const picks=j.votes.filter(v=>v.choice==='keep').map(({id,axis})=>{
-      const {title,source,number,layout,layoutHint,colors}=byId.get(id)||{};
-      return {id,axis,title,source,number,...(axis==='layout'?{layout,layoutHint}:axis==='colors'?{colors}:{layout,layoutHint,colors})};
+      const {title,source,number,layout,layoutHint,colors,publicationStatus,captionSource,venue,year}=byId.get(id)||{};
+      const provenance=(publicationStatus||captionSource)?{publicationStatus,captionSource,venue,year}:{};
+      return {id,axis,title,source,number,...provenance,...(axis==='layout'?{layout,layoutHint}:axis==='colors'?{colors}:{layout,layoutHint,colors})};
     });
     return {...info,learn:!!j.learn,role:j.task.role,keywords:j.keywords,picks,seen:j.votes.length,
       skippedDrafts:j.skipped,
@@ -297,10 +298,13 @@ function session(library,history=[]){
     if(j.phase==='saved')return {...common,total:j.votes.length,counts:Object.fromEntries(unique([...j.axes,...j.votes.map(v=>v.axis)]).map(axis=>
       [axis,j.votes.filter(v=>v.axis===axis&&v.choice==='keep').length]))};
     if(refs){
-      const {title,colors,number}=byId.get(card.id);
+      const {title,colors,number,publicationStatus,venue,year}=byId.get(card.id);
+      const origin=publicationStatus?[venue,year].filter(Boolean).join(' '):'';
+      const label=publicationStatus==='preprint-unconfirmed'?'预印本（发表状态待核）':'';
+      const heading=[origin,label,title].filter(Boolean).join(' · ');
       let image;
       try{image=library.image(card.id);}catch{image=null;} // Advance without inventing a vote.
-      return {...common,title:title+(number?' · Fig. '+number:''),axis:card.axis,
+      return {...common,title:heading+(number?' · Fig. '+number:''),axis:card.axis,
         image,colors:colors?.split(' ').filter(Boolean)||[],
         reason:card.reasons.slice(0,2).join(' · '),index:j.votes.length+1,total:Math.min(rows.length,j.count)};
     }
