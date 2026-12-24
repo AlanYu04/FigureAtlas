@@ -69,7 +69,7 @@
     if(memory==null)return [];
     check(memory.version===1&&Array.isArray(memory.entries)&&memory.entries.length<=32);
     return memory.entries.map(({role,layout,colors,font,aspect,whitespace,pairs,mix})=>{
-      check(roles.includes(role)&&layouts.includes(layout)&&fonts.includes(font)&&
+      check(roles.includes(role)&&layouts.includes(layout)&&S.fontNames.includes(font)&&
         range(aspect,.001,2048)&&range(whitespace,0,1)&&Array.isArray(colors)&&colors.length<=8&&colors.every(hex)&&
         Array.isArray(pairs)&&pairs.length<=5);
       const choices=mix===undefined?{}:{mix:globalThis.AtlasStarter.validateMix(mix)};

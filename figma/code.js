@@ -2,6 +2,12 @@
 'use strict';
 figma.showUI(__html__, {width:390,height:506});
 let busy=false;
+// Standalone sandbox, kept in sync with the scene allowlist by the export test.
+const sceneFonts=['Arial','Chalkboard SE','Georgia',
+  'Avenir Next','Helvetica Neue','Gill Sans','Futura','Optima','DIN Condensed','Verdana','Trebuchet MS','Arial Narrow',
+  'Baskerville','Iowan Old Style','Palatino','Times New Roman','Charter','Didot','Cochin','Rockwell','American Typewriter',
+  'Menlo','Monaco','Courier New','Andale Mono',
+  'Noteworthy','Marker Felt'];
 // Plugin data is keyed by a Figma-assigned ID. Without one, restrict edits to this run.
 const sessionLabels=new Set();
 
@@ -53,7 +59,7 @@ function parse(json) {
   for (const scene of scenes) {
     check(scene && scene.version===1 && clean(scene.name,160) &&
       [scene.width,scene.height].every(n=>numeric(n) && n>=16),'请使用 v1 场景，检查名称和画布尺寸。');
-    check([undefined,'Arial','Chalkboard SE','Georgia'].includes(scene.font),'场景字体须为 Arial、Georgia 或 Chalkboard SE。');
+    check(scene.font===undefined||sceneFonts.includes(scene.font),'不支持的场景字体。');
     const family=scene.font||'Arial';
     if(!fonts[family])fonts[family]={};
     if(scene.notices!==undefined) {
@@ -89,11 +95,15 @@ function parse(json) {
 }
 
 async function fontFor(preferred,style) {
+  const alternate={'DIN Condensed':'Bold',Futura:'Medium',Noteworthy:'Light','Marker Felt':style==='Bold'?'Wide':'Thin',Monaco:'Regular','Andale Mono':'Regular'};
   const families=preferred==='Arial'?['Arial','Inter']:[preferred,'Arial','Inter'];
   for (const family of families) {
-    const font={family,style};
-    try { await figma.loadFontAsync(font); return font; }
-    catch (err) { /* Try the next locally available family. */ }
+    const fallback=family===preferred&&alternate[family];
+    for(const face of fallback&&fallback!==style?[style,fallback]:[style]){
+      const font={family,style:face};
+      try { await figma.loadFontAsync(font); return font; }
+      catch (err) { /* Try the next locally available face. */ }
+    }
   }
   throw Error('请先启用 Arial 或 Inter 的 '+style+' 字体。');
 }
@@ -186,7 +196,7 @@ async function importScenes(json) {
     page.selection=previous;
     throw Error('导入未完成，已清理本次新建的画框。请检查图形和字体。');
   }
-  const fallback=Object.keys(fonts).some(family=>Object.keys(fonts[family]).some(style=>fonts[family][style].family!==family));
+  const fallback=Object.keys(fonts).some(family=>Object.keys(fonts[family]).some(style=>fonts[family][style].family!==family||fonts[family][style].style!==style));
   return '已新建 '+frames.length+' 个画框、'+total+' 个图层。'+(fallback?'部分文字采用了替代字体，请复核字宽。':'')+
     (figma.pluginId?'':'当前没有开发 ID，插件只记住本轮文字层。请单独保留许可说明。');
 }

@@ -26,12 +26,14 @@ module.exports=function page(){
 </header>
 <main>
   <div class="heading" aria-live="polite" aria-atomic="true">
+    <select id="sections" aria-label="切换筛选类别" title="换类不计票，保留各类进度" hidden></select>
     <h1 id="heading">正在连接…</h1><span id="index"></span>
     <progress id="progress" aria-label="本轮进度" hidden></progress>
     <span id="kept"></span>
   </div>
   <div id="surface">
     <img id="art" draggable="false" alt="" hidden>
+    <div id="icon-proof" hidden><img id="icon-small" alt="" draggable="false">24 px</div>
     <div id="blank" hidden></div>
     <div id="palette" aria-label="这张图的配色" hidden></div>
     <div id="left" aria-hidden="true">← 选入</div><div id="right" aria-hidden="true">跳过 →</div>

@@ -6,9 +6,10 @@ const {randomUUID,createHash}=require('node:crypto');
 const {serve,storage,valid}=require('./board'),{session,empty,facets}=require('../src/session');
 const Pilot=require('../src/pilot'),PPTX=require('../src/pptx'),Scene=require('../src/scene');
 const {isAsset,checkId}=require('../src/materials');
+const {guided,axes}=require('../src/guided');
 const usage='node tools/agent.js start <私有目录> [端口 [目录.csv 预览目录 [人工记录.csv]]]\n'+
   'node tools/agent.js migrate <旧会话目录> <新空目录> <旧目录.csv|json> <新目录.csv|json> <预览目录>\n'+
-  'node tools/agent.js learn|suggest|ask|tune|refine|status|wait http://127.0.0.1:端口/\nnode tools/agent.js tags';
+  'node tools/agent.js learn|suggest|ask|tune|refine|finish|remember|status|wait http://127.0.0.1:端口/\nnode tools/agent.js tags';
 const check=(value,message=usage)=>{if(!value)throw Error(message);};
 const decode=bytes=>{
   const value=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(bytes));
@@ -68,15 +69,17 @@ function migrate(args){
   const assetId=v=>v.axis==='palette'?checkId(v.id):v.axis==='font'?globalThis.AtlasStarter.list.some(f=>'font-'+f.id===v.id):
     v.axis==='icons'&&globalThis.AtlasVectors.get(v.id)?.nativeReady;
   const validCard=v=>v&&(isAsset(v.axis)?assetId(v):ids.has(v.id)&&['style','layout','colors'].includes(v.axis));
-  const validVotes=votes=>Array.isArray(votes)&&votes.every(v=>validCard(v)&&['keep','skip'].includes(v.choice));
+  const validVotes=(votes,test=validCard)=>Array.isArray(votes)&&votes.every(v=>test(v)&&['keep','skip'].includes(v.choice));
   const job=state?.job;
+  const currentCard=job?.guide?v=>v&&axes.includes(v.axis)&&job.guide.deck[v.axis]?.some(c=>c.id===v.id):validCard;
   check(object(state?.profiles)&&Object.entries(state.profiles).every(([role,p])=>
     Pilot.roles.includes(role)&&object(p)&&validVotes(p.votes)&&Array.isArray(p.prefer)&&Array.isArray(p.avoid))&&
-    object(job)&&Pilot.roles.includes(job.task?.role)&&validVotes(job.votes)&&Array.isArray(job.nav)&&
+    object(job)&&Pilot.roles.includes(job.task?.role)&&validVotes(job.votes,currentCard)&&Array.isArray(job.nav)&&
+    (!job.guide||job.learn||validVotes(job.guide.votes,currentCard))&&
     ['references','saved','drafts','chosen','exhausted'].includes(job.phase)&&
-    (job.phase!=='references'||validCard(job.card))&&
+    (job.phase!=='references'||currentCard(job.card))&&
     (job.phase!=='saved'||job.learn===true)&&
-    (!job.learn||Array.isArray(job.axes)&&job.axes.length>0&&job.axes.every(a=>isAsset(a)||['style','layout','colors'].includes(a)))&&
+    (!job.learn||Array.isArray(job.axes)&&job.axes.length>0&&job.axes.every(a=>job.guide?axes.includes(a):isAsset(a)||['style','layout','colors'].includes(a)))&&
     (!['drafts','chosen','exhausted'].includes(job.phase)||Array.isArray(job.tasks)&&Number.isInteger(job.index)&&object(job.tasks[job.index]))&&
     (job.phase!=='chosen'||typeof job.output==='string'),'旧会话内容或版本不受支持');
   const rows=load(catalog,previews).rows;
@@ -109,7 +112,9 @@ function start(args){
   check(target&&[1,2,4,5].includes(args.length)&&/^\d{1,5}$/.test(port)&&Number(port)<=65535);
   const library=require('./library').load(catalog,previews);
   const palettes=require('./library').palettes(process.env.FIGUREATLAS_PALETTES);
-  const app=session(library,history?globalThis.AtlasCSV.parse(fs.readFileSync(history,'utf8')):[],palettes);
+  library.examples=!catalog;
+  const manual=history?globalThis.AtlasCSV.parse(fs.readFileSync(history,'utf8')):[];
+  const app=guided(session(library,manual,palettes),library,manual,palettes);
   const libraryId=libraryKey(library.rows),store=sessionStore(target,libraryId);
   const dir=fs.realpathSync(target);
   let state=store.read()||{...empty(),libraryId},card,busy=false;
@@ -130,13 +135,19 @@ function start(args){
     const next=structuredClone(state);
     try{
       if(picking)app.act(next,input.action);
+      else if(input.command==='finish'){
+        check(next.job?.guide&&next.job.learn,'请先打开逐类筛选');
+        app.act(next,'finish');
+      }
+      else if(input.command==='remember')app.remember(next,input.data);
       else if(input.command==='learn')app.learn(next,input.data);
       else if(input.command==='tune')app.tune(next,input.data);
       else await app.ask(next,input.data,input.command==='refine');
     }catch(err){return {error:err.message};}
     const draft=await render(next);
     const preview=app.view(next,draft);
-    if(next.job.phase==='chosen'){
+    if(next.job?.guide&&!valid(JSON.parse(JSON.stringify(next))))return {error:'素材元数据无法安全保存，已保留上次进度'};
+    if(next.job.phase==='chosen'&&input.command!=='remember'){
       if((store.read()?.revision??0)!==state.revision)return null;
       next.job.output=deliver(dir,next.job.tasks[next.job.index],draft);
     }
@@ -149,7 +160,7 @@ function start(args){
   const pick={
     decode(bytes){
       const v=decode(bytes);
-      check(only(v,['revision','action'])&&['skip','keep','finish','more','undo','unavailable'].includes(v.action));
+      check(only(v,['revision','action'])&&(axes.some(a=>v.action==='focus-'+a)||['skip','keep','finish','more','undo','unavailable'].includes(v.action)));
       return v;
     },
     read(url){return url==='/pick?revision='+state.revision?{unchanged:true}:card;},
@@ -158,8 +169,8 @@ function start(args){
   const agent={
     decode(bytes){
       const v=decode(bytes);
-      check(only(v,['revision','command','data'])&&['ask','refine','tune','learn','suggest'].includes(v.command)&&v.data&&
-        only(v.data,v.command==='suggest'?['role','keywords','labels']:v.command==='learn'?['role','count','keywords','prefer','avoid','axes','resume']:
+      check(only(v,['revision','command','data'])&&(['finish','remember'].includes(v.command)||['ask','refine','tune','learn','suggest'].includes(v.command))&&v.data&&Object.getPrototypeOf(v.data)===Object.prototype&&
+        only(v.data,v.command==='finish'?[]:v.command==='remember'?['output','axes']:v.command==='suggest'?['role','keywords','labels']:v.command==='learn'?['role','count','keywords','prefer','avoid','axes','resume','brief','operations','iconUses']:
           v.command==='tune'?['mix','keywords','prefer','avoid']:['task','count','keywords','prefer','avoid','feedback']));
       return v;
     },
@@ -200,10 +211,10 @@ async function main(){
   if(command==='start')return start(args);
   if(command==='tags')return console.log(JSON.stringify(facets,null,2));
   const port=Number(/^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})\/?$/.exec(args[0])?.[1]);
-  check(args.length===1&&port&&port<=65535&&['ask','refine','tune','learn','suggest','status','wait'].includes(command));
+  check(args.length===1&&port&&port<=65535&&['finish','remember','ask','refine','tune','learn','suggest','status','wait'].includes(command));
   let info=await api(port);
-  if(['ask','tune','refine','learn','suggest'].includes(command)){
-    const data=await read(process.stdin);
+  if(['finish','remember','ask','tune','refine','learn','suggest'].includes(command)){
+    const data=command==='finish'?{}:await read(process.stdin);
     info=await api(port,{command,data,revision:info.revision});
   }else if(command==='wait'){
     while(['drafts','references'].includes(info.phase)){

@@ -72,3 +72,17 @@ footer{display:grid;gap:8px}
   #caption{display:flex}#title,#reason{font-size:12px;max-width:48%;white-space:nowrap}
   footer{gap:4px}#info{font-size:12px}#actions button{padding-block:6px;font-size:16px}
 }
+#sections{font:inherit;font-size:14px;color:#154c3f;background:#f6faf7;border:1px solid #b5cfc5;border-radius:9px;padding:8px;max-width:100%;cursor:pointer}
+#sections:focus-visible{outline:3px solid #ce873e;outline-offset:2px}
+.heading:has(#sections:not([hidden])){flex-wrap:wrap;row-gap:6px}
+#surface[data-icon-proof]{grid-template-rows:minmax(0,auto) auto;align-content:center;justify-items:center;row-gap:clamp(6px,3vh,28px)}
+#surface[data-icon-proof] #art{max-width:clamp(108px,12vw,164px);max-height:clamp(108px,12vw,164px);min-height:0}
+#icon-proof{display:flex;gap:10px;align-items:center;pointer-events:none;font-size:13px;color:#536b61}
+#icon-small{width:24px;height:24px;object-fit:contain}
+#viewer[data-icon-proof] #detail{min-width:0;width:min(70vw,65vh,560px);height:min(70vw,65vh,560px);object-fit:contain}
+#viewer[data-icon-proof] #scroll{display:grid;place-items:center}
+@media(max-width:720px){
+  #sections{width:100%;padding:6px}
+  #sections:not([hidden])~h1{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
+  #sections:not([hidden])~progress{display:none}
+}

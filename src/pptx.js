@@ -1,6 +1,7 @@
 // Native DrawingML export for FigureAtlas scenes. No raster fallback or remote resources.
 (() => {
   'use strict';
+  if(typeof module!=='undefined' && module.exports)require('./scene');
   const base = 'http://schemas.openxmlformats.org/';
   const rel = base + 'officeDocument/2006/relationships';
   const ns = `xmlns:p="${base}presentationml/2006/main" xmlns:a="${base}drawingml/2006/main" xmlns:r="${rel}"`;
@@ -86,7 +87,8 @@
   }
   const nvGroup=attrs=>`<p:nvGrpSpPr><p:cNvPr ${attrs}/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>`;
   function slide(scene, budget) {
-    check([undefined,'Arial','Chalkboard SE','Georgia'].includes(scene.font),'场景字体');
+    const fonts=globalThis.AtlasScene?.fontNames||['Arial','Chalkboard SE','Georgia'];
+    check(scene.font===undefined||fonts.includes(scene.font),'场景字体');
     let id=1;
     function shape(node,depth) {
       check(node && depth<=32 && --budget.nodes>=0,'图层深度或数量');

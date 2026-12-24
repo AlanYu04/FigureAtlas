@@ -271,7 +271,7 @@ function session(library,history=[],palettes){
       task.scheme=Pilot.scheme(raw.scheme);
       check(!raw.accents||JSON.stringify(raw.accents)===JSON.stringify(task.scheme.series),'请检查色板与强调色');
       task.accents=task.scheme.series;
-    }else if(raw.accents)task.accents=raw.accents;
+    }else if(raw.accents&&!(data.feedback&&base?.mix.palette!==locked.palette))task.accents=raw.accents;
     else if(base?.accents&&base.mix.palette===locked.palette){
       task.accents=base.accents;
       if(base.scheme)task.scheme=base.scheme;

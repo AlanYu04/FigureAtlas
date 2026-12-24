@@ -1,6 +1,7 @@
 // Opt-in starting points. Author picks and accepted history stay in the caller's profile.
 (()=>{
   'use strict';
+  if(typeof module!=='undefined')require('./scene');
   const list=Object.freeze([
     {id:'field',name:'自然图谱',font:'Chalkboard SE',colors:['#075F5B','#26558A','#AD4523','#F3B64A'],layouts:['arc','fold','flow']},
     {id:'press',name:'期刊版画',font:'Georgia',colors:['#67233C','#305244','#A46A29','#362631'],layouts:['flow','arc','fold']},
@@ -17,7 +18,8 @@
     return {...style,starter:id,font,colors:[...colors],layouts:[...layouts]};
   }
   const ids=list.map(p=>p.id);
-  const choices={layout:list[0].layouts,palette:ids,font:list.map(p=>p.font),icons:ids,
+  const choices={layout:list[0].layouts,palette:ids,icons:ids,
+    get font(){return globalThis.AtlasScene?.fontNames||list.map(p=>p.font);},
     density:['compact','regular'],title:['show','hide']};
   function validateMix(value){
     if(!value||typeof value!=='object'||Array.isArray(value)||

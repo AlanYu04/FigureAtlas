@@ -1,6 +1,23 @@
 // The narrow, declarative interchange shared by SVG, PowerPoint and Figma.
 (() => {
   'use strict';
+  // Additional families can be chosen explicitly without changing the three presets.
+  const fontFamilies={
+    'sans-serif':['Avenir Next','Helvetica Neue','Gill Sans','Futura','Optima','DIN Condensed','Verdana','Trebuchet MS','Arial Narrow'],
+    serif:['Baskerville','Iowan Old Style','Palatino','Times New Roman','Charter','Didot','Cochin','Rockwell','American Typewriter'],
+    monospace:['Menlo','Monaco','Courier New','Andale Mono'],
+    handwritten:['Noteworthy','Marker Felt']
+  };
+  for(const names of Object.values(fontFamilies))Object.freeze(names);
+  Object.freeze(fontFamilies);
+  const fontNames=Object.freeze(['Arial','Georgia','Chalkboard SE',...Object.values(fontFamilies).flat()]);
+  function fontStack(font='Arial'){
+    if(font==='Georgia')return 'Georgia, Times New Roman, serif';
+    if(fontFamilies.serif.includes(font))return font+', Georgia, serif';
+    if(fontFamilies.monospace.includes(font))return font+', monospace';
+    if(fontFamilies.handwritten.includes(font))return font+', Chalkboard SE, cursive';
+    return (font==='Arial'?'':font+', ')+'Arial, Helvetica, PingFang SC, sans-serif';
+  }
   const round=x=>Math.round(x*100)/100;
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   function walk(nodes,fn){
@@ -14,7 +31,7 @@
     check(scene?.version===1 && str(scene.name,160)&&[scene.width,scene.height].every(x=>finite(x)&&x>=16),'canvas');
     const allowed=(obj,keys)=>Object.keys(obj).every(key=>keys.includes(key));
     check(allowed(scene,['version','name','width','height','nodes','notices','font']),'scene keys');
-    check([undefined,'Arial','Chalkboard SE','Georgia'].includes(scene.font),'font');
+    check(scene.font===undefined||fontNames.includes(scene.font),'font');
     if(scene.notices!==undefined)check(Array.isArray(scene.notices)&&scene.notices.length<=64&&
       scene.notices.every(v=>typeof v==='string'&&v.length<=40000&&v.isWellFormed()&&
         !/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/.test(v)),'notices');
@@ -66,7 +83,7 @@
         (k===0?'start':k===1?'end':'middle')+'" font-weight="'+(n.bold?700:400)+'" font-size="'+n.size+'">'+esc(n.text)+'</text>';
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" width="'+scene.width+'" height="'+scene.height+'" viewBox="0 0 '+scene.width+' '+scene.height+
-      '" font-family="'+(scene.font==='Georgia'?'Georgia, Times New Roman, serif':(scene.font==='Chalkboard SE'?'Chalkboard SE, ':'')+'Arial, Helvetica, PingFang SC, sans-serif')+'" stroke-linecap="round" stroke-linejoin="round"><title>'+esc(scene.name)+'</title>'+
+      '" font-family="'+fontStack(scene.font)+'" stroke-linecap="round" stroke-linejoin="round"><title>'+esc(scene.name)+'</title>'+
       (Array.isArray(scene.notices)?'<metadata>'+esc(scene.notices.join('\n'))+'</metadata>':'')+scene.nodes.map(render).join('')+'</svg>';
   }
   function canvas(name,width=1600,height=900){
@@ -86,7 +103,7 @@
     const text=(name,text,x,y,w,size,fill,bold=false,align='left')=>add('text',name,x,y,w,round(size*1.22),{text,size,fill,bold,align});
     return {scene,group,rect,oval,path,line,text};
   }
-  const api={canvas,svg,validate,walk,round};
+  const api={canvas,svg,validate,walk,round,fontFamilies,fontNames};
   globalThis.AtlasScene=api;
   if(typeof module!=='undefined')module.exports=api;
 })();
