@@ -1,0 +1,4 @@
+interface:
+  display_name: "FigureAtlas 科研配图全流程"
+  short_description: "先选图台确认参考，再三阶段自由矢量精绘并肉眼质检，导出 SVG / PPTX / Figma 图层"
+  default_prompt: "用 $figure-atlas 先帮我启动选图台挑参考图，等我选好后再按三阶段精绘流程画可编辑论文图。"

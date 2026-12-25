@@ -6,11 +6,12 @@ const {axes,check,strings,createDeck}=require('./guide-deck');
 const {tag}=require('./vocabulary');
 const validAxes=list=>Array.isArray(list)&&list.length>0&&list.every(a=>axes.includes(a))&&new Set(list).size===list.length;
 function context(data){
-  const {role='方法',brief='',axes:requested=axes}=data;
+  const {role='方法',brief='',axes:requested=axes,perAxis=20}=data;
   check(Pilot.roles.includes(role)&&validAxes(requested),'请检查图的用途与候选类别');
+  check(Number.isSafeInteger(perAxis)&&perAxis>=6&&perAxis<=20,'每类候选数量需在 6 至 20 之间');
   check(typeof brief==='string'&&brief.length<=480&&!/[\r\n]/.test(brief),'请用一句话概括图意');
   const keywords=strings(data.keywords??tag({title:brief}).topics);
-  return {role,brief,axes:requested,keywords,operations:strings(data.operations),iconUses:strings(data.iconUses)};
+  return {role,brief,axes:requested,perAxis,keywords,operations:strings(data.operations),iconUses:strings(data.iconUses)};
 }
 function sections(j){
   return j.axes.map(axis=>{
@@ -86,7 +87,7 @@ function guided(app,library,history=[],palettes){
     // Existing explicit-count clients and their saved rounds retain their own protocol.
     if(data.count!==undefined||data.resume){
       check(!old?.guide,'请在独立目录使用旧版轮次');
-      check(data.brief===undefined&&data.operations===undefined&&data.iconUses===undefined,'逐类筛选请省略 count');
+      check(data.brief===undefined&&data.operations===undefined&&data.iconUses===undefined&&data.perAxis===undefined,'逐类筛选请省略 count');
       return app.learn(s,data);
     }
     check(!old||['chosen','exhausted'].includes(old.phase),'已有未完成的会话，请续选或另用私有目录');

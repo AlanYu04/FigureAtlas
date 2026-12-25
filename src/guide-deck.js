@@ -108,7 +108,8 @@ function createDeck(library,history,custom){
       globalThis.AtlasGroups.names[globalThis.AtlasGroups.assigned(v)]===role);
     for(const axis of ctx.axes){
       const cards=[],ids=new Set(),hashes=new Set(),papers=new Set(),sets=new Set();
-      const full=()=>cards.length>=24;
+      const limit=ctx.perAxis??20;
+      const full=()=>cards.length>=limit+4;
       const add=(id,theme,reason,sample=false,allowRepeat=false)=>{
         if(full()||ids.has(id))return;
         const card={axis,id,theme,reason,sample};
@@ -164,9 +165,9 @@ function createDeck(library,history,custom){
         };
         for(const [label,hits] of groups){
           hits.sort((a,b)=>Number(past.includes(b.id))-Number(past.includes(a.id)));
-          take(label,hits,Math.ceil(20/groups.length));
+          take(label,hits,Math.ceil(limit/groups.length));
         }
-        for(const [label,hits] of groups)take(label,hits,20);
+        for(const [label,hits] of groups)take(label,hits,limit);
         const direct=labels.map(label=>Pilot.match(label));
         const eligible=v=>v.nativeReady&&
           (!(direct.includes('lucide-snowflake')&&!direct.includes('lucide-flame'))||!/flame|fire$|campfire/.test(v.id))&&
@@ -226,8 +227,8 @@ function createDeck(library,history,custom){
           if(axis!=='colors'||r.colors)add(r.id,axis==='task'?operation(r,operations):'','示例',false,true);
         }
       }
-      check(cards.length>=20,axis+' 只有 '+cards.length+' 个不同且可读取的预览，请补充后再开始');
-      reserve[axis]=cards.splice(20);
+      check(cards.length>=limit,axis+' 只有 '+cards.length+' 个不同且可读取的预览，请补充后再开始');
+      reserve[axis]=cards.splice(limit);
       deck[axis]=['task','icons'].includes(axis)?grouped(cards):cards;
     }
     return {deck,reserve};
