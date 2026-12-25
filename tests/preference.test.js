@@ -1,7 +1,7 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-require('../src/preference.js');
+require('../src/picker/preference.js');
 const {sample, rank, profile} = globalThis.AtlasPreference;
 const yes = id => ({id, choice:'keep'});
 const no = id => ({id, choice:'skip'});

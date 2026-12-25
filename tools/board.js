@@ -26,7 +26,7 @@ function parse(bytes){
 }
 
 function parseProfile(bytes){
-  const Author=globalThis.AtlasAuthor||require('../src/author');
+  const Author=globalThis.AtlasAuthor||require('../src/picker/author');
   const profile=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(bytes));
   if(!valid(profile)||!Author.validate(profile))throw Error('Invalid profile');
   return profile;

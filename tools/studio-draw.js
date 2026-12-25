@@ -18,11 +18,11 @@ const { pathToFileURL } = require('node:url');
 const { execFileSync, spawn } = require('node:child_process');
 
 const rootDir = path.resolve(__dirname, '..');
-const S = require(path.join(rootDir, 'src', 'scene'));
-const V = require(path.join(rootDir, 'src', 'vectors'));
-const P = require(path.join(rootDir, 'src', 'precision'));
-const Team = require(path.join(rootDir, 'src', 'team'));
-const PPTX = require(path.join(rootDir, 'src', 'pptx'));
+const S = require(path.join(rootDir, 'src', 'craft', 'scene'));
+const V = require(path.join(rootDir, 'src', 'craft', 'vectors'));
+const P = require(path.join(rootDir, 'src', 'craft', 'precision'));
+const Team = require(path.join(rootDir, 'src', 'export', 'team'));
+const PPTX = require(path.join(rootDir, 'src', 'export', 'pptx'));
 
 const COMPACT_AXES = ['layout', 'style', 'colors', 'icons'];
 const ALL_AXES = ['task', 'layout', 'style', 'colors', 'palette', 'icons', 'font'];

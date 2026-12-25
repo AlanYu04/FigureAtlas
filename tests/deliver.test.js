@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {spawnSync}=require('node:child_process');
-const S=require('../src/scene'),P=require('../src/pptx');
+const S=require('../src/craft/scene'),P=require('../src/export/pptx');
 const sample=require('../samples/recall.json');
 
 function fixture(t){

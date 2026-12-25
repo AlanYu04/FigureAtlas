@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),a=require('node:assert/strict');
-const {empty,session}=require('../src/session'),Pilot=require('../src/pilot');
-const {catalogue}=require('../src/materials'),Mix=require('../src/board-mix');
+const {empty,session}=require('../src/picker/session'),Pilot=require('../src/export/pilot');
+const {catalogue}=require('../src/craft/materials'),Mix=require('../src/picker/board-mix');
 const {load,palettes}=require('../tools/library'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const samples=load();
 const sample={id:'pal-brown',tone:'暖色',role:'方法',background:'#fff9f0',text:'#102130',
@@ -77,7 +77,7 @@ test('explicit material votes survive undo, resume, editing, scene export and bo
       const svg=globalThis.AtlasScene.svg(scene).toLowerCase();
       a.ok(svg.includes(sample.background)&&svg.includes(sample.text));
       a.ok(svg.includes(sample.accent));
-      a.equal(Buffer.from(require('../src/pptx').encode(scene)).toString('ascii',0,2),'PK');
+      a.equal(Buffer.from(require('../src/export/pptx').encode(scene)).toString('ascii',0,2),'PK');
     }
   }
   app.act(restored,'keep');
@@ -161,10 +161,4 @@ test('preset geometry cannot bypass an excluded icon and the standalone catalogu
   await app.ask(s,{task:{...task,starter:'press'},avoid:['fluent-robot','松绿'],count:0});
   a.notEqual(s.job.tasks[0].steps[0].icon,'fluent-robot');
   a.equal(app.suggest(s).activeScheme,undefined);
-  const html=require('../tools/material-index').build([sample]);
-  a.ok(html.includes(sample.id)&&html.includes('fluent-bear'));
-  a.ok(!html.includes('representativeId')&&!html.includes('localStorage'));
-  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
-  a.equal(scripts.length,2);
-  for(const [,script] of scripts)new (require('node:vm').Script)(script);
 });

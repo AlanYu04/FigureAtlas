@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {draw}=require('../src/compose'),Scene=require('../src/scene'),Team=require('../src/team');
-const starter=require('../src/starter'),PPTX=require('../src/pptx');
+const {draw}=require('../src/export/compose'),Scene=require('../src/craft/scene'),Team=require('../src/export/team');
+const starter=require('../src/craft/starter'),PPTX=require('../src/export/pptx');
 const steps=['Query','Retrieve','Rerank','Answer','Review'].map((label,i)=>({
   label,icon:'atlas-'+label.toLowerCase(),detail:['User question','检索候选文档','Order by relevance','Cite evidence','Check sources'][i]
 }));

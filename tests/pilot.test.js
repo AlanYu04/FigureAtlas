@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),a=require('node:assert/strict');
-const P=require('../src/pilot'),S=require('../src/scene'),M=require('../src/memory');
+const P=require('../src/export/pilot'),S=require('../src/craft/scene'),M=require('../src/picker/memory');
 const brief='Forest survey: Satellite images → Read the map → Visit by boat';
 const role='方法';
 test('offline draft reuses literal claims, suggests two geometries and learns a manual choice',async()=>{

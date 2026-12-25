@@ -2,8 +2,8 @@
 'use strict';
 // Patch a single named layer. The source file is read-only, output is a raw v1 scene.
 const fs=require('node:fs');
-const S=require('../src/scene.js');
-const {edit}=require('../src/layer-edit.js');
+const S=require('../src/craft/scene.js');
+const {edit}=require('../src/export/layer-edit.js');
 
 function run(args){
   const [file,name,key,value]=args;
@@ -13,7 +13,7 @@ function run(args){
   const dir=process.env.FIGUREATLAS_TRACE_DIR;
   function record(after,error){
     if(!dir)return;
-    try{require('../src/trajectory.js').recordEdit({dir,before,after,action:{name,key,value},error});}
+    try{require('../src/export/trajectory.js').recordEdit({dir,before,after,action:{name,key,value},error});}
     catch{throw Error('无法保存编辑轨迹，请检查轨迹目录与权限');}
   }
   let after;

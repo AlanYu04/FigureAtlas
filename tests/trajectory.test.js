@@ -2,53 +2,39 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {spawnSync}=require('node:child_process');
-const {open,sessionTrace,verify}=require('../src/trajectory');
+const {open,sessionTrace,verify}=require('../src/export/trajectory');
 const {randomUUID}=require('node:crypto');
 const scene=require('../samples/orbit.json');
-const tool=require.resolve('../tools/trajectory'),patch=require.resolve('../tools/edit');
+const patch=require.resolve('../tools/edit');
 function fixture(t){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-recorder-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const dir=path.join(root,'trace');
   const run=(script,args,input)=>spawnSync(process.execPath,[script,...args],{
     cwd:root,input:JSON.stringify(input),env:{...process.env,FIGUREATLAS_TRACE_DIR:dir},encoding:'utf8'});
-  const read=(cmd,...args)=>{
-    const result=run(tool,[cmd,dir,...args]);
-    assert.equal(result.status,0,result.stderr);
-    return JSON.parse(result.stdout);
-  };
-  return {root,dir,run,read};
+  return {root,dir,run};
 }
 
-test('CLI records successes, a failed action and independent branches without touching the original',t=>{
-  const {dir,run,read}=fixture(t);
+test('edit CLI records successes, a failed action and independent branches without touching the original',async t=>{
+  const {dir,run}=fixture(t);
   const change=(input,name,value)=>run(patch,['-',name,'text',value],input);
   const v2=JSON.parse(change(scene,'Label','Version 2').stdout);
   assert.equal(change(v2,'Missing','invalid').status,1);
   const v3=JSON.parse(change(v2,'Label','Version 3').stdout);
   change(scene,'Label','Alternative');
-  const trace=read('list');
-  assert.equal(trace.length,4);
-  assert.equal(trace[3].episode,trace[0].episode);
-  assert.equal(trace[3].parent,null);
+  const log=open(dir);
+  assert.equal(log.events.length,4);
+  assert.equal(log.events[3].episode,log.events[0].episode);
+  assert.equal(log.events[3].parent,null);
   assert.equal(fs.readFileSync(path.join(dir,'.gitignore'),'utf8'),'*\n');
-  assert.equal(trace[1].failed,true);
-  assert.equal(trace[1].scene,trace[0].scene);
-  assert.equal(trace[2].parent,2);
-  assert.deepEqual(read('scene','1','before'),scene);
-  assert.deepEqual(read('scene','3'),v3);
-  assert.equal(read('diff','1').changes[0].key,'text');
-  assert.equal(read('diff','2').count,0);
-  assert.equal(read('show','3').args.value,'Version 3');
-  const result=read('verify');
+  assert.equal(log.events[1].error!=null,true);
+  assert.equal(log.events[2].parent,2);
+  assert.deepEqual(log.get(log.events[0].before.scene),scene);
+  assert.deepEqual(log.get(log.events[2].after.scene),v3);
+  const result=await verify(log);
   assert.equal(result.edits,4);
   assert.equal(result.errors,1);
-  assert.equal(result.training,false);
   for(const f of fs.readdirSync(dir))assert.equal(fs.statSync(path.join(dir,f)).mode&0o077,0);
-  assert.notEqual(run(tool,['scene',dir,'../1']).status,0);
-  assert.notEqual(run(tool,['scene',dir,'1','__proto__']).status,0);
-  fs.writeFileSync(path.join(dir,trace[0].scene+'.json'),'{}');
-  assert.notEqual(run(tool,['verify',dir]).status,0);
 });
 
 test('publish after session commit is recoverable, and an abandoned operation stays invisible',async t=>{

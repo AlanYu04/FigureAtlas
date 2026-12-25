@@ -259,7 +259,7 @@ test('opt-in trace separates displayed references, undone votes, selected drafts
   assert.equal(annotated.confirmed,false);
   assert.deepEqual(annotated.selected,cli('status').selected);
   assert.ok(initial);
-  const {open,verify}=require('../src/trajectory');
+  const {open,verify}=require('../src/export/trajectory');
   let logbook=open(log);
   const events=logbook.events;
   assert.equal(events.filter(e=>e.tool==='display').length,1);

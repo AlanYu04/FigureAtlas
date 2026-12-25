@@ -1,9 +1,9 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {session,empty}=require('../src/session');
-const {guided}=require('../src/guided');
-const {examples}=require('../src/guide-examples');
-const {palettes}=require('../src/guide-materials');
+const {session,empty}=require('../src/picker/session');
+const {guided}=require('../src/picker/guided');
+const {examples}=require('../src/picker/guide-examples');
+const {palettes}=require('../src/picker/guide-materials');
 const kit=examples();
 const task={role:'方法',title:'问答',steps:['提问','检索','保存']};
 function fixture(custom,lib={...kit,rows:kit.rows.map(({role,...row})=>row)}){

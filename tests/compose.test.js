@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {draw}=require('../src/compose'),S=require('../src/scene'),T=require('../src/team'),P=require('../src/pptx');
+const {draw}=require('../src/export/compose'),S=require('../src/craft/scene'),T=require('../src/export/team'),P=require('../src/export/pptx');
 const steps=[
   ['Flowering','fluent-sunflower'],['Pollination','fluent-honeybee'],['种子成熟','lucide-sprout'],
   ['New plant','fluent-seedling'],['Flower < & >','fluent-tulip']

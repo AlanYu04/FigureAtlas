@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const gestures=require('../src/board-gestures');
+const gestures=require('../src/picker/board-gestures');
 
 function setup(){
   const events={},votes=[],style=new Map(),dataset={};

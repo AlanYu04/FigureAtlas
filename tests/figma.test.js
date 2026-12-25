@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const S=require('../src/scene.js');
+const S=require('../src/craft/scene.js');
 const dir=path.join(__dirname,'../figma');
 const manifest=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8'));
 const code=fs.readFileSync(path.join(dir,manifest.main),'utf8');
@@ -135,10 +135,10 @@ test('Text editing protects locked ancestors and rechecks selection after loadin
 });
 
 test('Template and multi-agent scenes share the Figma import contract',async()=>{
-  const {fromDesign}=require('../src/template.js');
-  const D=globalThis.AtlasDesign, team=require('../src/team.js');
+  const {fromDesign}=require('../src/craft/template.js');
+  const D=globalThis.AtlasDesign, team=require('../src/export/team.js');
   const templates=Object.keys(D.types).map(type=>fromDesign({...D.initial(),type}));
-  const series=await Promise.all(require('../tools/export-figures.js').tasks.map(entry=>entry[1]).map(async task=>(await team.run(task)).scene));
+  const series=await Promise.all([require('../samples/orchestra.json'),require('../samples/recall.json')].map(async task=>(await team.run(task)).scene));
   for(const batch of [templates,series]){
     const f=sandbox();
     const result=await f.importFile(batch);

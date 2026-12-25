@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {spawnSync}=require('node:child_process'),{createHash}=require('node:crypto');
-const {empty,session}=require('../src/session');
+const {empty,session}=require('../src/picker/session');
 const script=require.resolve('../tools/agent');
 const key=rows=>createHash('sha256').update(JSON.stringify(rows.map(r=>[r.id,r.title]))).digest('hex');
 function setup(t){
