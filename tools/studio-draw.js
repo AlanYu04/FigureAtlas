@@ -14,6 +14,7 @@ const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { pathToFileURL } = require('node:url');
 const { execFileSync, spawn } = require('node:child_process');
 
 const rootDir = path.resolve(__dirname, '..');
@@ -28,8 +29,9 @@ const ALL_AXES = ['task', 'layout', 'style', 'colors', 'palette', 'icons', 'font
 
 const usage = [
   '用法:',
+  '  node tools/studio-draw.js presets                                                # 查看内置可选风格参考包（含作者预存风格）',
   '  node tools/studio-draw.js start <workDir> --role <方法|动机|宣传首图|实验> --brief "<一句话图意>" [--keywords "词1,词2"] [--axes "layout,style,colors,icons" | all] [--per-axis 10]',
-  '  node tools/studio-draw.js gate <workDir> [--bypass "<用户明确授权跳过原因>"] [--no-finish]',
+  '  node tools/studio-draw.js gate <workDir> [--preset <风格ID>] [--bypass "<用户明确授权跳过原因>"] [--no-finish]',
   '  node tools/studio-draw.js gate <pickerURL|sessionDir> <workDir> [--bypass "<原因>"] [--previews <dir>]',
   '  node tools/studio-draw.js icons <关键词> [--category <分类>] [--color-only] [--limit 12]',
   '  node tools/studio-draw.js build <script.js|scene.json> <workDir> --stage <1|2|3> [--wireframe] [--required "词1,词2"] [--allow-small-font]',
@@ -38,6 +40,33 @@ const usage = [
   '  node tools/studio-draw.js stop <workDir>',
   '  node tools/studio-draw.js check <workDir>',
 ].join('\n');
+
+function loadPresetIndex() {
+  const idxPath = path.join(rootDir, 'presets', 'index.json');
+  if (!fs.existsSync(idxPath)) return { version: 1, note: '', presets: [] };
+  return JSON.parse(fs.readFileSync(idxPath, 'utf8'));
+}
+
+function loadPreset(id) {
+  const clean = String(id || '').trim();
+  if (!/^[a-z0-9-]+$/i.test(clean)) throw Error(`非法风格 ID: ${clean}`);
+  const filePath = path.join(rootDir, 'presets', `${clean}.json`);
+  if (!fs.existsSync(filePath)) {
+    const avail = loadPresetIndex().presets.map(p => p.id).join(', ');
+    throw Error(`未找到预存风格 "${clean}"。可用可选风格参考: ${avail || '(无)'}`);
+  }
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+function cmdPresets() {
+  const idx = loadPresetIndex();
+  console.log(JSON.stringify({
+    ok: true,
+    note: idx.note,
+    count: idx.presets.length,
+    presets: idx.presets,
+  }, null, 2));
+}
 
 function sha256(data) {
   return crypto.createHash('sha256').update(data).digest('hex');
@@ -70,20 +99,50 @@ function splitList(val) {
 }
 
 function findChrome() {
-  const envBin = process.env.FIGUREATLAS_CHROME;
+  const envBin = process.env.FIGUREATLAS_CHROME || process.env.CHROME_PATH;
   if (envBin && fs.existsSync(envBin)) return envBin;
-  const candidates = [
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Google Chrome Beta.app/Contents/MacOS/Google Chrome Beta',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-    '/usr/bin/google-chrome',
-    '/usr/bin/google-chrome-stable',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-  ];
+  const candidates = [];
+  if (process.platform === 'darwin') {
+    candidates.push(
+      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      '/Applications/Google Chrome Beta.app/Contents/MacOS/Google Chrome Beta',
+      '/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary',
+      '/Applications/Chromium.app/Contents/MacOS/Chromium',
+      '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+      '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser'
+    );
+  } else if (process.platform === 'win32') {
+    const roots = [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean);
+    const rels = [
+      ['Google', 'Chrome', 'Application', 'chrome.exe'],
+      ['Microsoft', 'Edge', 'Application', 'msedge.exe'],
+      ['BraveSoftware', 'Brave-Browser', 'Application', 'brave.exe'],
+      ['Chromium', 'Application', 'chrome.exe'],
+    ];
+    for (const r of roots) for (const rel of rels) candidates.push(path.join(r, ...rel));
+  } else {
+    candidates.push(
+      '/usr/bin/google-chrome',
+      '/usr/bin/google-chrome-stable',
+      '/usr/bin/chromium',
+      '/usr/bin/chromium-browser',
+      '/snap/bin/chromium',
+      '/usr/bin/microsoft-edge',
+      '/usr/bin/brave-browser'
+    );
+  }
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
+  }
+  const names = process.platform === 'win32'
+    ? ['chrome.exe', 'msedge.exe']
+    : ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge'];
+  const locator = process.platform === 'win32' ? 'where' : 'which';
+  for (const bin of names) {
+    try {
+      const out = execFileSync(locator, [bin], { stdio: 'pipe', timeout: 3000 }).toString('utf8').split(/\r?\n/)[0].trim();
+      if (out && fs.existsSync(out)) return out;
+    } catch {}
   }
   return null;
 }
@@ -103,7 +162,7 @@ function renderHtmlToPng(htmlText, pngPath, width, height, scale = 2) {
       `--force-device-scale-factor=${scale}`,
       `--window-size=${width},${height}`,
       `--screenshot=${absPng}`,
-      `file://${tmpHtml}`,
+      pathToFileURL(tmpHtml).href,
     ], { stdio: 'pipe', timeout: 30000 });
     if (fs.existsSync(absPng) && fs.statSync(absPng).size > 0) {
       return { renderer: 'chrome-headless', width: width * scale, height: height * scale };
@@ -139,7 +198,7 @@ function renderSvgToPng(svgPath, pngPath, scale = 2) {
       return { renderer: 'qlmanage', width, height };
     }
   }
-  throw Error('未找到可用的 SVG 渲染器（需要 Chrome/Chromium 或 macOS qlmanage）');
+  throw Error('未找到可用的 SVG 渲染器（请安装 Chrome / Chromium / Edge，或通过环境变量 FIGUREATLAS_CHROME 指定浏览器路径）');
 }
 
 function findFreePort() {
@@ -280,7 +339,7 @@ async function cmdStart(pos, flags) {
     perAxis,
     sections: st1.sections,
     totalCards: (st1.sections || []).reduce((s, x) => s + x.total, 0),
-    sshTunnelHint: `ssh -fNT -L 127.0.0.1:${port}:127.0.0.1:${port} macmini-zt`,
+    sshTunnelHint: `ssh -fNT -L 127.0.0.1:${port}:127.0.0.1:${port} <your-remote-host>`,
     nextStep: `请把 ${url} 发给作者选图，停下等作者回复「选好了/结束了」，然后执行 node tools/studio-draw.js gate "${absWork}"。`,
   }, null, 2));
 }
@@ -362,13 +421,13 @@ function renderKeepVsSkipSheet(kept, skipped, outPng) {
   const esc = s => String(s || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const card = (x, badgeCls) => `
     <div class="c">
-      <div class="img"><img src="file://${esc(x.previewPath)}"></div>
+      <div class="img"><img src="${esc(pathToFileURL(x.previewPath).href)}"></div>
       <div class="m"><span class="b ${badgeCls}">${esc(x.axis || '')}</span><span>${esc(x.id)}${x.layout ? ' · ' + esc(x.layout) : ''}</span></div>
     </div>`;
   const rowsK = Math.ceil(kList.length / 3), rowsS = Math.ceil(sList.length / 3);
   const height = 100 + rowsK * 236 + (sList.length ? 46 + rowsS * 236 : 0);
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-    html,body{margin:0;padding:14px;background:#f4f6f9;font-family:"Avenir Next",Arial,sans-serif;color:#112233;box-sizing:border-box;width:1360px}
+    html,body{margin:0;padding:14px;background:#f4f6f9;font-family:"Avenir Next","Segoe UI","Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#112233;box-sizing:border-box;width:1360px}
     h2{margin:4px 0 10px;font-size:18px;font-weight:700}
     h2.k{color:#0E7C6B} h2.s{color:#C93D34;margin-top:18px}
     .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -397,10 +456,10 @@ async function cmdGate(pos, flags) {
     if (fs.existsSync(pJson)) {
       pickerMeta = JSON.parse(fs.readFileSync(pJson, 'utf8'));
       target = pickerMeta.url || pickerMeta.studioDir;
-    } else if (flags.bypass) {
+    } else if (flags.bypass || flags.preset) {
       target = 'none';
     } else {
-      throw Error(`未在 ${workDir} 找到 picker.json；请先运行 start 或传入 <pickerURL|sessionDir> <workDir>`);
+      throw Error(`未在 ${workDir} 找到 picker.json；请先运行 start 或使用 --preset <风格ID> 或传入 <pickerURL|sessionDir> <workDir>`);
     }
   }
   if (!target || !workDir) throw Error(usage);
@@ -410,6 +469,56 @@ async function cmdGate(pos, flags) {
   if (!pickerMeta) {
     const pJson = path.join(absWork, 'picker.json');
     if (fs.existsSync(pJson)) pickerMeta = JSON.parse(fs.readFileSync(pJson, 'utf8'));
+  }
+
+  if (flags.preset) {
+    const preset = loadPreset(flags.preset);
+    const role = flags.role || '方法';
+    const pal = [
+      ...(preset.palette?.primaryAccents || []),
+      ...(preset.palette?.islands || []),
+      preset.palette?.semanticAccent,
+    ].filter(Boolean);
+    const pack = {
+      version: 2,
+      mode: 'preset-reference',
+      optionalReference: true,
+      presetId: preset.id,
+      preset,
+      createdAt: new Date().toISOString(),
+      source: `presets/${preset.id}.json`,
+      revision: null,
+      role,
+      keywords: [],
+      layoutPicks: [],
+      picks: [],
+      skipped: [],
+      palette: pal,
+      profile: {
+        prefer: [],
+        avoid: preset.skeleton?.avoid || [],
+        font: preset.typography?.font || 'Avenir Next',
+        density: 'dense',
+      },
+    };
+    pack.gateToken = sha256(JSON.stringify(pack)).slice(0, 24);
+    const packPath = path.join(absWork, 'brief-pack.json');
+    fs.writeFileSync(packPath, JSON.stringify(pack, null, 2) + '\n', { mode: 0o600 });
+    console.log(JSON.stringify({
+      ok: true,
+      blocked: false,
+      mode: 'preset-reference',
+      optionalReference: true,
+      presetId: preset.id,
+      presetName: preset.name,
+      preview: preset.preview ? path.join(rootDir, preset.preview) : null,
+      briefPack: packPath,
+      gateToken: pack.gateToken,
+      role,
+      palette: pack.palette,
+      nextStep: `已载入可选预存参考风格「${preset.name}」（仅作起步参考，作者随时可在对话中覆盖任何细节）。请先查看示例预览 ${preset.preview || ''} 吃透骨架与色阶，再按 Stage 1 -> Stage 2 -> Stage 3 绘制。`,
+    }, null, 2));
+    return;
   }
 
   if (flags.bypass) {
@@ -577,7 +686,7 @@ async function cmdGate(pos, flags) {
       font: prof.mix?.font || prof.priorStyle?.font || 'Avenir Next',
       density: prof.mix?.density || 'regular',
     },
-    nextStep: '门禁已通过！动笔前务必：(1) 用看图工具打开 keep-vs-skip.png 做 4 角度留弃视觉审美归因；(2) 重点细看 layoutPicks 里的原图，明确点名借鉴哪一张的非对称构图骨架，严禁退回四平八稳 1-2-3-4 套框模板！',
+    nextStep: '门禁已通过！动笔前务必：(1) 用看图工具打开 keep-vs-skip.png 做 4 角度留弃视觉审美归因；(2) 重点细看 layoutPicks 里的原图，明确点名借鉴作者留下的构图骨架；所有视觉风格一律以作者本次选图和指令为最高优先，默认无边框高对比积木仅作为可选参考基线。',
   };
   pack.gateToken = sha256(JSON.stringify({ rev: pack.revision, ids: enrichedPicks.map(p => p.id), role: pack.role })).slice(0, 24);
   const outPath = path.join(absWork, 'brief-pack.json');
@@ -781,11 +890,11 @@ function cmdCompare(pos, flags) {
   const cardH = Math.round(1280 * (rendered[0].height / rendered[0].width));
   const totalH = 24 + rendered.length * (cardH + 56);
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-    html,body{margin:0;padding:12px;background:#f4f6f9;font-family:"Avenir Next",Arial,sans-serif;width:1320px;box-sizing:border-box}
+    html,body{margin:0;padding:12px;background:#f4f6f9;font-family:"Avenir Next","Segoe UI","Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;width:1320px;box-sizing:border-box}
     .c{background:#fff;border-radius:12px;padding:10px;margin-bottom:14px}
     .t{font-size:17px;font-weight:700;color:#112233;margin:0 0 8px}
     img{display:block;width:100%;height:auto}
-  </style></head><body>${rendered.map(r => `<div class="c"><div class="t">Theme: ${esc(r.theme)}</div><img src="file://${esc(r.png)}"></div>`).join('')}</body></html>`;
+  </style></head><body>${rendered.map(r => `<div class="c"><div class="t">Theme: ${esc(r.theme)}</div><img src="${esc(pathToFileURL(r.png).href)}"></div>`).join('')}</body></html>`;
   const cmpPath = path.join(absWork, 'themes-compare.png');
   const stitched = renderHtmlToPng(html, cmpPath, 1320, Math.min(3600, totalH), 1);
   console.log(JSON.stringify({ ok: true, themes: rendered, compareSheet: stitched ? cmpPath : null }, null, 2));
@@ -828,7 +937,8 @@ async function main() {
     console.log(usage);
     return;
   }
-  if (cmd === 'start') await cmdStart(pos, flags);
+  if (cmd === 'presets') cmdPresets();
+  else if (cmd === 'start') await cmdStart(pos, flags);
   else if (cmd === 'stop') cmdStop(pos);
   else if (cmd === 'gate') await cmdGate(pos, flags);
   else if (cmd === 'icons') cmdIcons(pos, flags);

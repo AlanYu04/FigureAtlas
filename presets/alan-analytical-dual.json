@@ -1,0 +1,57 @@
+{
+  "id": "alan-analytical-dual",
+  "name": "Alan · 左曲线右双流算法风",
+  "nameEn": "Alan · Analytical Curve + Dual-Case Flow",
+  "author": "AlanYu04",
+  "optionalReference": true,
+  "disclaimer": "作者实测美学参考基线（可选起步风格），仅在作者主动选用或未指定细节偏好时生效；用户本轮选图与指令永远优先。",
+  "bestFor": [
+    "算法机制 + 理论收益曲线结合的 ICML / NeurIPS 方法总览图",
+    "需要同时展示「正常分支 vs 异常/边界分支」或「小模型 vs 大模型协同」的推理/训练系统图"
+  ],
+  "skeleton": {
+    "pattern": "left-analytical-column-right-dual-case-lanes",
+    "description": "Left ~29% vertical column hosting an exact mathematical curve, theorem/formula box, and empirical speedup bar; right ~71% split into two aligned horizontal case lanes (Case A vs Case B) with sweeping KV/state feedback arcs and a unified bottom state legend bar.",
+    "avoid": ["symmetrical-4-column-grid", "abstract-empty-boxes", "cartoon-clutter-on-math-figures"]
+  },
+  "palette": {
+    "background": "#FFFFFF",
+    "ink": "#162436",
+    "secondaryInk": "#33485E",
+    "neutralChip": "#EEF2F7",
+    "islands": ["#F2F5FA", "#FBF4EA", "#EDF5FD"],
+    "primaryAccents": ["#5B45A8", "#1E5BB8"],
+    "semanticCues": {
+      "accept": "#156A5D",
+      "reject": "#A93833",
+      "resample": "#B35314"
+    },
+    "ratioRule": "Pure white inner cards over whisper-soft islands; two distinct primary hues separate small/draft vs large/target models; muted semantic cues reserved strictly for token/state outcomes."
+  },
+  "typography": {
+    "font": "Avenir Next",
+    "fallbackStack": "Avenir Next, Segoe UI, Inter, PingFang SC, Microsoft YaHei, sans-serif",
+    "boldDefault": true,
+    "minFontPx": 14,
+    "zeroTinyGreySubtitles": true,
+    "mathClarity": "Prefer clean Unicode subscripts (q₁, p₅, xᵢ, α, γ) and avoid raw LaTeX braces."
+  },
+  "primitives": {
+    "borderMode": "borderless",
+    "modelGlyph": "vertical-layer-bars-by-scale",
+    "interStageArrows": "blockArrow",
+    "feedbackArrows": "curvedArrow",
+    "iconStyle": "minimal-geometric-or-vector"
+  },
+  "density": {
+    "targetWhitespace": 0.43,
+    "zeroBlankPlaceholders": true,
+    "notes": "Plot real mathematical curves and concrete token/data examples rather than generic placeholders."
+  },
+  "preview": "media/showcase/icml-specdec-final.png",
+  "editableExamples": {
+    "svg": "media/showcase/icml-specdec.svg",
+    "pptx": "media/showcase/icml-specdec.pptx",
+    "figmaJson": "media/showcase/icml-specdec.scene.json"
+  }
+}

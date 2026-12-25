@@ -1,0 +1,53 @@
+{
+  "id": "alan-clockwise-loop",
+  "name": "Alan · 无边框闭环总览风",
+  "nameEn": "Alan · Borderless Clockwise Loop",
+  "author": "AlanYu04",
+  "optionalReference": true,
+  "disclaimer": "作者实测美学参考基线（可选起步风格），仅在作者主动选用或未指定细节偏好时生效；用户本轮选图与指令永远优先。",
+  "bestFor": [
+    "系统框架与多模块闭环方法总览图（Method Overview）",
+    "包含人机协作、多智能体交互或渐进式迭代流程的论文首图（Teaser）"
+  ],
+  "skeleton": {
+    "pattern": "asymmetric-2-over-1-clockwise-loop",
+    "description": "Top-left primary input/gate island + top-right larger craft/critic island + bottom full-width memory & progressive stages island, linked by sculpted clockwise block arrows (A -> B -> C -> A).",
+    "avoid": ["symmetrical-4-column-grid", "triple-nested-strokes", "empty-placeholder-mini-boxes"]
+  },
+  "palette": {
+    "background": "#FFFFFF",
+    "ink": "#162436",
+    "secondaryInk": "#33465B",
+    "neutralChip": "#EEF2F7",
+    "islands": ["#EBF3FC", "#FBF3E8", "#EEF2F6"],
+    "primaryAccents": ["#1E5BB8", "#C85E18"],
+    "semanticAccent": "#156A5D",
+    "ratioRule": "70%+ pure white and calm neutral slate surfaces; max 2 primary hues + 1 supporting semantic accent; never assign rainbow colors to uniform small chips."
+  },
+  "typography": {
+    "font": "Avenir Next",
+    "fallbackStack": "Avenir Next, Segoe UI, Inter, PingFang SC, Microsoft YaHei, sans-serif",
+    "boldDefault": true,
+    "minFontPx": 14,
+    "zeroTinyGreySubtitles": true
+  },
+  "primitives": {
+    "borderMode": "borderless",
+    "islandShadow": "#E9EEF4",
+    "interIslandArrows": "blockArrow",
+    "internalArrows": "curvedArrow / sArrow",
+    "iconStyle": "color-fluent",
+    "iconQueryHint": "--color-only"
+  },
+  "density": {
+    "targetWhitespace": 0.45,
+    "zeroBlankPlaceholders": true,
+    "notes": "Every miniature diagram and stage card must carry real module labels, counts, or mechanisms."
+  },
+  "preview": "media/showcase/v4_1-final.png",
+  "editableExamples": {
+    "svg": "media/showcase/figureatlas-method.svg",
+    "pptx": "media/showcase/figureatlas-method.pptx",
+    "figmaJson": "media/showcase/figureatlas-method.scene.json"
+  }
+}

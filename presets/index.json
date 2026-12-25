@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "note": "Optional curated style presets shipped with FigureAtlas. Author presets are provided strictly as opt-in starting references — your own Keep/Skip picker votes and explicit chat instructions always take priority.",
+  "presets": [
+    {
+      "id": "alan-clockwise-loop",
+      "name": "Alan · 无边框闭环总览风",
+      "nameEn": "Alan · Borderless Clockwise Loop",
+      "author": "AlanYu04 (Author Reference)",
+      "optionalReference": true,
+      "recommendedRoles": ["方法", "宣传首图"],
+      "preview": "media/showcase/v4_1-final.png",
+      "summary": "上二下一顺时针演进闭环、零外边框色岛、全加粗清晰字阶、高学术密度、克制 2+1 暖冷配色与开源彩色矢量角色。",
+      "summaryEn": "Asymmetric 2-over-1 clockwise evolution loop, borderless soft islands, bold high-contrast typography, high academic density, restrained 2+1 palette, and native color vector characters."
+    },
+    {
+      "id": "alan-analytical-dual",
+      "name": "Alan · 左曲线右双流算法风",
+      "nameEn": "Alan · Analytical Curve + Dual-Case Flow",
+      "author": "AlanYu04 (Author Reference)",
+      "optionalReference": true,
+      "recommendedRoles": ["方法", "实验"],
+      "preview": "media/showcase/icml-specdec-final.png",
+      "summary": "左侧数学解析曲线纵栏 + 右侧上下双案例并行流 + 底部统一状态图例；无边框柔和色岛，双模型主色（浅紫 vs 深蓝）与精确公式标注。",
+      "summaryEn": "Left analytical math/gain column paired with right dual parallel case lanes and a unified bottom state legend; borderless soft islands, two-model hue contrast, and exact mathematical annotations."
+    },
+    {
+      "id": "classic-journal-clean",
+      "name": "经典期刊 · 细线极简学术风（对照参考）",
+      "nameEn": "Classic Journal · Crisp Hairline Minimal (Alternative)",
+      "author": "FigureAtlas Built-in Alternative",
+      "optionalReference": true,
+      "recommendedRoles": ["方法", "动机", "实验"],
+      "preview": "samples/architecture.svg",
+      "summary": "纯白底板、1px 柔和细描边、克制单主色（深海蓝/墨青）、极简线框矢量图标；适合偏爱传统 Nature/Science 或极简线条风格的作者。",
+      "summaryEn": "Pure white canvas, crisp 1px slate hairlines, restrained single accent hue, and clean monochrome line icons—built for authors who prefer classic journal minimalism over color islands."
+    }
+  ]
+}

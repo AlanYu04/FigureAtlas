@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FigureAtlas — From AI Draft to Editable Paper Figure</title>
+<style>
+  :root {
+    --paper: #FAFAF8;
+    --surface: #FFFFFF;
+    --surface-subtle: #F2F4F7;
+    --ink: #162436;
+    --ink-secondary: #485B70;
+    --ink-muted: #6C7E93;
+    --hairline: rgba(22, 36, 54, 0.09);
+    --hairline-strong: rgba(22, 36, 54, 0.16);
+    --accent: #1E5BB8;
+    --accent-hover: #164896;
+    --accent-soft: #EBF3FC;
+    --bad-bg: #F7E3E2;
+    --bad-ink: #9E3A35;
+    --mid-bg: #EEF2F7;
+    --mid-ink: #33465B;
+    --good-bg: #D8F0EA;
+    --good-ink: #156A5D;
+    --font-sans: "Avenir Next", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 140ms var(--ease);
+  }
+  a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+  button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Quiet Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(250, 250, 248, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .brand-name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .nav-links a { color: var(--ink-secondary); }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+  .lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-sm);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .lang-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: var(--ink-secondary);
+    transition: background-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(22, 36, 54, 0.08);
+  }
+
+  /* Main Container */
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 36px 28px 72px;
+  }
+
+  /* Editorial Header */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .hero-copy { max-width: 780px; }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .hero p {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--ink-secondary);
+  }
+  .mode-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-group {
+    display: inline-flex;
+    padding: 4px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    gap: 2px;
+  }
+  .mode-btn {
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    transition: background-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  .mode-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(22, 36, 54, 0.08);
+  }
+
+  /* Stepper Bar */
+  .stepper-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .steps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+  }
+  .step-pill:hover {
+    border-color: var(--hairline-strong);
+    color: var(--ink);
+  }
+  .step-pill.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.72;
+  }
+  .kbd-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 6px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--surface);
+    border: 1px solid var(--hairline-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    color: var(--ink-secondary);
+  }
+
+  /* Interactive Proof Stage Grid */
+  .stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .proof-frame {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: 16px;
+    box-shadow: 0 2px 14px rgba(22, 36, 54, 0.04);
+  }
+  .proof-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--hairline);
+    flex-wrap: wrap;
+  }
+  .proof-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .proof-index {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+  }
+  .proof-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .status-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .status-bad { background: var(--bad-bg); color: var(--bad-ink); }
+  .status-mid { background: var(--mid-bg); color: var(--mid-ink); }
+  .status-good { background: var(--good-bg); color: var(--good-ink); }
+
+  .proof-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wf-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink-secondary);
+    background: var(--surface);
+    transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+  .wf-toggle.visible { display: inline-flex; }
+  .wf-toggle.on {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .canvas-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 820;
+    background: #FFFFFF;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid rgba(22, 36, 54, 0.06);
+  }
+  .canvas-box img.stage-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: opacity 220ms var(--ease);
+  }
+
+  /* Split Curtain Compare View */
+  .compare-wrap {
+    display: none;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 820;
+    background: #FFFFFF;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid rgba(22, 36, 54, 0.06);
+    user-select: none;
+    touch-action: none;
+  }
+  .compare-wrap.active { display: block; }
+  .canvas-box.hidden { display: none; }
+  .compare-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .compare-overlay {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 50% 0 0);
+    background: #FFFFFF;
+  }
+  .compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--accent);
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+  .compare-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    border-radius: 19px;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    box-shadow: 0 2px 10px rgba(22, 36, 54, 0.16);
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    cursor: ew-resize;
+  }
+  .compare-label {
+    position: absolute;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(22, 36, 54, 0.84);
+    color: #FFFFFF;
+    pointer-events: none;
+  }
+  .compare-label.left { left: 12px; }
+  .compare-label.right { right: 12px; background: rgba(30, 91, 184, 0.9); }
+
+  /* Right Editorial Inspector */
+  .inspector {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .quote-block {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--surface-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  }
+  .quote-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .quote-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .insp-sec h3 {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .insp-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .rule-box {
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    border-radius: var(--r-sm);
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .rule-box strong {
+    display: block;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    gap: 8px;
+  }
+  .nav-step-btn {
+    padding: 7px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hairline-strong);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--surface);
+    transition: background-color 140ms var(--ease);
+  }
+  .nav-step-btn:hover:not(:disabled) { background: var(--surface-subtle); }
+  .nav-step-btn:disabled { opacity: 0.35; cursor: default; }
+
+  /* Section Spacing */
+  .section {
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid var(--hairline);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sec-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+
+  /* Empirical Taste Section */
+  .taste-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .stat-val {
+    font-size: 28px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .stat-val.accent { color: var(--accent); }
+  .stat-sub {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+  }
+
+  .skeleton-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .skeleton-card h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .skeleton-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+  .skeleton-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 6 Rules Grid */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .rule-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+  }
+  .rule-idx {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .rule-card h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .rule-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  /* Feedback Cheat Sheet Table */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th {
+    text-align: left;
+    padding: 12px 18px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--hairline);
+  }
+  td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink-secondary);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.strong { color: var(--ink); font-weight: 500; }
+
+  /* Deliverables Bar */
+  .deliverables {
+    margin-top: 44px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .deliv-copy h3 {
+    margin: 0 0 4px;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .deliv-copy p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+  .deliv-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dl-btn {
+    padding: 8px 14px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+  .dl-btn:hover {
+    background: var(--surface-subtle);
+    text-decoration: none;
+  }
+  .dl-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .dl-btn.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 1024px) {
+    .stage-grid, .taste-grid { grid-template-columns: 1fr; }
+    .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 12px 16px; }
+    .wrap { padding: 24px 16px 56px; }
+    .hero h1 { font-size: 24px; }
+    .nav-links, .kbd-hint, .brand-sub { display: none; }
+    .rules-grid, .stat-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-name">FigureAtlas</span>
+      <span class="brand-sub" data-i18n="brandSub">Real Human-Agent Figure Walkthrough</span>
+    </div>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#proof" data-i18n="navProof">Evolution</a>
+        <a href="#taste" data-i18n="navTaste">Taste Gate</a>
+        <a href="#rules" data-i18n="navRules">6 Rules</a>
+        <a id="docLink" href="docs/WALKTHROUGH_ZH.md" data-i18n="navDoc">Full Log</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="langZh" type="button">中文</button>
+        <button class="lang-btn" id="langEn" type="button">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="proof">
+    <div class="hero-copy">
+      <h1 data-i18n="heroTitle">从“AI 味丑图”到顶会方法图：真实 5 轮演进实录</h1>
+      <p data-i18n="heroDesc">不藏拙、不跳过中间废稿——直接点击版本或拖动滑块，看一次真实人机协作如何用选图门禁与 4 轮精准修改，把呆板套框变成 0 告警、四格式可编辑的顶会论文图。</p>
+    </div>
+    <div class="mode-bar">
+      <div class="mode-group" role="tablist">
+        <button class="mode-btn active" id="modeStep" type="button" data-i18n="modeStep">逐版演进 (01–05)</button>
+        <button class="mode-btn" id="modeCompare" type="button" data-i18n="modeCompare">拖动对比 (v1 vs v4.1)</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stepper-row" id="stepperRow">
+    <div class="steps" id="stepTabs" role="tablist"></div>
+    <div class="kbd-hint">
+      <kbd>←</kbd><kbd>→</kbd>
+      <span data-i18n="kbdHint">切换版本</span>
+    </div>
+  </div>
+
+  <section class="stage-grid">
+    <div class="proof-frame">
+      <div class="proof-meta">
+        <div class="proof-title-row">
+          <span class="proof-index" id="proofIndex">01 / 05</span>
+          <span class="proof-name" id="proofName"></span>
+          <span class="status-badge" id="proofBadge"></span>
+        </div>
+        <div class="proof-tools">
+          <button class="wf-toggle" id="wfToggle" type="button" data-i18n="wfToggle">查看 Stage 1 黑白线框</button>
+        </div>
+      </div>
+
+      <!-- Single-stage proof canvas -->
+      <div class="canvas-box" id="canvasBox">
+        <img class="stage-img" id="stageImg" src="media/showcase/v1-ai-default.png" alt="FigureAtlas walkthrough stage">
+      </div>
+
+      <!-- Drag-to-compare curtain (v1 vs v4.1) -->
+      <div class="compare-wrap" id="compareWrap">
+        <img class="compare-img" src="media/showcase/v4_1-final.png" alt="v4.1 Final">
+        <div class="compare-overlay" id="compareOverlay">
+          <img class="compare-img" src="media/showcase/v1-ai-default.png" alt="v1 AI Default">
+        </div>
+        <div class="compare-divider" id="compareDivider"></div>
+        <div class="compare-handle" id="compareHandle" aria-label="Drag to compare">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M5.5 3.5L2 8L5.5 12.5M10.5 3.5L14 8L10.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="compare-label left" data-i18n="cmpLeft">v1 · AI 惯性初稿</span>
+        <span class="compare-label right" data-i18n="cmpRight">v4.1 · 顶会定稿</span>
+      </div>
+    </div>
+
+    <aside class="inspector">
+      <blockquote class="quote-block">
+        <div class="quote-label" data-i18n="lblQuote">本轮作者反馈</div>
+        <div class="quote-text" id="inspQuote"></div>
+      </blockquote>
+
+      <div class="insp-sec">
+        <h3 data-i18n="lblDiag">核心诊断</h3>
+        <ul class="insp-list" id="inspDiag"></ul>
+      </div>
+
+      <div class="insp-sec">
+        <h3 data-i18n="lblChange">改动动作</h3>
+        <ul class="insp-list" id="inspChange"></ul>
+      </div>
+
+      <div class="rule-box">
+        <strong data-i18n="lblRule">沉淀进系统的硬规矩</strong>
+        <span id="inspRule"></span>
+      </div>
+
+      <div class="step-nav" id="stepNav">
+        <button class="nav-step-btn" id="prevBtn" type="button" data-i18n="prevBtn">← 上一版</button>
+        <button class="nav-step-btn" id="nextBtn" type="button" data-i18n="nextBtn">下一版 →</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Section 2: Empirical Taste Gate -->
+  <section class="section" id="taste">
+    <div class="sec-head">
+      <h2 data-i18n="tasteTitle">第 0 幕：为什么动笔前先刷 2 分钟纯图？</h2>
+      <p data-i18n="tasteSub">对比「留下的」和「跳过的」，比写 500 字审美提示词更准</p>
+    </div>
+
+    <div class="taste-grid">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="s1Lbl">纯图刷卡样本</span>
+          <span class="stat-val">65</span>
+          <span class="stat-sub" data-i18n="s1Sub">去图注干扰，纯凭视觉留 29 / 弃 36</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="s2Lbl">留白率实测差异</span>
+          <span class="stat-val accent">46% vs 55%</span>
+          <span class="stat-sub" data-i18n="s2Sub">留下图更紧凑高密度，直接否掉空荡海报</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="s3Lbl">库内原生矢量调用</span>
+          <span class="stat-val">9</span>
+          <span class="stat-sub" data-i18n="s3Sub">含 5 个彩色卡通角色，可无损进 PPT / Figma</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="s4Lbl">终稿门禁自检</span>
+          <span class="stat-val">0</span>
+          <span class="stat-sub" data-i18n="s4Sub">0 重叠 · 0 告警 · 338/338 自动化测试通过</span>
+        </div>
+      </div>
+
+      <div class="skeleton-card">
+        <div>
+          <h3 data-i18n="skTitle">留弃归因锁定的构图跃迁（抽象骨架对照）</h3>
+          <p data-i18n="skDesc">为保护第三方论文版权，公开日志用抽象几何示意对比「AI 默认套框」与「本次点名复刻的非对称闭环骨架」。</p>
+        </div>
+        <svg class="skeleton-svg" viewBox="0 0 680 218" xmlns="http://www.w3.org/2000/svg" aria-label="Layout skeleton comparison">
+          <!-- Left: AI Default -->
+          <rect x="4" y="8" width="302" height="202" rx="12" fill="#F8FAFC" stroke="rgba(22,36,54,0.12)"/>
+          <text id="svgLeftLbl" x="20" y="34" font-size="13" font-weight="600" fill="#9E3A35">AI Default · Skipped</text>
+          <rect x="20" y="50" width="58" height="122" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="27" y="64" width="44" height="36" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="27" y="108" width="44" height="50" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="92" y="50" width="58" height="122" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="99" y="64" width="44" height="36" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="99" y="108" width="44" height="50" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="164" y="50" width="58" height="122" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="171" y="64" width="44" height="36" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="171" y="108" width="44" height="50" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="236" y="50" width="58" height="122" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="243" y="64" width="44" height="36" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <rect x="243" y="108" width="44" height="50" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+          <path d="M80 111 H90 M152 111 H162 M224 111 H234" stroke="#94A3B8" stroke-width="2"/>
+          <text id="svgLeftCap" x="155" y="195" text-anchor="middle" font-size="12" fill="#6C7E93">1-2-3-4 equal nested boxes</text>
+
+          <!-- Center Arrow -->
+          <path d="M320 105 H344 V98 L360 109 L344 120 V113 H320 Z" fill="#1E5BB8"/>
+
+          <!-- Right: Kept Asymmetric Loop -->
+          <rect x="374" y="8" width="302" height="202" rx="12" fill="#FFFFFF" stroke="#1E5BB8" stroke-width="1.5"/>
+          <text id="svgRightLbl" x="390" y="34" font-size="13" font-weight="600" fill="#1E5BB8">Kept Anchor · Adopted</text>
+          <!-- Island A -->
+          <rect x="390" y="48" width="122" height="68" rx="10" fill="#EBF3FC"/>
+          <text x="451" y="86" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E5BB8">A · Gate</text>
+          <!-- Island B -->
+          <rect x="532" y="48" width="128" height="68" rx="10" fill="#FBF3E8"/>
+          <text x="596" y="86" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8D3D0A">B · Craft &amp; Critics</text>
+          <!-- Island C -->
+          <rect x="390" y="132" width="270" height="44" rx="10" fill="#EEF2F6"/>
+          <text x="525" y="159" text-anchor="middle" font-size="12.5" font-weight="600" fill="#162436">C · Memory &amp; 3-Stage Loop</text>
+          <!-- Clockwise arrows with crisp arrowheads -->
+          <path d="M514 82 H524" stroke="#1E5BB8" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="523,77 531,82 523,87" fill="#1E5BB8"/>
+          <path d="M596 118 V124" stroke="#C85E18" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="591,123 596,131 601,123" fill="#C85E18"/>
+          <path d="M446 130 V124" stroke="#156A5D" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="441,125 446,117 451,125" fill="#156A5D"/>
+          <text id="svgRightCap" x="525" y="195" text-anchor="middle" font-size="12" fill="#485B70">Borderless 2-over-1 clockwise loop</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: 6 Anti-AI-Slop Rules -->
+  <section class="section" id="rules">
+    <div class="sec-head">
+      <h2 data-i18n="rulesTitle">沉淀进 FigureAtlas 的六条反 AI 味硬规矩</h2>
+      <p data-i18n="rulesSub">每一条都来自这轮真实踩坑，已固化为默认积木样式与自动门禁</p>
+    </div>
+    <div class="rules-grid" id="rulesGrid"></div>
+  </section>
+
+  <!-- Section 4: Critique Playbook -->
+  <section class="section">
+    <div class="sec-head">
+      <h2 data-i18n="playTitle">读者可直接抄的「高杠杆改图口诀」</h2>
+      <p data-i18n="playSub">同样提意见，具体指向构图、边框、字阶和色比，往往 3 轮就能定稿</p>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 34%;" data-i18n="thBad">低效模糊说法</th>
+            <th data-i18n="thGood">一改就见效的高杠杆指令</th>
+          </tr>
+        </thead>
+        <tbody id="playBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Deliverables -->
+  <section class="deliverables">
+    <div class="deliv-copy">
+      <h3 data-i18n="dlTitle">下载本图的真实可编辑源稿</h3>
+      <p data-i18n="dlDesc">所有文字、色块、箭头与 9 个开源彩色矢量图标均为独立具名图层，导入后无需重画。</p>
+    </div>
+    <div class="deliv-links">
+      <a class="dl-btn primary" href="media/showcase/figureatlas-method.pptx" download>PowerPoint (.pptx)</a>
+      <a class="dl-btn" href="media/showcase/figureatlas-method.svg" download>Vector (.svg)</a>
+      <a class="dl-btn" href="media/showcase/figureatlas-method.scene.json" download>Figma Layers (.json)</a>
+      <a class="dl-btn" id="dlLogBtn" href="docs/WALKTHROUGH_ZH.md" data-i18n="dlLog">阅读完整实录</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const COPY = {
+  zh: {
+    brandSub: '真实人机协作画图实录',
+    navProof: '5 轮演进',
+    navTaste: '留弃归因',
+    navRules: '美学参考',
+    navDoc: '完整图文日志',
+    docHref: 'docs/WALKTHROUGH_ZH.md',
+    heroTitle: '从“AI 味丑图”到顶会方法图：真实 5 轮演进实录',
+    heroDesc: '不藏拙、不跳过中间废稿——点击上方版本或拖动对比滑块，看一次真实人机协作如何靠纯图选图门禁与 4 轮精准改稿，把四平八稳套框变成 0 告警、四格式可编辑的顶会方法图。',
+    modeStep: '逐版演进 (01–05)',
+    modeCompare: '拖动对比 (v1 vs v4.1)',
+    kbdHint: '键切换版本',
+    wfToggle: '查看 Stage 1 黑白线框',
+    wfToggleOn: '返回 v4.1 全彩终稿',
+    cmpLeft: 'v1 · AI 惯性初稿',
+    cmpRight: 'v4.1 · 顶会定稿',
+    lblQuote: '本轮作者反馈',
+    lblDiag: '核心问题诊断',
+    lblChange: '本轮关键动作',
+    lblRule: '沉淀进系统的硬规矩',
+    prevBtn: '← 上一版',
+    nextBtn: '下一版 →',
+    tasteTitle: '第 0 幕：为什么动笔前先刷 2 分钟纯图？',
+    tasteSub: '对比「留下的」与「跳过的」，比写 500 字审美要求更准确',
+    s1Lbl: '纯图刷卡样本',
+    s1Sub: '隐藏图注干扰，纯凭视觉留 29 张 / 弃 36 张',
+    s2Lbl: '留白率实测差异',
+    s2Sub: '留下图平均留白更低，直接否掉空荡海报风',
+    s3Lbl: '库内原生矢量调用',
+    s3Sub: '含 5 个彩色卡通角色，可无损进 PPT / Figma 编辑',
+    s4Lbl: '终稿门禁自检',
+    s4Sub: '0 重叠 · 0 对比度告警 · 338/338 自动化测试通过',
+    skTitle: '留弃归因锁定的构图跃迁（抽象骨架对照）',
+    skDesc: '为尊重第三方论文版权，公开展示用抽象几何骨架对比「AI 默认套框」与「本次点名复刻的非对称顺时针闭环」。',
+    svgLeftLbl: 'AI 默认模板 · 作者跳过',
+    svgLeftCap: '1-2-3-4 等宽套框、边框套娃',
+    svgRightLbl: '选中构图骨架 · 点名复刻',
+    svgRightCap: '无边框上二下一顺时针闭环',
+    rulesTitle: '内置的「作者实测美学参考」（仅作起步参考，你的选票永远优先）',
+    rulesSub: '来自本轮踩坑的可选默认基线；如果你偏爱细描边、学术极简单色或其他风格，选图结果会自动覆盖默认参考',
+    playTitle: '读者可直接抄的「高杠杆改图口诀」',
+    playSub: '改图不要泛泛说“再高级一点”，直接点破构图、边框、字阶和色比，往往 3 轮就能定稿',
+    thBad: '容易白改的模糊说法',
+    thGood: '一改就见效的高杠杆指令',
+    dlTitle: '下载本图的真实可编辑源稿',
+    dlDesc: '全部文字、色岛、箭头与 9 个开源彩色矢量图标均为独立具名图层，下载后可直接二次编辑。',
+    dlLog: '阅读完整实录',
+    steps: [
+      {
+        tab: 'v1 · AI 初稿',
+        name: 'v1 · 典型 AI 惯性初稿',
+        badge: '被直接打回',
+        badgeClass: 'status-bad',
+        img: 'media/showcase/v1-ai-default.png',
+        quote: '「这些颜色有点丑。不要那么四平八稳，边框全去掉，那种小字体是最丑的。当时选的那些架构都白看了吗？」',
+        diag: [
+          '虽然刚看完 65 票选图结果，动笔仍惯性退回 1-2-3-4 四列等宽方框。',
+          '大列套卡片、卡片套小胶囊，三层边框套娃显得机械死板。',
+          '大量细体小号浅灰副标题，缩到论文双栏后既看不清又显脏。'
+        ],
+        changes: [
+          '启动硬性复盘：把 29 张留下图与 36 张跳过图拼图对照，重看选中构图。',
+          '决定彻底抛弃等宽多列流水线模板与默认描边样式。'
+        ],
+        rule: '动笔前必须明确点名复刻作者留下的某张非对称构图骨架，严禁惯性退回四平八稳套框。'
+      },
+      {
+        tab: 'v2 · 过渡稿',
+        name: 'v2 · 半途而废的过渡尝试',
+        badge: '改皮未换骨',
+        badgeClass: 'status-mid',
+        img: 'media/showcase/v2-asymmetric-draft.png',
+        quote: '「结构比四列松动了一点，但依然全是方框描边、细灰字和冰冷线框图标——还不够彻底。」',
+        diag: [
+          '虽然拆成了“上方主流程 + 下方放大区”，但本质仍是给每个节点套边框。',
+          '单色细线图标偏冷冰冰，底部图例文字还被虚线箭头轻微穿过。'
+        ],
+        changes: [
+          '验证了只做局部微调无法根治 AI 味，决定推倒重画并升级底层默认积木。',
+          '把零重叠校验设为 Stage 3 强阻断门禁，杜绝箭头压字。'
+        ],
+        rule: '强制执行 Stage 1 黑白线框 → Stage 2 全彩肉眼质检 → Stage 3 零告警门禁三阶段流程。'
+      },
+      {
+        tab: 'v3 · 骨架破局',
+        name: 'v3 · 闭环骨架 + 零边框 + 彩色角色',
+        badge: '偏空 · 信息不足',
+        badgeClass: 'status-mid',
+        img: 'media/showcase/v3-borderless-loop.png',
+        quote: '「味道已经不错了，但其实还差点——文字太少、信息量太少、太空了。」',
+        diag: [
+          '矫枉过正：去掉边框和小灰字后，把学术内容也一并掏空了。',
+          'B 区中间缩略画板与 C 区 3 个阶段缩略图全沦为空白无字小色块。',
+          '整体更像轻松的产品海报，而不是让审稿人读懂机制的顶会方法图。'
+        ],
+        changes: [
+          '首次严格复刻选中参考的“上二下一顺时针闭环”，全局零边框 + 全加粗高对比大字。',
+          '直接调入 9 个开源彩色原生矢量图标（含 5 个卡通角色），质感实现跨越。'
+        ],
+        rule: '去边框、去小灰字绝不等于把图掏空——严禁出现空白占位小色块，保持顶会级信息密度。'
+      },
+      {
+        tab: 'v4 · 高密度版',
+        name: 'v4 · 填满顶会学术信息密度',
+        badge: '配色偏花哨',
+        badgeClass: 'status-mid',
+        img: 'media/showcase/v4-dense-draft.png',
+        quote: '「信息量够了，但颜色有点花里胡哨了吧——稍微减少点颜色，不用减少太多。」',
+        diag: [
+          '往卡片里补充结构化标签时，不自觉引入了蓝/青/橙/紫/绿/红 6 种饱和色。',
+          '3 个彩色大岛叠加 4 色气泡和 4 色导出条，出现“彩虹糖看板”视觉噪音。'
+        ],
+        changes: [
+          '彻底消灭所有空白缩略块，每个子区填满具体机制、指标、量级与 2 行审稿结论。',
+          '实测验证：全加粗 ≥14pt 依然能容纳极高学术信息密度，无需依赖丑陋小灰字。'
+        ],
+        rule: '严格控色配比：70%+ 保持中性纯白/浅灰，只锁死 2 个主色 + 至多 1 个辅助语义色。'
+      },
+      {
+        tab: 'v4.1 · 终稿',
+        name: 'v4.1 · 鲜活又克制的顶会定稿',
+        badge: '0 告警 · 已定稿',
+        badgeClass: 'status-good',
+        img: 'media/showcase/v4_1-final.png',
+        wireframeImg: 'media/showcase/v4_1-wireframe.png',
+        quote: '「可以可以——这版刚好鲜活又不花哨，把整个改图流程润色公开，让大家看看怎么画图。」',
+        diag: [
+          'Stage 3 自动化评审 0 重叠、0 越界、0 对比度告警，全部必留术语核验通过。',
+          '兼得非对称骨架、高信息密度、零边框清爽感与克制耐看的学术配色。'
+        ],
+        changes: [
+          '保留 A 区淡蓝、B 区暖杏，将 C 区收成冷静浅灰蓝；砍掉紫色与艳绿彩虹小标签。',
+          'B 区 4 位审稿员改用纯白气泡，4 种导出项改为中性浅灰条 + 极细左色标，导出 SVG / PNG / PPTX / Figma 四格式。'
+        ],
+        rule: '全部 6 条反 AI 味规矩已固化进默认画图积木、紧凑选图门禁与双机技能（338/338 测试通过）。'
+      }
+    ],
+    rules: [
+      ['01', '绝不画四平八稳等宽套框', '动笔前必须点名复刻作者选图留下的非对称骨架（闭环、主次分栏或局部放大），杜绝 1-2-3-4 等宽列。'],
+      ['02', '默认去边框，纯色分层次', '大区、卡片、对话气泡和徽章默认无描边，仅靠柔和内部填充与极轻投影建立空间层次。'],
+      ['03', '全加粗高对比，禁用小灰字', '彻底淘汰廉价默认字体与缩印不可读的细体浅灰副标题，全图保持高对比深墨清晰字阶。'],
+      ['04', '高学术密度 + 克制控色', '严禁空白占位小色块，也严禁彩虹糖标签；70%+ 中性白灰打底，锁死 2 主色与至多 1 辅助色。'],
+      ['05', '粗实体与弧线质感箭头', '跨区用粗实体块状箭头，内部用平滑弧线与 S 曲线配倒钩箭头，告别细柴火棍折线。'],
+      ['06', '原生可编辑彩色矢量图标', '直接调用 5,000+ 开源矢量素材（含彩色卡通角色），免生图即可灵动表达，且可进 PPT / Figma 二次编辑。']
+    ],
+    playbook: [
+      ['「不好看，再改高级一点」', '「不要四列等宽方框，改用我刚才留下的那张“上二下一闭环”构图」'],
+      ['「看起来太像 AI 画的了」', '「把所有卡片和气泡的外边框全去掉，只靠柔和纯色底和轻微投影分层次」'],
+      ['「字看着累、有点乱」', '「删掉所有小号细体浅灰副标题，全图统一加粗深墨字」'],
+      ['「干净是干净了，但太空了」', '「信息量太少——把所有空白缩略块填上真实模块名、箭头流向和关键数字」'],
+      ['「颜色有点怪、太花哨」', '「稍微收掉彩虹小标签，保留大区温度和图标色彩，次要标签统一改成中性浅灰」']
+    ]
+  },
+  en: {
+    brandSub: 'Real Human-Agent Figure Walkthrough',
+    navProof: '5 Rounds',
+    navTaste: 'Taste Gate',
+    navRules: 'Reference Style',
+    navDoc: 'Full Log',
+    docHref: 'docs/WALKTHROUGH.md',
+    heroTitle: 'From AI-Slop Draft to Editable Paper Figure: A Real 5-Round Log',
+    heroDesc: 'No cherry-picking, no hidden failed drafts. Step through every iteration or drag the split curtain to see how a pure-image picker and 4 blunt critiques turned rigid nested boxes into a 0-warning, 4-format editable figure.',
+    modeStep: 'Step Proof (01–05)',
+    modeCompare: 'Split Compare (v1 vs v4.1)',
+    kbdHint: 'to step versions',
+    wfToggle: 'Peek Stage 1 Wireframe',
+    wfToggleOn: 'Back to v4.1 Color Final',
+    cmpLeft: 'v1 · AI Default Draft',
+    cmpRight: 'v4.1 · Publication Grade',
+    lblQuote: 'Author Critique',
+    lblDiag: 'Visual Diagnosis',
+    lblChange: 'Key Shifts Made',
+    lblRule: 'Permanent Rule Extracted',
+    prevBtn: '← Previous',
+    nextBtn: 'Next →',
+    tasteTitle: 'Act 0: Why Swipe Pure Images Before Writing a Single Line?',
+    tasteSub: 'Contrasting kept picks against skipped picks reveals more taste signal than a 500-word prompt',
+    s1Lbl: 'Caption-Free Cards Swiped',
+    s1Sub: 'Pure visual judgment: 29 kept vs. 36 skipped',
+    s2Lbl: 'Measured Whitespace Split',
+    s2Sub: 'Kept figures were denser—ruling out empty posters early',
+    s3Lbl: 'Native Open SVGs Used',
+    s3Sub: 'Including 5 color characters, editable in PPTX & Figma',
+    s4Lbl: 'Final Hard-Gate Issues',
+    s4Sub: '0 overlaps · 0 contrast alerts · 338/338 tests passing',
+    skTitle: 'Layout Shift Locked by Keep vs. Skip Attribution',
+    skDesc: 'To respect third-party paper copyrights, this public page shows abstract geometric skeletons comparing the AI default against the explicitly adopted asymmetric loop.',
+    svgLeftLbl: 'AI Default · Skipped',
+    svgLeftCap: 'Symmetrical 1-2-3-4 nested boxes',
+    svgRightLbl: 'Kept Skeleton · Adopted',
+    svgRightCap: 'Borderless 2-over-1 clockwise loop',
+    rulesTitle: 'Curated Reference Baseline (Optional Starter — Your Votes Always Win)',
+    rulesSub: 'One author’s tested defaults for avoiding generic AI slop; your own Keep/Skip picks always override these if you prefer borders, monochrome, or other styles',
+    playTitle: 'High-Leverage Critique Cheat Sheet for Authors',
+    playSub: 'Point directly at skeleton, borders, typography weight, and color ratio to converge in 3–4 rounds',
+    thBad: 'Low-Signal Prompt (Agent Guesses)',
+    thGood: 'High-Leverage Critique (Fixes Immediately)',
+    dlTitle: 'Download the Real Editable Deliverables',
+    dlDesc: 'Every label, island, arrow, and all 9 open-license color vector icons export as named editable layers.',
+    dlLog: 'Read Full Walkthrough',
+    steps: [
+      {
+        tab: 'v1 · AI Default',
+        name: 'v1 · Classic AI-Slop First Draft',
+        badge: 'Rejected',
+        badgeClass: 'status-bad',
+        img: 'media/showcase/v1-ai-default.png',
+        quote: '“These colors look muddy. Stop drawing rigid equal columns, remove every border, tiny grey fonts are the worst—did you ignore every layout I picked?”',
+        diag: [
+          'Even right after reviewing 65 votes, the agent snapped back to 1-2-3-4 symmetrical columns.',
+          'Triple-nested borders around columns, cards, and pills added heavy visual clutter.',
+          'Tiny thin grey subtitles break legibility at two-column conference scale.'
+        ],
+        changes: [
+          'Built a Keep vs. Skip visual sheet to re-examine kept asymmetric layouts side by side.',
+          'Committed to abandoning equal-column templates and default strokes completely.'
+        ],
+        rule: 'Agents must explicitly name and adopt a kept asymmetric layout skeleton before drawing a single node.'
+      },
+      {
+        tab: 'v2 · Midway',
+        name: 'v2 · Halfway Structural Attempt',
+        badge: 'Surface Fix Only',
+        badgeClass: 'status-mid',
+        img: 'media/showcase/v2-asymmetric-draft.png',
+        quote: '“Looser than four equal columns, yet heavy strokes, tiny grey subtext, and monochrome outline icons still lingered.”',
+        diag: [
+          'Broke symmetry into top pipeline + bottom zoom-in, but kept box-and-stroke habits intact.',
+          'Monochrome icons felt sterile and a dashed legend line slightly clipped text.'
+        ],
+        changes: [
+          'Confirmed piecemeal patches cannot cure AI slop—rebuilt default primitives from scratch.',
+          'Turned overlap & clipping detection into a blocking Stage 3 export gate.'
+        ],
+        rule: 'Enforce strict Stage 1 Wireframe → Stage 2 Color & Visual QA → Stage 3 Zero-Issue Gate.'
+      },
+      {
+        tab: 'v3 · Skeleton',
+        name: 'v3 · Asymmetric Loop + Zero Borders + Color SVGs',
+        badge: 'Too Sparse',
+        badgeClass: 'status-mid',
+        img: 'media/showcase/v3-borderless-loop.png',
+        quote: '“This already feels pretty good, but it is still lacking—too little text, too little information, too empty.”',
+        diag: [
+          'Over-correction: removing borders and grey fluff also stripped out real academic substance.',
+          'Miniature canvases in Panels B and C became blank colored rectangles with wide dead space.',
+          'Read like a light marketing poster rather than an informative ICML/NeurIPS method diagram.'
+        ],
+        changes: [
+          'Adopted the kept 2-over-1 clockwise evolution loop with zero borders and 100% bold typography.',
+          'Pulled 9 native open-license color SVGs (including 5 character icons) directly from the library.'
+        ],
+        rule: 'Zero borders never means empty shells—ban blank colored placeholder rectangles and keep conference-grade density.'
+      },
+      {
+        tab: 'v4 · Dense',
+        name: 'v4 · Full Conference-Grade Information Density',
+        badge: 'Too Colorful',
+        badgeClass: 'status-mid',
+        img: 'media/showcase/v4-dense-draft.png',
+        quote: '“Information density works now, but the colors got a bit loud and busy—dial them back slightly, not too much.”',
+        diag: [
+          'Filling cards with structured chips introduced 6 competing saturated hues at once.',
+          'Rainbow-colored chips across 3 already-tinted islands diluted academic restraint.'
+        ],
+        changes: [
+          'Replaced every blank mini-box with labeled scene graphs, concrete counts, and 2-line critic verdicts.',
+          'Proved bold ≥14pt typography comfortably supports dense technical diagrams without grey footnotes.'
+        ],
+        rule: 'Hold 70%+ calm neutral white/slate surfaces and cap active accents to 2 primary hues + at most 1 supporting accent.'
+      },
+      {
+        tab: 'v4.1 · Final',
+        name: 'v4.1 · Lively Yet Restrained Final Deliverable',
+        badge: '0 Warnings · Final',
+        badgeClass: 'status-good',
+        img: 'media/showcase/v4_1-final.png',
+        wireframeImg: 'media/showcase/v4_1-wireframe.png',
+        quote: '“Spot on—lively without being loud. Polish this whole conversation into a public walkthrough so anyone can see how to draw with it.”',
+        diag: [
+          'Stage 3 automated review passed with 0 overlaps, 0 clipping, and 0 contrast warnings.',
+          'Balances asymmetric flow, dense labeled mechanisms, zero borders, and calm 2+1 color harmony.'
+        ],
+        changes: [
+          'Kept soft sky (A) and warm cream (B), cooled Island C to calm mist-slate, and dropped purple/candy chips.',
+          'Switched Island B critic bubbles to crisp white and unified export rows to neutral slate + slim accent bars; exported SVG, PNG, PPTX & Figma JSON.'
+        ],
+        rule: 'All 6 rules are now built into default primitives, compact picker gates, and agent skills (338/338 tests pass).'
+      }
+    ],
+    rules: [
+      ['01', 'Never default to symmetrical 1-2-3-4 columns', 'Explicitly name and replicate an asymmetric layout skeleton from kept picks before placing any coordinates.'],
+      ['02', 'Borderless by default; pure fills carry hierarchy', 'Islands, cards, bubbles, and badges use zero outer stroke plus soft surface contrast and whisper shadows.'],
+      ['03', 'Bold high-contrast type; zero tiny grey subtitles', 'Ban sterile default fonts and illegible thin grey sublabels so every word survives two-column conference scaling.'],
+      ['04', 'High academic density with palette restraint', 'No blank placeholder rectangles and no rainbow chip rows: 70%+ neutral white/slate, max 2 primary + 1 accent hue.'],
+      ['05', 'Sculpted directional arrows', 'Thick block arrows between islands and smooth curved or S-curve barbed arrows inside—never thin stick connectors.'],
+      ['06', 'Native open-license color vector icons', 'Tap 5,000+ editable SVGs (including color characters) for expressive figures that stay 100% editable in PPTX & Figma.']
+    ],
+    playbook: [
+      ['“Make it look more professional.”', '“Drop the 4 equal columns—adopt the 2-over-1 clockwise loop from the layout reference I kept.”'],
+      ['“It looks too AI-generated.”', '“Remove every outer border on islands, cards, and bubbles; use pure fill colors and soft shadows only.”'],
+      ['“The text feels messy.”', '“Delete every tiny light-grey subtitle; keep all labels bold and ≥15pt high-contrast ink.”'],
+      ['“Clean, but too sparse.”', '“Replace every blank colored mini-box with real module labels, flow arrows, and concrete counts.”'],
+      ['“The colors feel too busy.”', '“Dial back the rainbow chip colors slightly—keep the warm zone tints and color icons, unify small tags to neutral slate.”']
+    ]
+  }
+};
+
+let lang = 'zh';
+let activeStep = 4; // Open directly on v4.1 Final for a strong first impression; step back 01..05 or switch to Split Compare anytime!
+let mode = 'step';
+let showWireframe = false;
+
+const $ = id => document.getElementById(id);
+
+function renderAll() {
+  const t = COPY[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  $('langZh').classList.toggle('active', lang === 'zh');
+  $('langEn').classList.toggle('active', lang === 'en');
+  $('docLink').href = t.docHref;
+  $('dlLogBtn').href = t.docHref;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+  $('svgLeftLbl').textContent = t.svgLeftLbl;
+  $('svgLeftCap').textContent = t.svgLeftCap;
+  $('svgRightLbl').textContent = t.svgRightLbl;
+  $('svgRightCap').textContent = t.svgRightCap;
+
+  // Step tabs
+  const tabs = $('stepTabs');
+  tabs.innerHTML = '';
+  t.steps.forEach((s, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'step-pill' + (idx === activeStep ? ' active' : '');
+    b.innerHTML = `<span class="step-num">0${idx + 1}</span><span>${s.tab}</span>`;
+    b.onclick = () => { activeStep = idx; showWireframe = false; if (mode !== 'step') setMode('step'); else renderStep(); };
+    tabs.appendChild(b);
+  });
+
+  // Rules grid
+  $('rulesGrid').innerHTML = t.rules.map(([num, title, desc]) =>
+    `<div class="rule-card"><div class="rule-idx">${num}</div><h3>${title}</h3><p>${desc}</p></div>`
+  ).join('');
+
+  // Playbook table
+  $('playBody').innerHTML = t.playbook.map(([bad, good]) =>
+    `<tr><td>${bad}</td><td class="strong">${good}</td></tr>`
+  ).join('');
+
+  renderStep();
+}
+
+function renderStep() {
+  const t = COPY[lang];
+  const s = t.steps[activeStep];
+  document.querySelectorAll('.step-pill').forEach((el, idx) => el.classList.toggle('active', idx === activeStep));
+
+  if (mode === 'compare') {
+    $('proofIndex').textContent = '01 → 05';
+    $('proofName').textContent = lang === 'zh' ? '拖动中缝滑块对比：v1 初稿 vs v4.1 定稿' : 'Drag divider to compare: v1 Default vs. v4.1 Final';
+    $('proofBadge').textContent = t.steps[4].badge;
+    $('proofBadge').className = 'status-badge status-good';
+    $('wfToggle').classList.remove('visible');
+    // Show final summary in inspector when comparing
+    const f = t.steps[4];
+    $('inspQuote').textContent = f.quote;
+    $('inspDiag').innerHTML = f.diag.map(x => `<li>${x}</li>`).join('');
+    $('inspChange').innerHTML = f.changes.map(x => `<li>${x}</li>`).join('');
+    $('inspRule').textContent = f.rule;
+    return;
+  }
+
+  $('proofIndex').textContent = `0${activeStep + 1} / 0${t.steps.length}`;
+  $('proofName').textContent = s.name;
+  $('proofBadge').textContent = s.badge;
+  $('proofBadge').className = 'status-badge ' + s.badgeClass;
+
+  const hasWf = !!s.wireframeImg;
+  const wfBtn = $('wfToggle');
+  wfBtn.classList.toggle('visible', hasWf);
+  wfBtn.classList.toggle('on', hasWf && showWireframe);
+  wfBtn.textContent = showWireframe ? t.wfToggleOn : t.wfToggle;
+
+  const img = $('stageImg');
+  img.src = (hasWf && showWireframe) ? s.wireframeImg : s.img;
+  img.alt = s.name;
+
+  $('inspQuote').textContent = s.quote;
+  $('inspDiag').innerHTML = s.diag.map(x => `<li>${x}</li>`).join('');
+  $('inspChange').innerHTML = s.changes.map(x => `<li>${x}</li>`).join('');
+  $('inspRule').textContent = s.rule;
+
+  $('prevBtn').disabled = activeStep === 0;
+  $('nextBtn').disabled = activeStep === t.steps.length - 1;
+}
+
+function setMode(next) {
+  mode = next;
+  $('modeStep').classList.toggle('active', mode === 'step');
+  $('modeCompare').classList.toggle('active', mode === 'compare');
+  $('stepperRow').style.display = mode === 'step' ? 'flex' : 'none';
+  $('stepNav').style.display = mode === 'step' ? 'flex' : 'none';
+  $('canvasBox').classList.toggle('hidden', mode === 'compare');
+  $('compareWrap').classList.toggle('active', mode === 'compare');
+  renderStep();
+}
+
+$('langZh').onclick = () => { lang = 'zh'; renderAll(); };
+$('langEn').onclick = () => { lang = 'en'; renderAll(); };
+$('modeStep').onclick = () => setMode('step');
+$('modeCompare').onclick = () => setMode('compare');
+$('wfToggle').onclick = () => { showWireframe = !showWireframe; renderStep(); };
+$('prevBtn').onclick = () => { if (activeStep > 0) { activeStep--; showWireframe = false; renderStep(); } };
+$('nextBtn').onclick = () => { if (activeStep < 4) { activeStep++; showWireframe = false; renderStep(); } };
+
+document.addEventListener('keydown', e => {
+  if (mode !== 'step') return;
+  if (e.key === 'ArrowLeft' && activeStep > 0) { activeStep--; showWireframe = false; renderStep(); }
+  if (e.key === 'ArrowRight' && activeStep < 4) { activeStep++; showWireframe = false; renderStep(); }
+});
+
+// Split curtain slider drag
+(() => {
+  const wrap = $('compareWrap');
+  const overlay = $('compareOverlay');
+  const divider = $('compareDivider');
+  const handle = $('compareHandle');
+  let dragging = false;
+
+  function setPct(clientX) {
+    const rect = wrap.getBoundingClientRect();
+    const pct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
+    overlay.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    divider.style.left = pct + '%';
+    handle.style.left = pct + '%';
+  }
+
+  wrap.addEventListener('pointerdown', e => {
+    dragging = true;
+    wrap.setPointerCapture(e.pointerId);
+    setPct(e.clientX);
+  });
+  wrap.addEventListener('pointermove', e => { if (dragging) setPct(e.clientX); });
+  wrap.addEventListener('pointerup', () => { dragging = false; });
+})();
+
+renderAll();
+</script>
+</body>
+</html>
