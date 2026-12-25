@@ -1,0 +1,126 @@
+{
+  "total": 11961,
+  "uniquePapers": 11691,
+  "active": 10494,
+  "activePapers": 10237,
+  "base": "v3.1",
+  "new": 743,
+  "newAccepted": 542,
+  "newPreprints": 201,
+  "preprints": 773,
+  "preprintPapers": 587,
+  "roles": {
+    "方法": 5591,
+    "动机": 1333,
+    "待核": 1446,
+    "宣传首图": 2654,
+    "其他": 21,
+    "实验": 916
+  },
+  "transitions": {
+    "方法": {
+      "方法": 4611,
+      "动机": 52,
+      "待核": 244,
+      "宣传首图": 234,
+      "实验": 6
+    },
+    "动机": {
+      "动机": 989,
+      "待核": 477,
+      "方法": 665,
+      "宣传首图": 394,
+      "实验": 1
+    },
+    "宣传首图": {
+      "宣传首图": 2026,
+      "待核": 696,
+      "方法": 259,
+      "动机": 288
+    },
+    "其他": {
+      "其他": 10
+    },
+    "实验": {
+      "实验": 172,
+      "动机": 4,
+      "方法": 56,
+      "待核": 26,
+      "其他": 5
+    },
+    "待核": {
+      "待核": 3
+    }
+  },
+  "excluded": {
+    "visual": 80,
+    "section": 41,
+    "title": 1
+  },
+  "descriptive": 11,
+  "newExperimentSources": {
+    "ICML": 195,
+    "ICLR": 180,
+    "ICCV": 41,
+    "CVPR": 126,
+    "arXiv": 195
+  },
+  "experimentalPapers": 796,
+  "experimentCharts": {
+    "定性比较": 168,
+    "折线图": 260,
+    "组合图": 132,
+    "柱状图": 221,
+    "热力图": 55,
+    "散点图": 59,
+    "雷达图": 20,
+    "堆叠柱状图": 15,
+    "饼图": 3,
+    "气泡图": 6,
+    "面积图": 2,
+    "可视化分析": 3,
+    "直方图": 4,
+    "分布图": 8,
+    "环形图": 2,
+    "多层环形图": 1,
+    "小提琴图": 2,
+    "箱线图": 4,
+    "矩阵对照": 3,
+    "误差图": 8
+  },
+  "sectionVerified": 542,
+  "verifiedSection5": 136,
+  "oldExperiments": 179,
+  "featured": 171,
+  "venues": {
+    "ICML": 3007,
+    "ICLR": 2889,
+    "CVPR": 1349,
+    "ICCV": 703,
+    "NeurIPS": 3240,
+    "arXiv": 773
+  },
+  "years": {
+    "2025": 1170,
+    "2026": 10791
+  },
+  "visual": 11961,
+  "palette": 11961,
+  "updated": 1798198030,
+  "review": "Machine screening + Neon visual labeling (4211) + secondaryPurpose->also synced, not author preferences",
+  "librarySHA256": "a29aa4d832343f7bad430b9a1dd716e44840ff0da4667dda14b47236b2c86107",
+  "verifiedPreviews": 11961,
+  "captionCropped": 2997,
+  "removedBroken": 0,
+  "brokenKept": [
+    "local-b8b23c1d803c10a55aff",
+    "local-25a9d775d41439cf13bb",
+    "local-8caa81a4eb2860d081da"
+  ],
+  "neonLabeled": 4211,
+  "roleResolvedFromPending": 1446,
+  "roleRefined": 476,
+  "layoutFilled": 3092,
+  "existingAlsoSynced": 1772,
+  "totalAlsoActive": 3761
+}

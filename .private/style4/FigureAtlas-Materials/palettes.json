@@ -1,0 +1,5042 @@
+[
+  {
+    "id": "pal-63f0c30b78948789",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#15272a",
+    "accent": "#bf5946",
+    "series": [
+      "#bf5946",
+      "#0f5a61",
+      "#6a9b9d",
+      "#bb857a"
+    ]
+  },
+  {
+    "id": "pal-49a992a8a621a6c6",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#353432",
+    "accent": "#996f48",
+    "series": [
+      "#996f48",
+      "#342f28",
+      "#395748",
+      "#7e8792"
+    ]
+  },
+  {
+    "id": "pal-5b6db041757cb05e",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#471e20",
+    "accent": "#fe3031",
+    "series": [
+      "#fe3031",
+      "#8d8ec7",
+      "#cb8404",
+      "#bf8385"
+    ]
+  },
+  {
+    "id": "pal-8e52ca6c6cb38429",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fefdfc",
+    "text": "#332a48",
+    "accent": "#9b6bef",
+    "series": [
+      "#9b6bef",
+      "#d97942",
+      "#9090a7",
+      "#5588db"
+    ]
+  },
+  {
+    "id": "pal-8b788ea5d6f72b4a",
+    "role": "实验",
+    "tone": "冷色",
+    "background": "#f9fdfc",
+    "text": "#1c1e34",
+    "accent": "#666fe7",
+    "series": [
+      "#666fe7",
+      "#30308d",
+      "#2c91b2",
+      "#524fae"
+    ]
+  },
+  {
+    "id": "pal-f4be163ecfae9d79",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfdfe",
+    "text": "#1d2e4b",
+    "accent": "#347dfe",
+    "series": [
+      "#347dfe",
+      "#2aa83b",
+      "#b08e35",
+      "#8c92a1"
+    ]
+  },
+  {
+    "id": "pal-e2a9ac8ee747f051",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffbf5",
+    "text": "#2e1632",
+    "accent": "#0d0dfc",
+    "series": [
+      "#0d0dfc",
+      "#fd0909",
+      "#0d850d",
+      "#840a84"
+    ]
+  },
+  {
+    "id": "pal-523eba572a1ec790",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffefe",
+    "text": "#18311c",
+    "accent": "#1b8b1b",
+    "series": [
+      "#1b8b1b",
+      "#f26565",
+      "#7698a6",
+      "#b98b37"
+    ]
+  },
+  {
+    "id": "pal-82b1a3c9a5c5cc3a",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdfc",
+    "text": "#18324c",
+    "accent": "#f7632c",
+    "series": [
+      "#f7632c",
+      "#1e90ff",
+      "#53a087",
+      "#b18a7b"
+    ]
+  },
+  {
+    "id": "pal-bb1f4e8915d4cd93",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#1d1c19",
+    "accent": "#4da62d",
+    "series": [
+      "#4da62d",
+      "#36260e",
+      "#d36dc8",
+      "#5095da"
+    ]
+  },
+  {
+    "id": "pal-bc4eec45fd1714fa",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefdfd",
+    "text": "#251834",
+    "accent": "#5a1590",
+    "series": [
+      "#5a1590",
+      "#cf7d62",
+      "#bb577c",
+      "#8b278d"
+    ]
+  },
+  {
+    "id": "pal-3f5ba1369a8cdf5a",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#20262c",
+    "accent": "#5a43f1",
+    "series": [
+      "#5a43f1",
+      "#a09518",
+      "#798494",
+      "#45546b"
+    ]
+  },
+  {
+    "id": "pal-a4d9650d5d3dc271",
+    "role": "实验",
+    "tone": "暖色",
+    "background": "#fdfcfc",
+    "text": "#231e1f",
+    "accent": "#d24e48",
+    "series": [
+      "#d24e48",
+      "#50312c",
+      "#920b26",
+      "#aa8c6d"
+    ]
+  },
+  {
+    "id": "pal-783fb7daa8365c97",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fdfeff",
+    "text": "#192836",
+    "accent": "#215f9a",
+    "series": [
+      "#215f9a",
+      "#5ea168",
+      "#ba7fb3",
+      "#8894a0"
+    ]
+  },
+  {
+    "id": "pal-0e5f45ad5dffbc86",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#361f2c",
+    "accent": "#ac3667",
+    "series": [
+      "#ac3667",
+      "#ac8e65",
+      "#a989a9",
+      "#7a5994"
+    ]
+  },
+  {
+    "id": "pal-3e40ea0e3733e2aa",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#161d20",
+    "accent": "#c2827e",
+    "series": [
+      "#c2827e",
+      "#112931",
+      "#566b92",
+      "#8794aa"
+    ]
+  },
+  {
+    "id": "pal-f52e2471f65c5e32",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#15191f",
+    "accent": "#33496e",
+    "series": [
+      "#33496e",
+      "#a38d8b",
+      "#10192d",
+      "#70704f"
+    ]
+  },
+  {
+    "id": "pal-d6b33e0d81a2d1bb",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fdfeff",
+    "text": "#282d20",
+    "accent": "#829d31",
+    "series": [
+      "#829d31",
+      "#5e9da0",
+      "#6a7730",
+      "#a78f6f"
+    ]
+  },
+  {
+    "id": "pal-04af39f6a974225f",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#301d25",
+    "accent": "#e26b48",
+    "series": [
+      "#e26b48",
+      "#902d48",
+      "#57a182",
+      "#a69159"
+    ]
+  },
+  {
+    "id": "pal-ba380f3badc02b92",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fdfcff",
+    "text": "#3d181a",
+    "accent": "#942fff",
+    "series": [
+      "#942fff",
+      "#2ea72e",
+      "#cf1313",
+      "#5c95d2"
+    ]
+  },
+  {
+    "id": "pal-7cfac73eb3b82870",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefbfc",
+    "text": "#322e2e",
+    "accent": "#b27158",
+    "series": [
+      "#b27158",
+      "#392c28",
+      "#497769",
+      "#ba7fa3"
+    ]
+  },
+  {
+    "id": "pal-ad1a682efdbb4ef4",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fcfdfd",
+    "text": "#182633",
+    "accent": "#1d5788",
+    "series": [
+      "#1d5788",
+      "#b48973",
+      "#5e9092",
+      "#775261"
+    ]
+  },
+  {
+    "id": "pal-443a14527cb6c13f",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfcfc",
+    "text": "#121431",
+    "accent": "#01017f",
+    "series": [
+      "#01017f",
+      "#b67070",
+      "#7272b7",
+      "#850d0d"
+    ]
+  },
+  {
+    "id": "pal-4cd4f75f885d05e1",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffdf7",
+    "text": "#2b181e",
+    "accent": "#e91bb1",
+    "series": [
+      "#e91bb1",
+      "#2ba83b",
+      "#761425",
+      "#e86f27"
+    ]
+  },
+  {
+    "id": "pal-7e3bf982dffc02da",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfcfb",
+    "text": "#32144b",
+    "accent": "#9601fd",
+    "series": [
+      "#9601fd",
+      "#d17e01",
+      "#996601",
+      "#a08f7a"
+    ]
+  },
+  {
+    "id": "pal-4a0dcd6ec5c969ad",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#2f2c2d",
+    "accent": "#9b6b69",
+    "series": [
+      "#9b6b69",
+      "#392d2a",
+      "#5c4d4a",
+      "#8a93a1"
+    ]
+  },
+  {
+    "id": "pal-bc194e3bc0b5bd2c",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffcf7",
+    "text": "#362c27",
+    "accent": "#da4edc",
+    "series": [
+      "#da4edc",
+      "#7a9d3e",
+      "#479daf",
+      "#ad7152"
+    ]
+  },
+  {
+    "id": "pal-282ef2284350ef5f",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#131c3c",
+    "accent": "#0728b6",
+    "series": [
+      "#0728b6",
+      "#6ca046",
+      "#b2080d",
+      "#af898b"
+    ]
+  },
+  {
+    "id": "pal-e594dec356661dfc",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfdfe",
+    "text": "#222039",
+    "accent": "#eb6935",
+    "series": [
+      "#eb6935",
+      "#4b3ba7",
+      "#2d79d6",
+      "#8f91a4"
+    ]
+  },
+  {
+    "id": "pal-bc8e951cad44b7a5",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fdfefe",
+    "text": "#1e2533",
+    "accent": "#40a564",
+    "series": [
+      "#40a564",
+      "#3a5288",
+      "#86959b",
+      "#268d8a"
+    ]
+  },
+  {
+    "id": "pal-f147cefe7e9ee8a1",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#3f1e20",
+    "accent": "#d72e2e",
+    "series": [
+      "#d72e2e",
+      "#2fa12f",
+      "#9468bc",
+      "#cc7d7e"
+    ]
+  },
+  {
+    "id": "pal-356fa89c2d963416",
+    "role": "动机",
+    "tone": "中性",
+    "background": "#fdfdfd",
+    "text": "#151719",
+    "accent": "#929292",
+    "series": [
+      "#929292",
+      "#0f0f0f",
+      "#303030",
+      "#707070"
+    ]
+  },
+  {
+    "id": "pal-625bd19b648848fb",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fffefe",
+    "text": "#121d49",
+    "accent": "#002cf3",
+    "series": [
+      "#002cf3",
+      "#e7720c",
+      "#c08383",
+      "#8494aa"
+    ]
+  },
+  {
+    "id": "pal-58a6ea4ebe5eddfa",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fefeff",
+    "text": "#142a4a",
+    "accent": "#086bf6",
+    "series": [
+      "#086bf6",
+      "#8c949b",
+      "#707295",
+      "#508fee"
+    ]
+  },
+  {
+    "id": "pal-9c8aa11e43291847",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#3f1d1f",
+    "accent": "#d62b2c",
+    "series": [
+      "#d62b2c",
+      "#247ab5",
+      "#89949d",
+      "#e36f70"
+    ]
+  },
+  {
+    "id": "pal-36dfbc5f8e6c793c",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffffd",
+    "text": "#131532",
+    "accent": "#070685",
+    "series": [
+      "#070685",
+      "#999476",
+      "#4d7128",
+      "#527e90"
+    ]
+  },
+  {
+    "id": "pal-7812dd8ef469b09f",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#1d2b35",
+    "accent": "#e1735d",
+    "series": [
+      "#e1735d",
+      "#346e95",
+      "#3f8fc2",
+      "#9e9089"
+    ]
+  },
+  {
+    "id": "pal-74c89d01ae2d5609",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fefeff",
+    "text": "#15393a",
+    "accent": "#029a57",
+    "series": [
+      "#029a57",
+      "#013635",
+      "#316d84",
+      "#8a949f"
+    ]
+  },
+  {
+    "id": "pal-f14867e2a4281cd9",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#442e2f",
+    "accent": "#885d38",
+    "series": [
+      "#885d38",
+      "#4d2321",
+      "#a48e86",
+      "#405361"
+    ]
+  },
+  {
+    "id": "pal-9d3088850d40c3ea",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#232318",
+    "accent": "#69a156",
+    "series": [
+      "#69a156",
+      "#4f4809",
+      "#6995d1",
+      "#66792d"
+    ]
+  },
+  {
+    "id": "pal-bfae2c69cc28df60",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#28141d",
+    "accent": "#67001f",
+    "series": [
+      "#67001f",
+      "#629ab9",
+      "#bc876e",
+      "#2d76b4"
+    ]
+  },
+  {
+    "id": "pal-9f3c43409c29fc9a",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#163444",
+    "accent": "#9e511d",
+    "series": [
+      "#9e511d",
+      "#02334d",
+      "#5c7b91",
+      "#6c8f5c"
+    ]
+  },
+  {
+    "id": "pal-d0a1e59b551f054c",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#2f1517",
+    "accent": "#4545a3",
+    "series": [
+      "#4545a3",
+      "#670202",
+      "#8a93a1",
+      "#5e6775"
+    ]
+  },
+  {
+    "id": "pal-83788cbae28ccf1f",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefefd",
+    "text": "#221e1f",
+    "accent": "#00a94d",
+    "series": [
+      "#00a94d",
+      "#4d322c",
+      "#6d5649",
+      "#919483"
+    ]
+  },
+  {
+    "id": "pal-896ee9dde0496f0f",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefefd",
+    "text": "#3d1e20",
+    "accent": "#cb3030",
+    "series": [
+      "#cb3030",
+      "#789e51",
+      "#8294b3",
+      "#907372"
+    ]
+  },
+  {
+    "id": "pal-08487ef9c2eb00ba",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffffd",
+    "text": "#1e2328",
+    "accent": "#6ba061",
+    "series": [
+      "#6ba061",
+      "#394654",
+      "#c18383",
+      "#7d98a0"
+    ]
+  },
+  {
+    "id": "pal-a1f9589c09d4e667",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefdff",
+    "text": "#3c2e4c",
+    "accent": "#02aa33",
+    "series": [
+      "#02aa33",
+      "#b973ef",
+      "#e56e65",
+      "#6f93ce"
+    ]
+  },
+  {
+    "id": "pal-343605fe31b71555",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfcfd",
+    "text": "#2b1d32",
+    "accent": "#b31a2d",
+    "series": [
+      "#b31a2d",
+      "#1b7837",
+      "#a687ae",
+      "#782d85"
+    ]
+  },
+  {
+    "id": "pal-352461b383878121",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fcfdff",
+    "text": "#1c2e20",
+    "accent": "#d93025",
+    "series": [
+      "#d93025",
+      "#1a73e8",
+      "#2e7d32",
+      "#7f94ae"
+    ]
+  },
+  {
+    "id": "pal-d0586634fad3a01b",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fefdfe",
+    "text": "#341f36",
+    "accent": "#a43498",
+    "series": [
+      "#a43498",
+      "#3fa64d",
+      "#5b85af",
+      "#b96db4"
+    ]
+  },
+  {
+    "id": "pal-e553e54ccaeb9e68",
+    "role": "宣传首图",
+    "tone": "冷色",
+    "background": "#fdfdfe",
+    "text": "#1b2e1f",
+    "accent": "#2c7a2d",
+    "series": [
+      "#2c7a2d",
+      "#758ec7",
+      "#48729b",
+      "#779b77"
+    ]
+  },
+  {
+    "id": "pal-bb435c799908f5a9",
+    "role": "动机",
+    "tone": "冷色",
+    "background": "#fefdfe",
+    "text": "#141f2e",
+    "accent": "#1a68ad",
+    "series": [
+      "#1a68ad",
+      "#7c9a80",
+      "#083572",
+      "#4e98c8"
+    ]
+  },
+  {
+    "id": "pal-273480bb40c25d23",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fafefb",
+    "text": "#3a3231",
+    "accent": "#61a06b",
+    "series": [
+      "#61a06b",
+      "#24594a",
+      "#955356",
+      "#6375ad"
+    ]
+  },
+  {
+    "id": "pal-d88379bf504d9207",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefa",
+    "text": "#252b2f",
+    "accent": "#5093f2",
+    "series": [
+      "#5093f2",
+      "#a6914f",
+      "#596d77",
+      "#84969b"
+    ]
+  },
+  {
+    "id": "pal-3243efef7534ae97",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#2a151f",
+    "accent": "#fe0606",
+    "series": [
+      "#fe0606",
+      "#6b74ab",
+      "#740629",
+      "#d77777"
+    ]
+  },
+  {
+    "id": "pal-bc6be9080f3b73de",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#f6fafa",
+    "text": "#1c1518",
+    "accent": "#8f070d",
+    "series": [
+      "#8f070d",
+      "#258d8b",
+      "#2f060b",
+      "#c65503"
+    ]
+  },
+  {
+    "id": "pal-122d69eba041d5bd",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#422421",
+    "accent": "#5b180f",
+    "series": [
+      "#5b180f",
+      "#956e68",
+      "#2b6f7f",
+      "#7e3e35"
+    ]
+  },
+  {
+    "id": "pal-5302c6760221ab2e",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefc",
+    "text": "#242a2e",
+    "accent": "#ba8b00",
+    "series": [
+      "#ba8b00",
+      "#556974",
+      "#8095aa",
+      "#72681c"
+    ]
+  },
+  {
+    "id": "pal-c8ae50740f0fe73f",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#feffff",
+    "text": "#162831",
+    "accent": "#a12c93",
+    "series": [
+      "#a12c93",
+      "#4ea62e",
+      "#e87132",
+      "#156082"
+    ]
+  },
+  {
+    "id": "pal-f1beae2450b1282b",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffdfc",
+    "text": "#1b1818",
+    "accent": "#e57303",
+    "series": [
+      "#e57303",
+      "#2c1208",
+      "#57472c",
+      "#8491be"
+    ]
+  },
+  {
+    "id": "pal-1c2197e6dff3812e",
+    "role": "实验",
+    "tone": "暖色",
+    "background": "#fefdfd",
+    "text": "#2a1e1a",
+    "accent": "#ae5714",
+    "series": [
+      "#ae5714",
+      "#713112",
+      "#9e8f88",
+      "#cc8140"
+    ]
+  },
+  {
+    "id": "pal-08e388cf017ca7f6",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffffa",
+    "text": "#2d2f4c",
+    "accent": "#d56ad5",
+    "series": [
+      "#d56ad5",
+      "#50a550",
+      "#e27171",
+      "#8080ff"
+    ]
+  },
+  {
+    "id": "pal-cc4fd3d6427cc53e",
+    "role": "宣传首图",
+    "tone": "冷色",
+    "background": "#fdfeff",
+    "text": "#2e1832",
+    "accent": "#570957",
+    "series": [
+      "#570957",
+      "#8594a4",
+      "#647e64",
+      "#48525a"
+    ]
+  },
+  {
+    "id": "pal-00a3ef2cf3ecbdd4",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fdfefd",
+    "text": "#2f253b",
+    "accent": "#8c4fae",
+    "series": [
+      "#8c4fae",
+      "#b28e1f",
+      "#7c9a80",
+      "#be7db7"
+    ]
+  },
+  {
+    "id": "pal-62c04236254859af",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fefdfd",
+    "text": "#1d1c33",
+    "accent": "#352489",
+    "series": [
+      "#352489",
+      "#b98b22",
+      "#bd809e",
+      "#049abb"
+    ]
+  },
+  {
+    "id": "pal-56a4626f66010f90",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#471719",
+    "accent": "#660202",
+    "series": [
+      "#660202",
+      "#9b927c",
+      "#4f7ba7",
+      "#325377"
+    ]
+  },
+  {
+    "id": "pal-755bc179ae52a40f",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#f9fdfc",
+    "text": "#1a2947",
+    "accent": "#2562eb",
+    "series": [
+      "#2562eb",
+      "#c58165",
+      "#c65d89",
+      "#2ba385"
+    ]
+  },
+  {
+    "id": "pal-1f40beba698fa0d8",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#1c2419",
+    "accent": "#6767fc",
+    "series": [
+      "#6767fc",
+      "#2f4e0c",
+      "#f36362",
+      "#8c939e"
+    ]
+  },
+  {
+    "id": "pal-d730572938e44047",
+    "role": "实验",
+    "tone": "冷色",
+    "background": "#fdfcfe",
+    "text": "#221431",
+    "accent": "#1d24ca",
+    "series": [
+      "#1d24ca",
+      "#007f00",
+      "#7f90c9",
+      "#4b007f"
+    ]
+  },
+  {
+    "id": "pal-dfcd6b029a4437d5",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#1d3144",
+    "accent": "#0e3152",
+    "series": [
+      "#0e3152",
+      "#9c816d",
+      "#617a92",
+      "#405364"
+    ]
+  },
+  {
+    "id": "pal-84e1832327427f80",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fdfeff",
+    "text": "#26284b",
+    "accent": "#5d5dfe",
+    "series": [
+      "#5d5dfe",
+      "#e95e4f",
+      "#33a664",
+      "#449ad3"
+    ]
+  },
+  {
+    "id": "pal-b40aa91a2dc3ef8f",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fcfeff",
+    "text": "#2a2f33",
+    "accent": "#ff0404",
+    "series": [
+      "#ff0404",
+      "#039dd6",
+      "#02a94d",
+      "#d17a7a"
+    ]
+  },
+  {
+    "id": "pal-0b3869fe2698bab1",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fcfefc",
+    "text": "#192d3c",
+    "accent": "#2ca02c",
+    "series": [
+      "#2ca02c",
+      "#e6720b",
+      "#1f77b4",
+      "#7d9a7d"
+    ]
+  },
+  {
+    "id": "pal-fce40af99430e52b",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffefb",
+    "text": "#152d26",
+    "accent": "#c92f2f",
+    "series": [
+      "#c92f2f",
+      "#0d754b",
+      "#8a93a5",
+      "#a2925f"
+    ]
+  },
+  {
+    "id": "pal-4e5cfb1afe6b69f4",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#291533",
+    "accent": "#6d068b",
+    "series": [
+      "#6d068b",
+      "#8c91ae",
+      "#8c7868",
+      "#b84d4f"
+    ]
+  },
+  {
+    "id": "pal-7470e31558748097",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#212c40",
+    "accent": "#4774ca",
+    "series": [
+      "#4774ca",
+      "#b98c04",
+      "#d97271",
+      "#8d93a0"
+    ]
+  },
+  {
+    "id": "pal-0fa7ee6d027a0f7a",
+    "role": "实验",
+    "tone": "冷色",
+    "background": "#fcffff",
+    "text": "#43244c",
+    "accent": "#e74cfb",
+    "series": [
+      "#e74cfb",
+      "#1da1ba",
+      "#a28bab",
+      "#c773d0"
+    ]
+  },
+  {
+    "id": "pal-4507f84f164eab81",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fefdfd",
+    "text": "#2f2337",
+    "accent": "#0e9246",
+    "series": [
+      "#0e9246",
+      "#88499c",
+      "#d6795f",
+      "#549abc"
+    ]
+  },
+  {
+    "id": "pal-621f836fb221a3ab",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#2c181a",
+    "accent": "#7a1112",
+    "series": [
+      "#7a1112",
+      "#6c9f6b",
+      "#7191b4",
+      "#935353"
+    ]
+  },
+  {
+    "id": "pal-315bf0deb73053b1",
+    "role": "动机",
+    "tone": "暖色",
+    "background": "#fffefe",
+    "text": "#292626",
+    "accent": "#9c5050",
+    "series": [
+      "#9c5050",
+      "#3b2c28",
+      "#9d9188",
+      "#5d4d46"
+    ]
+  },
+  {
+    "id": "pal-be11c326782b427d",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfc",
+    "text": "#272f44",
+    "accent": "#222d54",
+    "series": [
+      "#222d54",
+      "#a28f78",
+      "#7b80a7",
+      "#635445"
+    ]
+  },
+  {
+    "id": "pal-e99e4eadd758e14d",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#151820",
+    "accent": "#f12a29",
+    "series": [
+      "#f12a29",
+      "#0c152f",
+      "#4ea374",
+      "#ce7c7c"
+    ]
+  },
+  {
+    "id": "pal-7bdff120e1b339ab",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffdfc",
+    "text": "#382c21",
+    "accent": "#b75d4d",
+    "series": [
+      "#b75d4d",
+      "#46290f",
+      "#327332",
+      "#4e9092"
+    ]
+  },
+  {
+    "id": "pal-0b654c7ce92e6d11",
+    "role": "动机",
+    "tone": "冷色",
+    "background": "#fdfeff",
+    "text": "#22262b",
+    "accent": "#bc7dbc",
+    "series": [
+      "#bc7dbc",
+      "#4c5866",
+      "#657689",
+      "#8a94a0"
+    ]
+  },
+  {
+    "id": "pal-330fa82bd0c00d2f",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#38151e",
+    "accent": "#b40527",
+    "series": [
+      "#b40527",
+      "#7591d2",
+      "#9f8f87",
+      "#d85749"
+    ]
+  },
+  {
+    "id": "pal-ddf725beffd47d35",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#202d40",
+    "accent": "#905933",
+    "series": [
+      "#905933",
+      "#172f54",
+      "#89949e",
+      "#435265"
+    ]
+  },
+  {
+    "id": "pal-301439a3b7434ddf",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#122f16",
+    "accent": "#007f00",
+    "series": [
+      "#007f00",
+      "#8989e9",
+      "#c28282",
+      "#729d73"
+    ]
+  },
+  {
+    "id": "pal-78c8a006089799f3",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffdfd",
+    "text": "#251e2f",
+    "accent": "#57a35e",
+    "series": [
+      "#57a35e",
+      "#592f78",
+      "#4c7399",
+      "#a58d8e"
+    ]
+  },
+  {
+    "id": "pal-ec7b80f89db23fdf",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#18252e",
+    "accent": "#c0392b",
+    "series": [
+      "#c0392b",
+      "#529ac9",
+      "#1b4f72",
+      "#2e7d32"
+    ]
+  },
+  {
+    "id": "pal-c6f659b05addb503",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fffefc",
+    "text": "#1c1420",
+    "accent": "#8d2b77",
+    "series": [
+      "#8d2b77",
+      "#019287",
+      "#310131",
+      "#521770"
+    ]
+  },
+  {
+    "id": "pal-0fb03a0c4c54923d",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fdfeff",
+    "text": "#271942",
+    "accent": "#6316d3",
+    "series": [
+      "#6316d3",
+      "#a98c8b",
+      "#079a9a",
+      "#7892cc"
+    ]
+  },
+  {
+    "id": "pal-73f84d500f5b74df",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffffd",
+    "text": "#191d22",
+    "accent": "#d67d2a",
+    "series": [
+      "#d67d2a",
+      "#202a39",
+      "#7194b5",
+      "#a29179"
+    ]
+  },
+  {
+    "id": "pal-0a7d7860991847bf",
+    "role": "实验",
+    "tone": "冷色",
+    "background": "#fffefd",
+    "text": "#2a182e",
+    "accent": "#5252e6",
+    "series": [
+      "#5252e6",
+      "#5f9d6d",
+      "#af85af",
+      "#711371"
+    ]
+  },
+  {
+    "id": "pal-53258ff79e008ad0",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#232321",
+    "accent": "#dc3b21",
+    "series": [
+      "#dc3b21",
+      "#3c74b6",
+      "#524834",
+      "#8b949c"
+    ]
+  },
+  {
+    "id": "pal-15c9d6d61457a0f5",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#1f3a2e",
+    "accent": "#7f3d36",
+    "series": [
+      "#7f3d36",
+      "#82969e",
+      "#0c371f",
+      "#3b7153"
+    ]
+  },
+  {
+    "id": "pal-62d287e9d8231a37",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefc",
+    "text": "#212c3f",
+    "accent": "#fe0202",
+    "series": [
+      "#fe0202",
+      "#009dd7",
+      "#4674c5",
+      "#ba8b00"
+    ]
+  },
+  {
+    "id": "pal-ba0152d40654a19f",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#381d1f",
+    "accent": "#b52c2b",
+    "series": [
+      "#b52c2b",
+      "#63a06f",
+      "#1b7a2e",
+      "#a48d8d"
+    ]
+  },
+  {
+    "id": "pal-86ee4515f4d480cf",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#48272c",
+    "accent": "#c96be9",
+    "series": [
+      "#c96be9",
+      "#fc5966",
+      "#8593ab",
+      "#c48181"
+    ]
+  },
+  {
+    "id": "pal-1b5b404e0fa75a27",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefcfc",
+    "text": "#1b283e",
+    "accent": "#2961be",
+    "series": [
+      "#2961be",
+      "#c98301",
+      "#018745",
+      "#917371"
+    ]
+  },
+  {
+    "id": "pal-829edee1728868fd",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#2f1517",
+    "accent": "#ef694d",
+    "series": [
+      "#ef694d",
+      "#056605",
+      "#8c0404",
+      "#6199ba"
+    ]
+  },
+  {
+    "id": "pal-14cd94c1c20a844d",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfb",
+    "text": "#1d242c",
+    "accent": "#a53f34",
+    "series": [
+      "#a53f34",
+      "#4081a2",
+      "#334d6a",
+      "#ad8b74"
+    ]
+  },
+  {
+    "id": "pal-1b361866993b2abd",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fbfefd",
+    "text": "#2a3233",
+    "accent": "#912d2d",
+    "series": [
+      "#912d2d",
+      "#669c92",
+      "#263230",
+      "#b65d5d"
+    ]
+  },
+  {
+    "id": "pal-72286595ae86c3fc",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfdfa",
+    "text": "#2f1416",
+    "accent": "#8c0202",
+    "series": [
+      "#8c0202",
+      "#8b9852",
+      "#4882b5",
+      "#d87575"
+    ]
+  },
+  {
+    "id": "pal-a73b848a4b3983c1",
+    "role": "动机",
+    "tone": "冷色",
+    "background": "#fefdff",
+    "text": "#28323e",
+    "accent": "#8b68af",
+    "series": [
+      "#8b68af",
+      "#223043",
+      "#506e3f",
+      "#584b64"
+    ]
+  },
+  {
+    "id": "pal-f2deeaa006e75b04",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fcfbfa",
+    "text": "#1e1c1b",
+    "accent": "#132e4f",
+    "series": [
+      "#132e4f",
+      "#a28c83",
+      "#516974",
+      "#372716"
+    ]
+  },
+  {
+    "id": "pal-41b0e0bf8afcda0c",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefefd",
+    "text": "#122b34",
+    "accent": "#ea60b2",
+    "series": [
+      "#ea60b2",
+      "#016f8e",
+      "#00a3a3",
+      "#c1846e"
+    ]
+  },
+  {
+    "id": "pal-9e3c1448d2a53d3c",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffef7",
+    "text": "#1c1636",
+    "accent": "#6e05a6",
+    "series": [
+      "#6e05a6",
+      "#999717",
+      "#d77c29",
+      "#320897"
+    ]
+  },
+  {
+    "id": "pal-38b9e51996919438",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffffd",
+    "text": "#312621",
+    "accent": "#5a6bfe",
+    "series": [
+      "#5a6bfe",
+      "#9f9536",
+      "#935636",
+      "#8f92ae"
+    ]
+  },
+  {
+    "id": "pal-1eafa9104e50a2e0",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdf8",
+    "text": "#141e2d",
+    "accent": "#d67953",
+    "series": [
+      "#d67953",
+      "#09326d",
+      "#4b556e",
+      "#a39233"
+    ]
+  },
+  {
+    "id": "pal-2feac931817fd08c",
+    "role": "方法",
+    "tone": "暖色",
+    "background": "#fffefb",
+    "text": "#2b2d2b",
+    "accent": "#674d00",
+    "series": [
+      "#674d00",
+      "#a2925f",
+      "#9a6c6a",
+      "#313027"
+    ]
+  },
+  {
+    "id": "pal-2d9447bad87346c5",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#1b2d3a",
+    "accent": "#195d19",
+    "series": [
+      "#195d19",
+      "#9d9186",
+      "#0d324c",
+      "#51697b"
+    ]
+  },
+  {
+    "id": "pal-8c7cec710822725e",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffef7",
+    "text": "#1a2027",
+    "accent": "#cc3131",
+    "series": [
+      "#cc3131",
+      "#273951",
+      "#a29422",
+      "#d07b7b"
+    ]
+  },
+  {
+    "id": "pal-46d3326c750255b1",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#232a2e",
+    "accent": "#fd5805",
+    "series": [
+      "#fd5805",
+      "#516771",
+      "#75a030",
+      "#ba8684"
+    ]
+  },
+  {
+    "id": "pal-b09cd9c798d4614e",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fdfefe",
+    "text": "#292320",
+    "accent": "#c97f76",
+    "series": [
+      "#c97f76",
+      "#6c472e",
+      "#5a9ac0",
+      "#7a9c6f"
+    ]
+  },
+  {
+    "id": "pal-dcf39e874c191a92",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fcfdfe",
+    "text": "#151f27",
+    "accent": "#e5720c",
+    "series": [
+      "#e5720c",
+      "#0e3551",
+      "#1e76b3",
+      "#7e95a5"
+    ]
+  },
+  {
+    "id": "pal-5637a73abb709823",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefdfc",
+    "text": "#221e28",
+    "accent": "#ca8142",
+    "series": [
+      "#ca8142",
+      "#4e2e56",
+      "#704d75",
+      "#a47caa"
+    ]
+  },
+  {
+    "id": "pal-a5bbcdcda3b97ec5",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#14164b",
+    "accent": "#0a0afe",
+    "series": [
+      "#0a0afe",
+      "#fe0a0a",
+      "#0a850a",
+      "#9090b1"
+    ]
+  },
+  {
+    "id": "pal-2131146f090a5d50",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fefefd",
+    "text": "#23262c",
+    "accent": "#af66f6",
+    "series": [
+      "#af66f6",
+      "#59a271",
+      "#b86716",
+      "#505668"
+    ]
+  },
+  {
+    "id": "pal-d102f6febbc4479f",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#12144c",
+    "accent": "#0000ff",
+    "series": [
+      "#0000ff",
+      "#c78080",
+      "#7a97a4",
+      "#5151ff"
+    ]
+  },
+  {
+    "id": "pal-408936f7374ef51e",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fafefb",
+    "text": "#2a2c3c",
+    "accent": "#5fa160",
+    "series": [
+      "#5fa160",
+      "#2c2c4c",
+      "#916e73",
+      "#3a7240"
+    ]
+  },
+  {
+    "id": "pal-c7e60558e16d5159",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffcf9",
+    "text": "#2e171e",
+    "accent": "#0474d8",
+    "series": [
+      "#0474d8",
+      "#e17416",
+      "#871028",
+      "#ac5667"
+    ]
+  },
+  {
+    "id": "pal-12163d2edb33b1e1",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fefdfe",
+    "text": "#372632",
+    "accent": "#b05887",
+    "series": [
+      "#b05887",
+      "#799c63",
+      "#4d98b6",
+      "#a38ba1"
+    ]
+  },
+  {
+    "id": "pal-8bd9e7460eb6e7db",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdf6",
+    "text": "#1a2026",
+    "accent": "#3598e2",
+    "series": [
+      "#3598e2",
+      "#25384d",
+      "#a99114",
+      "#7e95a5"
+    ]
+  },
+  {
+    "id": "pal-60497c081cf07f94",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#361e21",
+    "accent": "#ab3133",
+    "series": [
+      "#ab3133",
+      "#5e9bb2",
+      "#96965b",
+      "#376e84"
+    ]
+  },
+  {
+    "id": "pal-73450bcace793c6f",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#301838",
+    "accent": "#8d13a4",
+    "series": [
+      "#8d13a4",
+      "#c1863a",
+      "#e1706e",
+      "#a48d8d"
+    ]
+  },
+  {
+    "id": "pal-5ee0f29797c6e8d2",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fdfdff",
+    "text": "#2a2a27",
+    "accent": "#e46e73",
+    "series": [
+      "#e46e73",
+      "#708eed",
+      "#716a52",
+      "#7d9b69"
+    ]
+  },
+  {
+    "id": "pal-e50c4f141d613bf5",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefdfa",
+    "text": "#1c2035",
+    "accent": "#d5362a",
+    "series": [
+      "#d5362a",
+      "#323893",
+      "#7496b3",
+      "#a5905e"
+    ]
+  },
+  {
+    "id": "pal-b6f4caf9ae58d846",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffcf8",
+    "text": "#2e262f",
+    "accent": "#2d9c5d",
+    "series": [
+      "#2d9c5d",
+      "#875475",
+      "#a18b9a",
+      "#b88a32"
+    ]
+  },
+  {
+    "id": "pal-167ef3602fb896f5",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fefdff",
+    "text": "#312a3e",
+    "accent": "#2ea12e",
+    "series": [
+      "#2ea12e",
+      "#d470b5",
+      "#9368bd",
+      "#12a1b0"
+    ]
+  },
+  {
+    "id": "pal-ddeb6a498bbfd233",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#44241f",
+    "accent": "#ee4d2d",
+    "series": [
+      "#ee4d2d",
+      "#6392e9",
+      "#27a74f",
+      "#999282"
+    ]
+  },
+  {
+    "id": "pal-ed7305eb81ee5444",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fdfefe",
+    "text": "#192d3c",
+    "accent": "#e6720b",
+    "series": [
+      "#e6720b",
+      "#1f77b4",
+      "#58a358",
+      "#a586c1"
+    ]
+  },
+  {
+    "id": "pal-179b74fe37804176",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#2d241f",
+    "accent": "#b33937",
+    "series": [
+      "#b33937",
+      "#3c9cc6",
+      "#da7a23",
+      "#814d2c"
+    ]
+  },
+  {
+    "id": "pal-b62de7e42f7593ae",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfdfe",
+    "text": "#2c2137",
+    "accent": "#7a3e9d",
+    "series": [
+      "#7a3e9d",
+      "#c7842a",
+      "#7995af",
+      "#996ab4"
+    ]
+  },
+  {
+    "id": "pal-79b96616ffa0b0b2",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fffdfe",
+    "text": "#2a2b28",
+    "accent": "#6b7c60",
+    "series": [
+      "#6b7c60",
+      "#322f24",
+      "#4c5340",
+      "#a28d90"
+    ]
+  },
+  {
+    "id": "pal-5d7424d0b4ef0663",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fcfefe",
+    "text": "#3d2526",
+    "accent": "#21547a",
+    "series": [
+      "#21547a",
+      "#7f96a2",
+      "#541e1a",
+      "#915747"
+    ]
+  },
+  {
+    "id": "pal-e649b7695080f1e3",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#1a251b",
+    "accent": "#fe5050",
+    "series": [
+      "#fe5050",
+      "#275317",
+      "#4da62d",
+      "#4d91d5"
+    ]
+  },
+  {
+    "id": "pal-334cef1507602076",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfdfe",
+    "text": "#1c2b3a",
+    "accent": "#c92d93",
+    "series": [
+      "#c92d93",
+      "#316eaa",
+      "#8c74b3",
+      "#d76eb2"
+    ]
+  },
+  {
+    "id": "pal-43685514ace56d88",
+    "role": "方法",
+    "tone": "暖色",
+    "background": "#fffefd",
+    "text": "#29241f",
+    "accent": "#f86401",
+    "series": [
+      "#f86401",
+      "#6f4b2c",
+      "#a59162",
+      "#d07b7b"
+    ]
+  },
+  {
+    "id": "pal-583245e682375fac",
+    "role": "宣传首图",
+    "tone": "冷色",
+    "background": "#fdfefd",
+    "text": "#1b1826",
+    "accent": "#7a9f0c",
+    "series": [
+      "#7a9f0c",
+      "#2a124e",
+      "#116e6a",
+      "#948cac"
+    ]
+  },
+  {
+    "id": "pal-566a8638189ae6d3",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefffd",
+    "text": "#23333f",
+    "accent": "#784b49",
+    "series": [
+      "#784b49",
+      "#939581",
+      "#173245",
+      "#587386"
+    ]
+  },
+  {
+    "id": "pal-b7c45631f57016fc",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#22262d",
+    "accent": "#3869a8",
+    "series": [
+      "#3869a8",
+      "#9d9366",
+      "#7c95b2",
+      "#4a556c"
+    ]
+  },
+  {
+    "id": "pal-cb4beee4b24f4a01",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fafefc",
+    "text": "#3b2d4c",
+    "accent": "#ba71f4",
+    "series": [
+      "#ba71f4",
+      "#b68c16",
+      "#5da075",
+      "#8d8dc2"
+    ]
+  },
+  {
+    "id": "pal-b88944d1e5ff0293",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#35222f",
+    "accent": "#d1800a",
+    "series": [
+      "#d1800a",
+      "#388caf",
+      "#a64479",
+      "#9d9181"
+    ]
+  },
+  {
+    "id": "pal-b4471d22bd1d50d0",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfdfe",
+    "text": "#44141b",
+    "accent": "#ed0218",
+    "series": [
+      "#ed0218",
+      "#03aa24",
+      "#7894bd",
+      "#7e9a76"
+    ]
+  },
+  {
+    "id": "pal-a734b212960d0360",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfe",
+    "text": "#2e1829",
+    "accent": "#bb1a80",
+    "series": [
+      "#bb1a80",
+      "#529ac4",
+      "#135a84",
+      "#84135b"
+    ]
+  },
+  {
+    "id": "pal-fd443d060a0a2f5d",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#252122",
+    "accent": "#7c7cff",
+    "series": [
+      "#7c7cff",
+      "#5c3e37",
+      "#24874d",
+      "#d97676"
+    ]
+  },
+  {
+    "id": "pal-5125dee1bd634346",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#1b2535",
+    "accent": "#dd4b4c",
+    "series": [
+      "#dd4b4c",
+      "#06a950",
+      "#2d5394",
+      "#5095c4"
+    ]
+  },
+  {
+    "id": "pal-36a62a08190a7e7f",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#132f31",
+    "accent": "#8888f2",
+    "series": [
+      "#8888f2",
+      "#048282",
+      "#d57878",
+      "#7d9898"
+    ]
+  },
+  {
+    "id": "pal-c884c4493fd40ca2",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfc",
+    "text": "#1b1719",
+    "accent": "#a63737",
+    "series": [
+      "#a63737",
+      "#2d0f0f",
+      "#5ea246",
+      "#a88c83"
+    ]
+  },
+  {
+    "id": "pal-954686dba7ddff9e",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#2a2c27",
+    "accent": "#915743",
+    "series": [
+      "#915743",
+      "#303121",
+      "#607a90",
+      "#555042"
+    ]
+  },
+  {
+    "id": "pal-dd43cf44aa9e442f",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfdff",
+    "text": "#392c35",
+    "accent": "#486797",
+    "series": [
+      "#486797",
+      "#442635",
+      "#8893a8",
+      "#916d7e"
+    ]
+  },
+  {
+    "id": "pal-fdc7057289569730",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#471517",
+    "accent": "#fe0303",
+    "series": [
+      "#fe0303",
+      "#4ea62f",
+      "#889783",
+      "#e56f63"
+    ]
+  },
+  {
+    "id": "pal-026b1ec5460d4902",
+    "role": "实验",
+    "tone": "暖色",
+    "background": "#fdfefd",
+    "text": "#221f1f",
+    "accent": "#fb5781",
+    "series": [
+      "#fb5781",
+      "#4e342c",
+      "#6d544c",
+      "#a28f88"
+    ]
+  },
+  {
+    "id": "pal-90857f662602beef",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefb",
+    "text": "#2a2421",
+    "accent": "#4471c4",
+    "series": [
+      "#4471c4",
+      "#734a34",
+      "#956b4e",
+      "#ad8a8a"
+    ]
+  },
+  {
+    "id": "pal-fbc08cd235c2cf40",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fcfefd",
+    "text": "#162926",
+    "accent": "#b168f7",
+    "series": [
+      "#b168f7",
+      "#11664e",
+      "#7e9799",
+      "#4c8bf4"
+    ]
+  },
+  {
+    "id": "pal-3d9e2d7b4260ab7d",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#312625",
+    "accent": "#ec1c24",
+    "series": [
+      "#ec1c24",
+      "#687890",
+      "#935647",
+      "#ca7e74"
+    ]
+  },
+  {
+    "id": "pal-6dec838a1b742fe6",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fbfdfc",
+    "text": "#172522",
+    "accent": "#b56839",
+    "series": [
+      "#b56839",
+      "#174f3b",
+      "#39845a",
+      "#7a9988"
+    ]
+  },
+  {
+    "id": "pal-991060891fb9b3d2",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#2a2525",
+    "accent": "#ec6b4d",
+    "series": [
+      "#ec6b4d",
+      "#705049",
+      "#6299ba",
+      "#a98b8a"
+    ]
+  },
+  {
+    "id": "pal-b1acf1f6759dddb9",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fcfdfd",
+    "text": "#1b1f27",
+    "accent": "#6c9271",
+    "series": [
+      "#6c9271",
+      "#2d3651",
+      "#6f544b",
+      "#516b88"
+    ]
+  },
+  {
+    "id": "pal-e75031d55d4193d6",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#141c22",
+    "accent": "#ff0a0a",
+    "series": [
+      "#ff0a0a",
+      "#0a2837",
+      "#2a9dca",
+      "#51a533"
+    ]
+  },
+  {
+    "id": "pal-d95d77d11a520e75",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fcfdfd",
+    "text": "#3f1f25",
+    "accent": "#d43647",
+    "series": [
+      "#d43647",
+      "#15844c",
+      "#7e988b",
+      "#cc7b84"
+    ]
+  },
+  {
+    "id": "pal-8df481b837821358",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#242b2e",
+    "accent": "#ed2710",
+    "series": [
+      "#ed2710",
+      "#0599f1",
+      "#546e72",
+      "#a18f8c"
+    ]
+  },
+  {
+    "id": "pal-199b1f1eefb6e2b5",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdfc",
+    "text": "#1c1718",
+    "accent": "#009fc4",
+    "series": [
+      "#009fc4",
+      "#311009",
+      "#936c4e",
+      "#a88e75"
+    ]
+  },
+  {
+    "id": "pal-804fc2a329108517",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fdfefe",
+    "text": "#2c283b",
+    "accent": "#3778e2",
+    "series": [
+      "#3778e2",
+      "#d75930",
+      "#38a191",
+      "#7a5db0"
+    ]
+  },
+  {
+    "id": "pal-d1ddd426915f28ca",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fffdfd",
+    "text": "#2f314b",
+    "accent": "#8786f6",
+    "series": [
+      "#8786f6",
+      "#6f9e6f",
+      "#d87676",
+      "#a888a8"
+    ]
+  },
+  {
+    "id": "pal-406f9a56b4dbe403",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fefefd",
+    "text": "#273724",
+    "accent": "#506e3f",
+    "series": [
+      "#506e3f",
+      "#1d3611",
+      "#8a9683",
+      "#2e556c"
+    ]
+  },
+  {
+    "id": "pal-3f129931bb72379a",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#172534",
+    "accent": "#b44b87",
+    "series": [
+      "#b44b87",
+      "#16518e",
+      "#4c97df",
+      "#bf8289"
+    ]
+  },
+  {
+    "id": "pal-318bf59e631128cd",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffffb",
+    "text": "#303734",
+    "accent": "#949760",
+    "series": [
+      "#949760",
+      "#2a3229",
+      "#1f5670",
+      "#8d6f89"
+    ]
+  },
+  {
+    "id": "pal-726d25ebe9a6d43b",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#1d2c43",
+    "accent": "#3572d6",
+    "series": [
+      "#3572d6",
+      "#649f7c",
+      "#bd809f",
+      "#6d91d0"
+    ]
+  },
+  {
+    "id": "pal-7c721996e60a1cf8",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffffd",
+    "text": "#2d1431",
+    "accent": "#9437ff",
+    "series": [
+      "#9437ff",
+      "#029194",
+      "#ff2e91",
+      "#810281"
+    ]
+  },
+  {
+    "id": "pal-db570325ab5f86e4",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#161733",
+    "accent": "#9113a5",
+    "series": [
+      "#9113a5",
+      "#b08f1c",
+      "#120d89",
+      "#7270b7"
+    ]
+  },
+  {
+    "id": "pal-9e912f746b313d5b",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#141d22",
+    "accent": "#4da62e",
+    "series": [
+      "#4da62e",
+      "#0b2a38",
+      "#8b0404",
+      "#156082"
+    ]
+  },
+  {
+    "id": "pal-0632a8a805a0fc06",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdf9",
+    "text": "#1b1d4c",
+    "accent": "#2c2cff",
+    "series": [
+      "#2c2cff",
+      "#ff0c0c",
+      "#c1871e",
+      "#6a6aff"
+    ]
+  },
+  {
+    "id": "pal-5775536d3329375a",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#322e21",
+    "accent": "#5f805e",
+    "series": [
+      "#5f805e",
+      "#3b2e0f",
+      "#646386",
+      "#9a9285"
+    ]
+  },
+  {
+    "id": "pal-b90f7f78b8bc329f",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#23333f",
+    "accent": "#49a54a",
+    "series": [
+      "#49a54a",
+      "#d97a27",
+      "#5194c3",
+      "#a28e8c"
+    ]
+  },
+  {
+    "id": "pal-6ffc28389ede439f",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffdfd",
+    "text": "#2f2b3b",
+    "accent": "#185c35",
+    "series": [
+      "#185c35",
+      "#85839e",
+      "#a56661",
+      "#372a47"
+    ]
+  },
+  {
+    "id": "pal-9380c08164f90726",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#372b2f",
+    "accent": "#436b82",
+    "series": [
+      "#436b82",
+      "#45272b",
+      "#87959d",
+      "#6a474b"
+    ]
+  },
+  {
+    "id": "pal-d2d76e5180d864f1",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#221d2e",
+    "accent": "#f73404",
+    "series": [
+      "#f73404",
+      "#4c2a74",
+      "#305391",
+      "#8894a5"
+    ]
+  },
+  {
+    "id": "pal-6c992a7da76a0016",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffef9",
+    "text": "#432328",
+    "accent": "#1a4f9a",
+    "series": [
+      "#1a4f9a",
+      "#a3924a",
+      "#5b171c",
+      "#6b674d"
+    ]
+  },
+  {
+    "id": "pal-ab525106945a26e0",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#2e181d",
+    "accent": "#c71d30",
+    "series": [
+      "#c71d30",
+      "#06a854",
+      "#bd8389",
+      "#851320"
+    ]
+  },
+  {
+    "id": "pal-5000e5173a6fadd8",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#3e1d27",
+    "accent": "#5f0f21",
+    "series": [
+      "#5f0f21",
+      "#9d9088",
+      "#75643c",
+      "#5e4868"
+    ]
+  },
+  {
+    "id": "pal-e083a97ee21780a5",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fdffff",
+    "text": "#22244c",
+    "accent": "#4a4aff",
+    "series": [
+      "#4a4aff",
+      "#258d25",
+      "#04a4a4",
+      "#7373ff"
+    ]
+  },
+  {
+    "id": "pal-0e512cecb8346e3c",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#2a2c26",
+    "accent": "#d36dc8",
+    "series": [
+      "#d36dc8",
+      "#57a440",
+      "#73704e",
+      "#a58aa2"
+    ]
+  },
+  {
+    "id": "pal-65aac362bd6a57bf",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fafdf9",
+    "text": "#372e3f",
+    "accent": "#6a9f4e",
+    "series": [
+      "#6a9f4e",
+      "#3c2745",
+      "#69464d",
+      "#a9787d"
+    ]
+  },
+  {
+    "id": "pal-ddd89161664addb2",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#1a1622",
+    "accent": "#3771f4",
+    "series": [
+      "#3771f4",
+      "#260b37",
+      "#cd6f96",
+      "#6a91c5"
+    ]
+  },
+  {
+    "id": "pal-6eaa08dd501e07ff",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#292c27",
+    "accent": "#3e5174",
+    "series": [
+      "#3e5174",
+      "#7f8694",
+      "#2e3121",
+      "#65694f"
+    ]
+  },
+  {
+    "id": "pal-ec1cb537ffadc387",
+    "role": "宣传首图",
+    "tone": "冷色",
+    "background": "#fffefe",
+    "text": "#282c4a",
+    "accent": "#af6bf9",
+    "series": [
+      "#af6bf9",
+      "#05a77c",
+      "#989193",
+      "#6a74f9"
+    ]
+  },
+  {
+    "id": "pal-956af64491effefa",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#feffff",
+    "text": "#23271e",
+    "accent": "#515927",
+    "series": [
+      "#515927",
+      "#bd8584",
+      "#7b97ac",
+      "#737650"
+    ]
+  },
+  {
+    "id": "pal-1633c090fe3744cf",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#3b2025",
+    "accent": "#f56408",
+    "series": [
+      "#f56408",
+      "#3da294",
+      "#a28e89",
+      "#c33747"
+    ]
+  },
+  {
+    "id": "pal-cc576696a56c8110",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#221728",
+    "accent": "#4a0c57",
+    "series": [
+      "#4a0c57",
+      "#8b949c",
+      "#aa6c56",
+      "#156082"
+    ]
+  },
+  {
+    "id": "pal-cdfcc52f8bc64eb5",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#f8fffc",
+    "text": "#121434",
+    "accent": "#0053fe",
+    "series": [
+      "#0053fe",
+      "#f96200",
+      "#2aa671",
+      "#000091"
+    ]
+  },
+  {
+    "id": "pal-240b00788f3d182c",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#291e32",
+    "accent": "#6e3185",
+    "series": [
+      "#6e3185",
+      "#ae9028",
+      "#8495a6",
+      "#2f5173"
+    ]
+  },
+  {
+    "id": "pal-3167a3419247033a",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fefefe",
+    "text": "#2a2c4b",
+    "accent": "#fc4e4e",
+    "series": [
+      "#fc4e4e",
+      "#7374fb",
+      "#539cb8",
+      "#ab8f5e"
+    ]
+  },
+  {
+    "id": "pal-caae7262d0765a29",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#2f2b40",
+    "accent": "#8b6cc7",
+    "series": [
+      "#8b6cc7",
+      "#b78d11",
+      "#99937d",
+      "#3ba0ac"
+    ]
+  },
+  {
+    "id": "pal-9b6df6ceaf88b9a7",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefcf9",
+    "text": "#282d32",
+    "accent": "#d67671",
+    "series": [
+      "#d67671",
+      "#677786",
+      "#7f996c",
+      "#b080c3"
+    ]
+  },
+  {
+    "id": "pal-02f0419621a61b52",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffcf9",
+    "text": "#422021",
+    "accent": "#e53935",
+    "series": [
+      "#e53935",
+      "#1e88e5",
+      "#bf8281",
+      "#da7901"
+    ]
+  },
+  {
+    "id": "pal-048df5c68b1f1d8b",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#192d3c",
+    "accent": "#a34f06",
+    "series": [
+      "#a34f06",
+      "#08324f",
+      "#728999",
+      "#7c3f3c"
+    ]
+  },
+  {
+    "id": "pal-ed5b7cbf9de21274",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#231e1f",
+    "accent": "#9d815a",
+    "series": [
+      "#9d815a",
+      "#442823",
+      "#5b4e49",
+      "#697891"
+    ]
+  },
+  {
+    "id": "pal-ccf81b7f4df4f3df",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fcfdff",
+    "text": "#18213b",
+    "accent": "#3b82f6",
+    "series": [
+      "#3b82f6",
+      "#cb8207",
+      "#0ca673",
+      "#1e3faf"
+    ]
+  },
+  {
+    "id": "pal-39aa5d5c468d563b",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#2a1e42",
+    "accent": "#7230d2",
+    "series": [
+      "#7230d2",
+      "#b98963",
+      "#a9520c",
+      "#7691d9"
+    ]
+  },
+  {
+    "id": "pal-c8c4bd251a2115c3",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefefe",
+    "text": "#2a334a",
+    "accent": "#4c8455",
+    "series": [
+      "#4c8455",
+      "#212e54",
+      "#664b36",
+      "#899596"
+    ]
+  },
+  {
+    "id": "pal-9a316cd7ed3c84d7",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#21262e",
+    "accent": "#ee4848",
+    "series": [
+      "#ee4848",
+      "#495471",
+      "#9988d4",
+      "#a49164"
+    ]
+  },
+  {
+    "id": "pal-6c0c1e2b19786ae0",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#322d39",
+    "accent": "#7d4110",
+    "series": [
+      "#7d4110",
+      "#a67e5e",
+      "#392a40",
+      "#516f3f"
+    ]
+  },
+  {
+    "id": "pal-beda6344089348f7",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fdfdfe",
+    "text": "#2e253b",
+    "accent": "#fc0605",
+    "series": [
+      "#fc0605",
+      "#25a75f",
+      "#8650af",
+      "#8e91a6"
+    ]
+  },
+  {
+    "id": "pal-aac31a1ccb957eea",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#162d17",
+    "accent": "#e62a29",
+    "series": [
+      "#e62a29",
+      "#043901",
+      "#1f5d19",
+      "#8d857d"
+    ]
+  },
+  {
+    "id": "pal-b0b255d4260e6110",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fafefc",
+    "text": "#372622",
+    "accent": "#e76d48",
+    "series": [
+      "#e76d48",
+      "#3b7ab6",
+      "#33a56f",
+      "#b05437"
+    ]
+  },
+  {
+    "id": "pal-8c897998dc8b1c97",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fdfeff",
+    "text": "#1c1842",
+    "accent": "#3012d3",
+    "series": [
+      "#3012d3",
+      "#cf4e2b",
+      "#706f50",
+      "#128cb1"
+    ]
+  },
+  {
+    "id": "pal-f05e5c8844128e3b",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffefe",
+    "text": "#311c1e",
+    "accent": "#2e8d2d",
+    "series": [
+      "#2e8d2d",
+      "#932824",
+      "#d37f1b",
+      "#6594ba"
+    ]
+  },
+  {
+    "id": "pal-d6496c03c4e23113",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#3f1c1f",
+    "accent": "#d62829",
+    "series": [
+      "#d62829",
+      "#2ca02c",
+      "#1f77b4",
+      "#869787"
+    ]
+  },
+  {
+    "id": "pal-c04bd86bffce1462",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#22243d",
+    "accent": "#4d4db8",
+    "series": [
+      "#4d4db8",
+      "#d18031",
+      "#7b9b7b",
+      "#8d8dca"
+    ]
+  },
+  {
+    "id": "pal-9cc33262ccd8c706",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#122c3b",
+    "accent": "#0273b2",
+    "series": [
+      "#0273b2",
+      "#ba8b21",
+      "#28a585",
+      "#5d9abb"
+    ]
+  },
+  {
+    "id": "pal-e325718018e48366",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fafdfd",
+    "text": "#201428",
+    "accent": "#440154",
+    "series": [
+      "#440154",
+      "#ad8e40",
+      "#439db3",
+      "#6b5516"
+    ]
+  },
+  {
+    "id": "pal-805b5ac4469a2f91",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#f9fefd",
+    "text": "#44272b",
+    "accent": "#06986f",
+    "series": [
+      "#06986f",
+      "#561c1f",
+      "#8f5658",
+      "#035c42"
+    ]
+  },
+  {
+    "id": "pal-d7d290b25bcce4ee",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#212522",
+    "accent": "#ff0404",
+    "series": [
+      "#ff0404",
+      "#49523a",
+      "#8097a0",
+      "#8e6b51"
+    ]
+  },
+  {
+    "id": "pal-48f91596910335f0",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fcfffe",
+    "text": "#232b31",
+    "accent": "#4d5eff",
+    "series": [
+      "#4d5eff",
+      "#cb8337",
+      "#42a38b",
+      "#526d82"
+    ]
+  },
+  {
+    "id": "pal-0e426e25bf92a1b8",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfdfe",
+    "text": "#22201f",
+    "accent": "#3a74af",
+    "series": [
+      "#3a74af",
+      "#4a382d",
+      "#6c5849",
+      "#7497ae"
+    ]
+  },
+  {
+    "id": "pal-92149a19d4734dc1",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fdfefa",
+    "text": "#1f2941",
+    "accent": "#3f64ce",
+    "series": [
+      "#3f64ce",
+      "#769715",
+      "#b9886a",
+      "#649c9d"
+    ]
+  },
+  {
+    "id": "pal-61d17c581aa61da4",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#24303c",
+    "accent": "#b47b00",
+    "series": [
+      "#b47b00",
+      "#1c3145",
+      "#337fa4",
+      "#853b00"
+    ]
+  },
+  {
+    "id": "pal-c152d7c7c6ab97f4",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfdff",
+    "text": "#1c1618",
+    "accent": "#f20404",
+    "series": [
+      "#f20404",
+      "#2f0b0b",
+      "#7c90cf",
+      "#6a7390"
+    ]
+  },
+  {
+    "id": "pal-97da88ae866626c7",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffffe",
+    "text": "#1d2328",
+    "accent": "#cb8075",
+    "series": [
+      "#cb8075",
+      "#354657",
+      "#586875",
+      "#6b9f7f"
+    ]
+  },
+  {
+    "id": "pal-d07dd1e71eed284b",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#142d3c",
+    "accent": "#d66813",
+    "series": [
+      "#d66813",
+      "#0a76b4",
+      "#2da583",
+      "#9b9189"
+    ]
+  },
+  {
+    "id": "pal-51fb1d2aed7289d3",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fefdfe",
+    "text": "#243147",
+    "accent": "#49a548",
+    "series": [
+      "#49a548",
+      "#548aeb",
+      "#d47d03",
+      "#a28ba0"
+    ]
+  },
+  {
+    "id": "pal-2edad5e52ed86b58",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#281a22",
+    "accent": "#d81c60",
+    "series": [
+      "#d81c60",
+      "#179ba4",
+      "#691d39",
+      "#e56795"
+    ]
+  },
+  {
+    "id": "pal-a03677179c123185",
+    "role": "动机",
+    "tone": "暖色",
+    "background": "#fffdfd",
+    "text": "#292a33",
+    "accent": "#a40a00",
+    "series": [
+      "#a40a00",
+      "#a78c8b",
+      "#2f2e3c",
+      "#5b6870"
+    ]
+  },
+  {
+    "id": "pal-7c7f5334236192ba",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#1a273d",
+    "accent": "#c92928",
+    "series": [
+      "#c92928",
+      "#2559ba",
+      "#6398bb",
+      "#ba8581"
+    ]
+  },
+  {
+    "id": "pal-6452541a673cd275",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#162831",
+    "accent": "#e77132",
+    "series": [
+      "#e77132",
+      "#155f82",
+      "#768891",
+      "#b78d05"
+    ]
+  },
+  {
+    "id": "pal-48fad4a8ca63e868",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#233927",
+    "accent": "#995518",
+    "series": [
+      "#995518",
+      "#153715",
+      "#365468",
+      "#708e6f"
+    ]
+  },
+  {
+    "id": "pal-981200de22298802",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fcfdfe",
+    "text": "#1c242b",
+    "accent": "#b73935",
+    "series": [
+      "#b73935",
+      "#1e3141",
+      "#14518d",
+      "#6e88a0"
+    ]
+  },
+  {
+    "id": "pal-b920f39f8a800205",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#131533",
+    "accent": "#05068c",
+    "series": [
+      "#05068c",
+      "#cd5c5c",
+      "#a08d9f",
+      "#066706"
+    ]
+  },
+  {
+    "id": "pal-0a59c7245636c5a1",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fdfefe",
+    "text": "#162534",
+    "accent": "#073058",
+    "series": [
+      "#073058",
+      "#89949c",
+      "#537c9a",
+      "#4e4d73"
+    ]
+  },
+  {
+    "id": "pal-30d39af46892ba09",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefefd",
+    "text": "#2f2626",
+    "accent": "#9d76cc",
+    "series": [
+      "#9d76cc",
+      "#9c945e",
+      "#8a564b",
+      "#1f76b3"
+    ]
+  },
+  {
+    "id": "pal-8e308e1e755d879e",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fcfefd",
+    "text": "#432423",
+    "accent": "#e74c3c",
+    "series": [
+      "#e74c3c",
+      "#26a75d",
+      "#7996a9",
+      "#c4817b"
+    ]
+  },
+  {
+    "id": "pal-093e88543f97c9a9",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fdfeff",
+    "text": "#2a2c43",
+    "accent": "#ed5595",
+    "series": [
+      "#ed5595",
+      "#7070d5",
+      "#8595a3",
+      "#b06dd1"
+    ]
+  },
+  {
+    "id": "pal-9db5d279c2edc2ee",
+    "role": "方法",
+    "tone": "暖色",
+    "background": "#fffdf5",
+    "text": "#1c1d1b",
+    "accent": "#ea6e00",
+    "series": [
+      "#ea6e00",
+      "#312d16",
+      "#716d52",
+      "#ad9001"
+    ]
+  },
+  {
+    "id": "pal-9f95be0e70d90978",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfdff",
+    "text": "#1c1817",
+    "accent": "#8489ea",
+    "series": [
+      "#8489ea",
+      "#2e1407",
+      "#4e3727",
+      "#70728b"
+    ]
+  },
+  {
+    "id": "pal-8104600a4334d95f",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#241917",
+    "accent": "#f9270c",
+    "series": [
+      "#f9270c",
+      "#09a71a",
+      "#541803",
+      "#7f94b7"
+    ]
+  },
+  {
+    "id": "pal-0e601eb7ff45b2d1",
+    "role": "实验",
+    "tone": "冷色",
+    "background": "#f9fbf9",
+    "text": "#2e1732",
+    "accent": "#850c85",
+    "series": [
+      "#850c85",
+      "#689d68",
+      "#096909",
+      "#b66eb6"
+    ]
+  },
+  {
+    "id": "pal-e91f8d79cc67fcb5",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffdfc",
+    "text": "#232a2e",
+    "accent": "#ea3680",
+    "series": [
+      "#ea3680",
+      "#367b48",
+      "#506873",
+      "#6e8e93"
+    ]
+  },
+  {
+    "id": "pal-13667a3e9f93edc5",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdf8",
+    "text": "#1c2228",
+    "accent": "#986eb6",
+    "series": [
+      "#986eb6",
+      "#324154",
+      "#ae8f37",
+      "#7696ab"
+    ]
+  },
+  {
+    "id": "pal-3d9aa4bdb839ae64",
+    "role": "动机",
+    "tone": "冷色",
+    "background": "#fffef6",
+    "text": "#201528",
+    "accent": "#58a443",
+    "series": [
+      "#58a443",
+      "#440355",
+      "#404387",
+      "#a18ba8"
+    ]
+  },
+  {
+    "id": "pal-3788aa449f473f45",
+    "role": "实验",
+    "tone": "冷色",
+    "background": "#fdfdfe",
+    "text": "#141726",
+    "accent": "#2e4ead",
+    "series": [
+      "#2e4ead",
+      "#0b0c4d",
+      "#2c8fad",
+      "#292c6d"
+    ]
+  },
+  {
+    "id": "pal-198e2e8a4c23557c",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffefd",
+    "text": "#322b3c",
+    "accent": "#d55552",
+    "series": [
+      "#d55552",
+      "#7b96b0",
+      "#966fb6",
+      "#c1865d"
+    ]
+  },
+  {
+    "id": "pal-1064ea943e409afc",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdf9",
+    "text": "#151632",
+    "accent": "#0e0987",
+    "series": [
+      "#0e0987",
+      "#b58d1b",
+      "#e17163",
+      "#a78c89"
+    ]
+  },
+  {
+    "id": "pal-de2d063324422c8d",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fefdfc",
+    "text": "#23262d",
+    "accent": "#dd7373",
+    "series": [
+      "#dd7373",
+      "#50576e",
+      "#7396b4",
+      "#897966"
+    ]
+  },
+  {
+    "id": "pal-3c659e659df82232",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fcfcfb",
+    "text": "#1c1718",
+    "accent": "#e74bf2",
+    "series": [
+      "#e74bf2",
+      "#2e0f08",
+      "#69350c",
+      "#948b70"
+    ]
+  },
+  {
+    "id": "pal-657156d32187adb5",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#1c2b38",
+    "accent": "#a06868",
+    "series": [
+      "#a06868",
+      "#12314c",
+      "#6f4546",
+      "#4d6981"
+    ]
+  },
+  {
+    "id": "pal-59c403aabe98bd9f",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdfc",
+    "text": "#292626",
+    "accent": "#992bad",
+    "series": [
+      "#992bad",
+      "#8295a5",
+      "#907669",
+      "#6e554a"
+    ]
+  },
+  {
+    "id": "pal-cb1e7053f07b71f9",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fafefc",
+    "text": "#321d34",
+    "accent": "#0259dc",
+    "series": [
+      "#0259dc",
+      "#d15306",
+      "#5c9f89",
+      "#962a8d"
+    ]
+  },
+  {
+    "id": "pal-2d1e57b06d2dfbe5",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefa",
+    "text": "#2d141e",
+    "accent": "#fc5a2d",
+    "series": [
+      "#fc5a2d",
+      "#094d94",
+      "#7f0026",
+      "#529bbe"
+    ]
+  },
+  {
+    "id": "pal-e6ecf5dbb1fc1432",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefefc",
+    "text": "#2b3443",
+    "accent": "#786429",
+    "series": [
+      "#786429",
+      "#233046",
+      "#9a927a",
+      "#6a7890"
+    ]
+  },
+  {
+    "id": "pal-2069814022cedfb5",
+    "role": "宣传首图",
+    "tone": "冷色",
+    "background": "#fdfefd",
+    "text": "#152d19",
+    "accent": "#1c8a1e",
+    "series": [
+      "#1c8a1e",
+      "#033803",
+      "#32593e",
+      "#738c72"
+    ]
+  },
+  {
+    "id": "pal-4f854f2b6e1a2b29",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#452925",
+    "accent": "#2a5a2d",
+    "series": [
+      "#2a5a2d",
+      "#ab8b88",
+      "#935552",
+      "#551e13"
+    ]
+  },
+  {
+    "id": "pal-ac399e0a70e4fe9a",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#132f17",
+    "accent": "#ff04ff",
+    "series": [
+      "#ff04ff",
+      "#048205",
+      "#a18e8c",
+      "#ff0505"
+    ]
+  },
+  {
+    "id": "pal-61ccacf210d52a67",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fffefd",
+    "text": "#14181f",
+    "accent": "#32148e",
+    "series": [
+      "#32148e",
+      "#8894a3",
+      "#09142b",
+      "#2f4a6f"
+    ]
+  },
+  {
+    "id": "pal-963723227d3c2e37",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffcf5",
+    "text": "#1c2328",
+    "accent": "#c00101",
+    "series": [
+      "#c00101",
+      "#00a1ad",
+      "#314854",
+      "#b98a00"
+    ]
+  },
+  {
+    "id": "pal-6937e0affd4fedc9",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#172831",
+    "accent": "#aa4c4b",
+    "series": [
+      "#aa4c4b",
+      "#166082",
+      "#85959f",
+      "#60747e"
+    ]
+  },
+  {
+    "id": "pal-4fee11acda1cba67",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fefcf5",
+    "text": "#2a2c3b",
+    "accent": "#e72c8b",
+    "series": [
+      "#e72c8b",
+      "#1b9e77",
+      "#b98a04",
+      "#7471b2"
+    ]
+  },
+  {
+    "id": "pal-818f2a005b674e7d",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#1a251d",
+    "accent": "#58a451",
+    "series": [
+      "#58a451",
+      "#264f22",
+      "#da7842",
+      "#85959f"
+    ]
+  },
+  {
+    "id": "pal-75ec27ffc9e05c08",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefeff",
+    "text": "#351e20",
+    "accent": "#a72e2e",
+    "series": [
+      "#a72e2e",
+      "#4ea54e",
+      "#8e8ccd",
+      "#bc893d"
+    ]
+  },
+  {
+    "id": "pal-4bae98d7c52760c6",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fdfffe",
+    "text": "#442224",
+    "accent": "#ec4a9a",
+    "series": [
+      "#ec4a9a",
+      "#15a778",
+      "#3b84f7",
+      "#ef4545"
+    ]
+  },
+  {
+    "id": "pal-46253406756c3687",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fbfefa",
+    "text": "#3f1d1f",
+    "accent": "#d5292a",
+    "series": [
+      "#d5292a",
+      "#1f77b4",
+      "#8194ac",
+      "#a1942a"
+    ]
+  },
+  {
+    "id": "pal-72266fca2ac0be06",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffdfd",
+    "text": "#1b2428",
+    "accent": "#73a02f",
+    "series": [
+      "#73a02f",
+      "#294e55",
+      "#7b95b1",
+      "#8c756a"
+    ]
+  },
+  {
+    "id": "pal-b4cdedcece688107",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefefd",
+    "text": "#1c253d",
+    "accent": "#d930cc",
+    "series": [
+      "#d930cc",
+      "#2f51b8",
+      "#7399a5",
+      "#eb5959"
+    ]
+  },
+  {
+    "id": "pal-595f09392828f20f",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#233236",
+    "accent": "#9d6a66",
+    "series": [
+      "#9d6a66",
+      "#193337",
+      "#496c6f",
+      "#708a8c"
+    ]
+  },
+  {
+    "id": "pal-271e4e1edd03a476",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#1b1f1b",
+    "accent": "#4d6e30",
+    "series": [
+      "#4d6e30",
+      "#2d3316",
+      "#6f302e",
+      "#99927d"
+    ]
+  },
+  {
+    "id": "pal-81ce2911cfc831ba",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#162934",
+    "accent": "#ff4b4b",
+    "series": [
+      "#ff4b4b",
+      "#11648f",
+      "#50682f",
+      "#869b48"
+    ]
+  },
+  {
+    "id": "pal-deeef704b595f204",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#1d1923",
+    "accent": "#6f1f57",
+    "series": [
+      "#6f1f57",
+      "#b6849d",
+      "#35183d",
+      "#6a4e6d"
+    ]
+  },
+  {
+    "id": "pal-0a35086792903887",
+    "role": "动机",
+    "tone": "冷色",
+    "background": "#fcfdfe",
+    "text": "#1a2d3c",
+    "accent": "#496f3f",
+    "series": [
+      "#496f3f",
+      "#0c3151",
+      "#548cab",
+      "#265476"
+    ]
+  },
+  {
+    "id": "pal-d91181fb4170a762",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fcfcfe",
+    "text": "#241632",
+    "accent": "#550985",
+    "series": [
+      "#550985",
+      "#b4712e",
+      "#708dd3",
+      "#504930"
+    ]
+  },
+  {
+    "id": "pal-e08a49bed78d9464",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#461517",
+    "accent": "#670100",
+    "series": [
+      "#670100",
+      "#7e8793",
+      "#586c4d",
+      "#445265"
+    ]
+  },
+  {
+    "id": "pal-cfb2317c2419052c",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#151920",
+    "accent": "#786341",
+    "series": [
+      "#786341",
+      "#10182e",
+      "#2b364f",
+      "#85959d"
+    ]
+  },
+  {
+    "id": "pal-564d82a895ce4531",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffdfb",
+    "text": "#2f2a2e",
+    "accent": "#5e85b0",
+    "series": [
+      "#5e85b0",
+      "#c08282",
+      "#829880",
+      "#8b6b73"
+    ]
+  },
+  {
+    "id": "pal-ace2f28fd67cc980",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdfb",
+    "text": "#2f2d3a",
+    "accent": "#b97371",
+    "series": [
+      "#b97371",
+      "#332c43",
+      "#6f5d92",
+      "#608051"
+    ]
+  },
+  {
+    "id": "pal-fcec39cabddbf199",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#272441",
+    "accent": "#8801a9",
+    "series": [
+      "#8801a9",
+      "#8a949e",
+      "#7b605e",
+      "#312468"
+    ]
+  },
+  {
+    "id": "pal-d3ac912afeb2726e",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fcfdfe",
+    "text": "#371d1f",
+    "accent": "#b22a2b",
+    "series": [
+      "#b22a2b",
+      "#0a76b3",
+      "#6299b6",
+      "#c08282"
+    ]
+  },
+  {
+    "id": "pal-1b22dc2b431ebc9c",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#221d33",
+    "accent": "#4c2a8c",
+    "series": [
+      "#4c2a8c",
+      "#c78443",
+      "#9390ac",
+      "#937257"
+    ]
+  },
+  {
+    "id": "pal-95a03cf5321c4004",
+    "role": "实验",
+    "tone": "冷色",
+    "background": "#fafefd",
+    "text": "#232621",
+    "accent": "#589e93",
+    "series": [
+      "#589e93",
+      "#2d311b",
+      "#3e5643",
+      "#6b7886"
+    ]
+  },
+  {
+    "id": "pal-c07d8558c7afe3a5",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fcfdfe",
+    "text": "#3c232a",
+    "accent": "#c9475d",
+    "series": [
+      "#c9475d",
+      "#5595e0",
+      "#809a61",
+      "#c97c89"
+    ]
+  },
+  {
+    "id": "pal-fe619bf0f3daea2e",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fbfdff",
+    "text": "#312a19",
+    "accent": "#c38600",
+    "series": [
+      "#c38600",
+      "#499ac8",
+      "#009e73",
+      "#936a0e"
+    ]
+  },
+  {
+    "id": "pal-7dd2165d4d49ab60",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#14202e",
+    "accent": "#0b3772",
+    "series": [
+      "#0b3772",
+      "#c67f87",
+      "#709d7e",
+      "#4f86ba"
+    ]
+  },
+  {
+    "id": "pal-28465e2a22146719",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fefdfa",
+    "text": "#352d1c",
+    "accent": "#789d4d",
+    "series": [
+      "#789d4d",
+      "#ca78a3",
+      "#9190aa",
+      "#a6761d"
+    ]
+  },
+  {
+    "id": "pal-68861e552edd5956",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffef9",
+    "text": "#2b2517",
+    "accent": "#9f7ff4",
+    "series": [
+      "#9f7ff4",
+      "#795204",
+      "#bc8a2f",
+      "#00a1b6"
+    ]
+  },
+  {
+    "id": "pal-3e63a304b01e8e1e",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fcfcf6",
+    "text": "#2f2626",
+    "accent": "#fe00ff",
+    "series": [
+      "#fe00ff",
+      "#12a0ae",
+      "#8c564b",
+      "#6a5acd"
+    ]
+  },
+  {
+    "id": "pal-f9ff796edb6dd3ab",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfdfc",
+    "text": "#192b2d",
+    "accent": "#d30bd4",
+    "series": [
+      "#d30bd4",
+      "#2ea19f",
+      "#226f6d",
+      "#b07e81"
+    ]
+  },
+  {
+    "id": "pal-468474bd4d0d8eae",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#23254c",
+    "accent": "#4f4fff",
+    "series": [
+      "#4f4fff",
+      "#fc5151",
+      "#aa8b8b",
+      "#8787f1"
+    ]
+  },
+  {
+    "id": "pal-c70e753367e945cd",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#242b2f",
+    "accent": "#5da167",
+    "series": [
+      "#5da167",
+      "#576c77",
+      "#bd8668",
+      "#7b96a8"
+    ]
+  },
+  {
+    "id": "pal-2976b8a79747622b",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fcfefc",
+    "text": "#3e2b2d",
+    "accent": "#265b30",
+    "series": [
+      "#265b30",
+      "#7b9a7e",
+      "#4c2424",
+      "#596681"
+    ]
+  },
+  {
+    "id": "pal-27be3b9b20596973",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#242a2f",
+    "accent": "#a04d51",
+    "series": [
+      "#a04d51",
+      "#263136",
+      "#145a52",
+      "#687a81"
+    ]
+  },
+  {
+    "id": "pal-c96a4136e0628bd9",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fcfdfd",
+    "text": "#222d39",
+    "accent": "#e15759",
+    "series": [
+      "#e15759",
+      "#4e79a7",
+      "#649c98",
+      "#d57c25"
+    ]
+  },
+  {
+    "id": "pal-0daaebd8da673448",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fefefd",
+    "text": "#1e232f",
+    "accent": "#48a646",
+    "series": [
+      "#48a646",
+      "#374775",
+      "#7c7ce1",
+      "#bb8585"
+    ]
+  },
+  {
+    "id": "pal-da6dadd98e43c21a",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fefdfb",
+    "text": "#222520",
+    "accent": "#648e3d",
+    "series": [
+      "#648e3d",
+      "#2e311b",
+      "#4a5c30",
+      "#a29066"
+    ]
+  },
+  {
+    "id": "pal-9a3acfd5529fdf71",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffefe",
+    "text": "#2c2438",
+    "accent": "#7c4ba0",
+    "series": [
+      "#7c4ba0",
+      "#799e45",
+      "#1e9ecd",
+      "#a28f86"
+    ]
+  },
+  {
+    "id": "pal-7f84a4e3791e7e6f",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfc",
+    "text": "#30233b",
+    "accent": "#d55e00",
+    "series": [
+      "#d55e00",
+      "#9047ae",
+      "#009e73",
+      "#a68e74"
+    ]
+  },
+  {
+    "id": "pal-a3f6a13d5cd3ff7f",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#282547",
+    "accent": "#6750eb",
+    "series": [
+      "#6750eb",
+      "#4ba54a",
+      "#fc5353",
+      "#bc8484"
+    ]
+  },
+  {
+    "id": "pal-90cb8a090a4361ba",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#2d2e45",
+    "accent": "#f85c7a",
+    "series": [
+      "#f85c7a",
+      "#69a243",
+      "#bb77de",
+      "#9e8f93"
+    ]
+  },
+  {
+    "id": "pal-f0f8677f76eda862",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#182949",
+    "accent": "#1e66f4",
+    "series": [
+      "#1e66f4",
+      "#fa6109",
+      "#a68e80",
+      "#2c9ae1"
+    ]
+  },
+  {
+    "id": "pal-d088a043a19f652c",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#15272a",
+    "accent": "#0d5960",
+    "series": [
+      "#0d5960",
+      "#b08980",
+      "#679b9f",
+      "#3b7e84"
+    ]
+  },
+  {
+    "id": "pal-b2689b75ecfcbd7b",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffbfb",
+    "text": "#151d27",
+    "accent": "#ff0808",
+    "series": [
+      "#ff0808",
+      "#102c52",
+      "#039cd4",
+      "#684e32"
+    ]
+  },
+  {
+    "id": "pal-7c915150cad07bf8",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdfc",
+    "text": "#221e30",
+    "accent": "#f16900",
+    "series": [
+      "#f16900",
+      "#4b2e7e",
+      "#077a1d",
+      "#9988b6"
+    ]
+  },
+  {
+    "id": "pal-5c4b71b334dbb7bb",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#1b2335",
+    "accent": "#1b2c60",
+    "series": [
+      "#1b2c60",
+      "#8d939f",
+      "#7a5b89",
+      "#7c3e44"
+    ]
+  },
+  {
+    "id": "pal-39cf0a52774c68ac",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#1b361f",
+    "accent": "#3d8732",
+    "series": [
+      "#3d8732",
+      "#093809",
+      "#5064a3",
+      "#9f9082"
+    ]
+  },
+  {
+    "id": "pal-5d74a5378c3b9051",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fbfefe",
+    "text": "#1c1822",
+    "accent": "#f325f2",
+    "series": [
+      "#f325f2",
+      "#2f1239",
+      "#669b9d",
+      "#f0148e"
+    ]
+  },
+  {
+    "id": "pal-904247492731ef52",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffdfc",
+    "text": "#392030",
+    "accent": "#b8387a",
+    "series": [
+      "#b8387a",
+      "#5c97cb",
+      "#487195",
+      "#e2742a"
+    ]
+  },
+  {
+    "id": "pal-bcf4beecbf1cd02f",
+    "role": "动机",
+    "tone": "暖色",
+    "background": "#fefefd",
+    "text": "#473118",
+    "accent": "#4c2501",
+    "series": [
+      "#4c2501",
+      "#808b58",
+      "#797586",
+      "#4f5241"
+    ]
+  },
+  {
+    "id": "pal-9bc7e477dcb16dc8",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfffd",
+    "text": "#28302c",
+    "accent": "#518a51",
+    "series": [
+      "#518a51",
+      "#273327",
+      "#924b4b",
+      "#839983"
+    ]
+  },
+  {
+    "id": "pal-fba1cd93d99708b4",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fefefd",
+    "text": "#2a1e38",
+    "accent": "#7030a0",
+    "series": [
+      "#7030a0",
+      "#7d9c69",
+      "#548234",
+      "#8594ac"
+    ]
+  },
+  {
+    "id": "pal-b8f033552b1afb95",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#192d3c",
+    "accent": "#a34f05",
+    "series": [
+      "#a34f05",
+      "#08324f",
+      "#2b5471",
+      "#9e815d"
+    ]
+  },
+  {
+    "id": "pal-caa4fcbedf4a6dd5",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fcfdfe",
+    "text": "#122c16",
+    "accent": "#8c71e6",
+    "series": [
+      "#8c71e6",
+      "#027001",
+      "#d96d0e",
+      "#669f65"
+    ]
+  },
+  {
+    "id": "pal-4dc57b245d287025",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fcfdfe",
+    "text": "#1b2c25",
+    "accent": "#e3572f",
+    "series": [
+      "#e3572f",
+      "#297049",
+      "#32a568",
+      "#6496c7"
+    ]
+  },
+  {
+    "id": "pal-10bc2f3731d5a2dd",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fdfeff",
+    "text": "#3b2544",
+    "accent": "#c451d9",
+    "series": [
+      "#c451d9",
+      "#21a497",
+      "#3a9bd2",
+      "#b083b7"
+    ]
+  },
+  {
+    "id": "pal-eda77b165aba19ed",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fefefe",
+    "text": "#2a2b25",
+    "accent": "#b24a4c",
+    "series": [
+      "#b24a4c",
+      "#a09269",
+      "#65719b",
+      "#716c48"
+    ]
+  },
+  {
+    "id": "pal-76a286bf1ccebdb3",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfdff",
+    "text": "#252224",
+    "accent": "#8887ee",
+    "series": [
+      "#8887ee",
+      "#5c4444",
+      "#906b6b",
+      "#918fad"
+    ]
+  },
+  {
+    "id": "pal-d93068a8a4c923af",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#2a2325",
+    "accent": "#d67777",
+    "series": [
+      "#d67777",
+      "#744949",
+      "#648a64",
+      "#9d6464"
+    ]
+  },
+  {
+    "id": "pal-38db3ddc74cdc9cb",
+    "role": "方法",
+    "tone": "暖色",
+    "background": "#fdfefe",
+    "text": "#292d35",
+    "accent": "#915655",
+    "series": [
+      "#915655",
+      "#2c2f3d",
+      "#859695",
+      "#465446"
+    ]
+  },
+  {
+    "id": "pal-0a229cf5c4a75a12",
+    "role": "宣传首图",
+    "tone": "冷色",
+    "background": "#fffdfe",
+    "text": "#3c1f39",
+    "accent": "#145d0e",
+    "series": [
+      "#145d0e",
+      "#a48b9f",
+      "#571148",
+      "#3c6d7b"
+    ]
+  },
+  {
+    "id": "pal-f9d4b950d59269be",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfffd",
+    "text": "#162c46",
+    "accent": "#032e65",
+    "series": [
+      "#032e65",
+      "#7a9b7d",
+      "#ae6a6a",
+      "#516556"
+    ]
+  },
+  {
+    "id": "pal-2cb7e0748ea69a90",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fefef8",
+    "text": "#1f1628",
+    "accent": "#3e0a54",
+    "series": [
+      "#3e0a54",
+      "#9c9532",
+      "#4fa181",
+      "#5471ab"
+    ]
+  },
+  {
+    "id": "pal-f3906e0bbba195a7",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fefefd",
+    "text": "#1b1e17",
+    "accent": "#728f2d",
+    "series": [
+      "#728f2d",
+      "#2b3107",
+      "#ab899f",
+      "#b18d49"
+    ]
+  },
+  {
+    "id": "pal-3db92815f87327b0",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#161c20",
+    "accent": "#b47ecf",
+    "series": [
+      "#b47ecf",
+      "#12272e",
+      "#d07b79",
+      "#8a93a1"
+    ]
+  },
+  {
+    "id": "pal-63f2210614ade4ad",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffdfd",
+    "text": "#222633",
+    "accent": "#035583",
+    "series": [
+      "#035583",
+      "#9b834a",
+      "#9b504d",
+      "#262e4c"
+    ]
+  },
+  {
+    "id": "pal-2d51f1db36463169",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fdfefc",
+    "text": "#282547",
+    "accent": "#6b51e9",
+    "series": [
+      "#6b51e9",
+      "#8a9870",
+      "#6998b7",
+      "#906cc2"
+    ]
+  },
+  {
+    "id": "pal-6c465eecb14a5965",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#241d2c",
+    "accent": "#c16465",
+    "series": [
+      "#c16465",
+      "#562b6b",
+      "#3164a2",
+      "#8b93a0"
+    ]
+  },
+  {
+    "id": "pal-370a7e86e9227fa6",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffcf5",
+    "text": "#1a251b",
+    "accent": "#b98a00",
+    "series": [
+      "#b98a00",
+      "#13526f",
+      "#275218",
+      "#308ab1"
+    ]
+  },
+  {
+    "id": "pal-b4c6822e09d30c44",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfdfe",
+    "text": "#38171f",
+    "accent": "#b30d2d",
+    "series": [
+      "#b30d2d",
+      "#4654bb",
+      "#888fc3",
+      "#b65368"
+    ]
+  },
+  {
+    "id": "pal-6a5e24e7809563e6",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#3f2b34",
+    "accent": "#51537f",
+    "series": [
+      "#51537f",
+      "#918258",
+      "#4c222f",
+      "#7b6a7b"
+    ]
+  },
+  {
+    "id": "pal-32976ec78e973c34",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#301b1b",
+    "accent": "#4c5cc8",
+    "series": [
+      "#4c5cc8",
+      "#8e1f1a",
+      "#bd847f",
+      "#2f7c4d"
+    ]
+  },
+  {
+    "id": "pal-c339c14f1c7b3afe",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffdfc",
+    "text": "#32263b",
+    "accent": "#e0762e",
+    "series": [
+      "#e0762e",
+      "#4499d3",
+      "#9655b1",
+      "#28a48c"
+    ]
+  },
+  {
+    "id": "pal-c910b670007b2287",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfefe",
+    "text": "#1e1427",
+    "accent": "#ef1010",
+    "series": [
+      "#ef1010",
+      "#3a024f",
+      "#876893",
+      "#af8c6e"
+    ]
+  },
+  {
+    "id": "pal-7d8d725772a79284",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#302c2c",
+    "accent": "#5878ae",
+    "series": [
+      "#5878ae",
+      "#392d29",
+      "#774328",
+      "#a67b7b"
+    ]
+  },
+  {
+    "id": "pal-75898b10f4e64cbb",
+    "role": "方法",
+    "tone": "多彩",
+    "background": "#fffffc",
+    "text": "#3c1416",
+    "accent": "#9f015e",
+    "series": [
+      "#9f015e",
+      "#989568",
+      "#586973",
+      "#680000"
+    ]
+  },
+  {
+    "id": "pal-e1adb69a3c5017a2",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffdfd",
+    "text": "#281f37",
+    "accent": "#ac3679",
+    "series": [
+      "#ac3679",
+      "#258a36",
+      "#ec6778",
+      "#68369b"
+    ]
+  },
+  {
+    "id": "pal-d9618df3a9a02412",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#212b44",
+    "accent": "#f90404",
+    "series": [
+      "#f90404",
+      "#486cd9",
+      "#8d8dca",
+      "#9b9189"
+    ]
+  },
+  {
+    "id": "pal-5e22b5d86fa362af",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fefdfc",
+    "text": "#242a2e",
+    "accent": "#446c71",
+    "series": [
+      "#446c71",
+      "#263137",
+      "#718a8d",
+      "#5c4f35"
+    ]
+  },
+  {
+    "id": "pal-26a8468309eb66d6",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fffdfe",
+    "text": "#201d37",
+    "accent": "#ea55d4",
+    "series": [
+      "#ea55d4",
+      "#44299b",
+      "#58415d",
+      "#479bc9"
+    ]
+  },
+  {
+    "id": "pal-a01cdc13ea669b6b",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fefdff",
+    "text": "#342a48",
+    "accent": "#e74baa",
+    "series": [
+      "#e74baa",
+      "#7b9d3e",
+      "#9e8da0",
+      "#a26af0"
+    ]
+  },
+  {
+    "id": "pal-8ce0a91bef0427b6",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#1e2e1e",
+    "accent": "#a8474e",
+    "series": [
+      "#a8474e",
+      "#16370b",
+      "#1a93a2",
+      "#445355"
+    ]
+  },
+  {
+    "id": "pal-deb37c5a6fdd9de9",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fdfdfc",
+    "text": "#1b2019",
+    "accent": "#556d2b",
+    "series": [
+      "#556d2b",
+      "#29370d",
+      "#968873",
+      "#6c4d52"
+    ]
+  },
+  {
+    "id": "pal-cb909d3b7145b6c5",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#232520",
+    "accent": "#908d34",
+    "series": [
+      "#908d34",
+      "#515131",
+      "#4b736c",
+      "#7c97a8"
+    ]
+  },
+  {
+    "id": "pal-fd46fa997b3a1b46",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffef6",
+    "text": "#201528",
+    "accent": "#fd1807",
+    "series": [
+      "#fd1807",
+      "#450555",
+      "#619bab",
+      "#a19415"
+    ]
+  },
+  {
+    "id": "pal-53bbbc14868f7276",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffefe",
+    "text": "#132333",
+    "accent": "#6e90e6",
+    "series": [
+      "#6e90e6",
+      "#9a7802",
+      "#06488b",
+      "#9a4656"
+    ]
+  },
+  {
+    "id": "pal-8f7e0834a7bf92cf",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fafdfa",
+    "text": "#3f1d1f",
+    "accent": "#d72b2c",
+    "series": [
+      "#d72b2c",
+      "#48a448",
+      "#277bb5",
+      "#956bbc"
+    ]
+  },
+  {
+    "id": "pal-f0c267b7b0b07b62",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffdfd",
+    "text": "#292527",
+    "accent": "#48a371",
+    "series": [
+      "#48a371",
+      "#6e5251",
+      "#8f716f",
+      "#8593ab"
+    ]
+  },
+  {
+    "id": "pal-975db638a3a1df28",
+    "role": "宣传首图",
+    "tone": "多彩",
+    "background": "#fffdf7",
+    "text": "#232b41",
+    "accent": "#678ef4",
+    "series": [
+      "#678ef4",
+      "#b38d1f",
+      "#689874",
+      "#4f6ecf"
+    ]
+  },
+  {
+    "id": "pal-3b040ce9a34f8149",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fdfdfe",
+    "text": "#2f263b",
+    "accent": "#fe0707",
+    "series": [
+      "#fe0707",
+      "#0673c1",
+      "#04a84e",
+      "#a686be"
+    ]
+  },
+  {
+    "id": "pal-93da8359bfdc0191",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fdfefe",
+    "text": "#1b303e",
+    "accent": "#b98b2a",
+    "series": [
+      "#b98b2a",
+      "#2d87be",
+      "#b383af",
+      "#54a08b"
+    ]
+  },
+  {
+    "id": "pal-261c35b0f004f51e",
+    "role": "方法",
+    "tone": "冷色",
+    "background": "#fdfefe",
+    "text": "#141e2e",
+    "accent": "#092c6a",
+    "series": [
+      "#092c6a",
+      "#8d93a1",
+      "#5d7092",
+      "#304f8e"
+    ]
+  },
+  {
+    "id": "pal-45a5a66ade928bd0",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fdfefd",
+    "text": "#302626",
+    "accent": "#d62b2c",
+    "series": [
+      "#d62b2c",
+      "#30a130",
+      "#ae898d",
+      "#8d574e"
+    ]
+  },
+  {
+    "id": "pal-d74c14a1c3580646",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fffffe",
+    "text": "#171e29",
+    "accent": "#d65151",
+    "series": [
+      "#d65151",
+      "#162f59",
+      "#18a780",
+      "#b88786"
+    ]
+  },
+  {
+    "id": "pal-e7315158ede417c8",
+    "role": "实验",
+    "tone": "多彩",
+    "background": "#fdfdfe",
+    "text": "#322d41",
+    "accent": "#e765a0",
+    "series": [
+      "#e765a0",
+      "#5e95d6",
+      "#9876ce",
+      "#c1836b"
+    ]
+  },
+  {
+    "id": "pal-4f2b815799cdd23b",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fdfeff",
+    "text": "#2c1416",
+    "accent": "#5050ff",
+    "series": [
+      "#5050ff",
+      "#7e0000",
+      "#ee6868",
+      "#8a93a1"
+    ]
+  },
+  {
+    "id": "pal-37cdfa723def8f06",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fefeff",
+    "text": "#302c2c",
+    "accent": "#1e90ff",
+    "series": [
+      "#1e90ff",
+      "#27a85d",
+      "#907069",
+      "#7196ba"
+    ]
+  },
+  {
+    "id": "pal-97273ef3a46400f1",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefdfd",
+    "text": "#221f20",
+    "accent": "#6699b5",
+    "series": [
+      "#6699b5",
+      "#4d362f",
+      "#6e5848",
+      "#ab8c73"
+    ]
+  },
+  {
+    "id": "pal-b946967d25b248c7",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffefd",
+    "text": "#2e2e44",
+    "accent": "#724704",
+    "series": [
+      "#724704",
+      "#85849d",
+      "#2f2b50",
+      "#8b7450"
+    ]
+  },
+  {
+    "id": "pal-154a0e7010c7b1d6",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fefefd",
+    "text": "#312a1f",
+    "accent": "#dc782a",
+    "series": [
+      "#dc782a",
+      "#5872b5",
+      "#8c9686",
+      "#956b2b"
+    ]
+  },
+  {
+    "id": "pal-397c74b3034f2489",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fffefc",
+    "text": "#2c2b28",
+    "accent": "#35699d",
+    "series": [
+      "#35699d",
+      "#362f23",
+      "#9f6d34",
+      "#6c4922"
+    ]
+  },
+  {
+    "id": "pal-002ba4111911ca99",
+    "role": "动机",
+    "tone": "冷暖对照",
+    "background": "#fefdfc",
+    "text": "#13153c",
+    "accent": "#0303b3",
+    "series": [
+      "#0303b3",
+      "#cc6703",
+      "#9090a8",
+      "#5050ca"
+    ]
+  },
+  {
+    "id": "pal-3769243a79390318",
+    "role": "实验",
+    "tone": "冷暖对照",
+    "background": "#fffcfc",
+    "text": "#131a16",
+    "accent": "#e26768",
+    "series": [
+      "#e26768",
+      "#031b00",
+      "#5da15d",
+      "#ac8c6d"
+    ]
+  },
+  {
+    "id": "pal-06853a66e51c4d8a",
+    "role": "方法",
+    "tone": "冷暖对照",
+    "background": "#fffdf7",
+    "text": "#24242f",
+    "accent": "#b18e21",
+    "series": [
+      "#b18e21",
+      "#075678",
+      "#6a8a98",
+      "#96561e"
+    ]
+  },
+  {
+    "id": "pal-b9f80f041488efc0",
+    "role": "宣传首图",
+    "tone": "冷暖对照",
+    "background": "#fefffd",
+    "text": "#131925",
+    "accent": "#031746",
+    "series": [
+      "#031746",
+      "#a38f83",
+      "#6a748d",
+      "#4b566f"
+    ]
+  },
+  {
+    "id": "pal-15acc1ebf8adaf26",
+    "role": "动机",
+    "tone": "多彩",
+    "background": "#fffdfc",
+    "text": "#122536",
+    "accent": "#f56605",
+    "series": [
+      "#f56605",
+      "#024f99",
+      "#4ea44e",
+      "#a586c1"
+    ]
+  }
+]

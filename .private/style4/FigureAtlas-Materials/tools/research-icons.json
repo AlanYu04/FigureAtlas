@@ -1,0 +1,66 @@
+{
+  "agent-team": [
+    "多智能体协作,agent,team,智能体,协同",
+    "<rect x=\"5\" y=\"14\" width=\"22\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"15\" y=\"9\" width=\"2\" height=\"6\" rx=\"1\" fill=\"#193752\"/><rect x=\"5\" y=\"15\" width=\"2\" height=\"6\" rx=\"1\" fill=\"#193752\"/><rect x=\"25\" y=\"15\" width=\"2\" height=\"6\" rx=\"1\" fill=\"#193752\"/><rect x=\"15\" y=\"1\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#193752\"/><rect x=\"11\" y=\"4\" width=\"10\" height=\"8\" rx=\"3\" fill=\"#193752\"/><circle cx=\"14\" cy=\"8\" r=\"1.2\" fill=\"#FFFFFF\"/><circle cx=\"18\" cy=\"8\" r=\"1.2\" fill=\"#FFFFFF\"/><rect x=\"5\" y=\"19\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#193752\"/><rect x=\"1\" y=\"22\" width=\"10\" height=\"8\" rx=\"3\" fill=\"#147D78\"/><circle cx=\"4\" cy=\"26\" r=\"1.2\" fill=\"#FFFFFF\"/><circle cx=\"8\" cy=\"26\" r=\"1.2\" fill=\"#FFFFFF\"/><rect x=\"25\" y=\"19\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#193752\"/><rect x=\"21\" y=\"22\" width=\"10\" height=\"8\" rx=\"3\" fill=\"#DF6846\"/><circle cx=\"24\" cy=\"26\" r=\"1.2\" fill=\"#FFFFFF\"/><circle cx=\"28\" cy=\"26\" r=\"1.2\" fill=\"#FFFFFF\"/>"
+  ],
+  "tool-call": [
+    "工具调用,agent,tool use,智能体,函数",
+    "<rect x=\"5\" y=\"9\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#193752\"/><rect x=\"1\" y=\"12\" width=\"10\" height=\"8\" rx=\"3\" fill=\"#193752\"/><circle cx=\"4\" cy=\"16\" r=\"1.2\" fill=\"#FFFFFF\"/><circle cx=\"8\" cy=\"16\" r=\"1.2\" fill=\"#FFFFFF\"/><path d=\"M12 14H16V11L21 15L16 19V16H12Z\" fill=\"#DF6846\"/><path d=\"M21 8Q17 3 24 1V6H27V1Q34 4 29 10L27 12V28Q25 33 23 28V12Z\" fill=\"#147D78\"/><circle cx=\"25\" cy=\"27\" r=\"1\" fill=\"#FFFFFF\"/>"
+  ],
+  "agent-memory": [
+    "智能体记忆,agent,memory,长期记忆",
+    "<rect x=\"3\" y=\"6\" width=\"20\" height=\"7\" rx=\"3\" fill=\"#589DD2\"/><circle cx=\"7\" cy=\"9.5\" r=\"1.5\" fill=\"#FFFFFF\"/><rect x=\"3\" y=\"14\" width=\"20\" height=\"7\" rx=\"3\" fill=\"#147D78\"/><circle cx=\"7\" cy=\"17.5\" r=\"1.5\" fill=\"#FFFFFF\"/><rect x=\"3\" y=\"22\" width=\"20\" height=\"7\" rx=\"3\" fill=\"#193752\"/><circle cx=\"7\" cy=\"25.5\" r=\"1.5\" fill=\"#FFFFFF\"/><rect x=\"24\" y=\"1\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#193752\"/><rect x=\"20\" y=\"4\" width=\"10\" height=\"8\" rx=\"3\" fill=\"#DF6846\"/><circle cx=\"23\" cy=\"8\" r=\"1.2\" fill=\"#FFFFFF\"/><circle cx=\"27\" cy=\"8\" r=\"1.2\" fill=\"#FFFFFF\"/>"
+  ],
+  "critic": [
+    "评审智能体,agent,审核,review",
+    "<rect x=\"2\" y=\"9\" width=\"15\" height=\"19\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"4\" y=\"12\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"4\" y=\"16\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"4\" y=\"20\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"22\" y=\"2\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#193752\"/><rect x=\"18\" y=\"5\" width=\"10\" height=\"8\" rx=\"3\" fill=\"#193752\"/><circle cx=\"21\" cy=\"9\" r=\"1.2\" fill=\"#FFFFFF\"/><circle cx=\"25\" cy=\"9\" r=\"1.2\" fill=\"#FFFFFF\"/><circle cx=\"20\" cy=\"22\" r=\"6\" fill=\"#147D78\"/><path d=\"M16 22l1.5 -1.5 2.2 2.2 4 -4 1.5 1.5 -5.5 5.5Z\" fill=\"#FFFFFF\"/>"
+  ],
+  "reward": [
+    "奖励模型,rl,rlhf,强化学习",
+    "<path d=\"M4 2H12L18 14H10Z\" fill=\"#147D78\"/><path d=\"M20 2H28L22 14H14Z\" fill=\"#193752\"/><circle cx=\"16\" cy=\"20\" r=\"11\" fill=\"#DF6846\"/><circle cx=\"16\" cy=\"20\" r=\"9\" fill=\"#F3A73D\"/><path d=\"M16 12L18 17L24 18L19 22L20 27L16 24L11 27L12 22L8 18L14 17Z\" fill=\"#FFFFFF\"/>"
+  ],
+  "preference-pair": [
+    "偏好对比,偏好学习,rlhf,dpo,选择",
+    "<rect x=\"1\" y=\"4\" width=\"13\" height=\"22\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"17\" y=\"4\" width=\"14\" height=\"22\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"3\" y=\"8\" width=\"9\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"3\" y=\"12\" width=\"9\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"19\" y=\"8\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"19\" y=\"12\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#193752\"/><circle cx=\"8\" cy=\"23\" r=\"6\" fill=\"#147D78\"/><path d=\"M4 23l1.5 -1.5 2.2 2.2 4 -4 1.5 1.5 -5.5 5.5Z\" fill=\"#FFFFFF\"/><circle cx=\"24\" cy=\"23\" r=\"6\" fill=\"#DF6846\"/><rect x=\"20\" y=\"22\" width=\"8\" height=\"2\" rx=\"1\" fill=\"#FFFFFF\"/>"
+  ],
+  "retrieval": [
+    "检索增强生成,rag,搜索,文档",
+    "<rect x=\"2\" y=\"2\" width=\"15\" height=\"19\" rx=\"1\" fill=\"#193752\"/><rect x=\"5\" y=\"5\" width=\"15\" height=\"19\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"8\" y=\"8\" width=\"15\" height=\"19\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"10\" y=\"11\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"10\" y=\"15\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"10\" y=\"19\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#193752\"/><path d=\"M20 23L23 20L31 28L28 31Z\" fill=\"#193752\"/><circle cx=\"19\" cy=\"19\" r=\"8\" fill=\"#147D78\"/><circle cx=\"19\" cy=\"19\" r=\"5\" fill=\"#FFFFFF\"/><circle cx=\"17\" cy=\"18\" r=\"2\" fill=\"#589DD2\"/>"
+  ],
+  "attention": [
+    "注意力矩阵,attention,热力图,heatmap,transformer",
+    "<rect x=\"2\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#193752\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"16\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"23\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"2\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#147D78\"/><rect x=\"16\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"23\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#F3A73D\"/><rect x=\"9\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#193752\"/><rect x=\"23\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"2\" y=\"23\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#147D78\"/><rect x=\"9\" y=\"23\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"16\" y=\"23\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#DF6846\"/><rect x=\"23\" y=\"23\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#147D78\"/>"
+  ],
+  "lora": [
+    "低秩适配,lora,微调,矩阵分解",
+    "<rect x=\"2\" y=\"3\" width=\"12\" height=\"26\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"22\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"7\" y=\"5\" width=\"2\" height=\"22\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"10\" y=\"5\" width=\"2\" height=\"22\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"15\" y=\"14\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"17.5\" y=\"11.5\" width=\"2\" height=\"7\" rx=\"1\" fill=\"#193752\"/><rect x=\"23\" y=\"10\" width=\"3\" height=\"19\" rx=\"1\" fill=\"#147D78\"/><rect x=\"23\" y=\"5\" width=\"8\" height=\"3\" rx=\"1\" fill=\"#DF6846\"/>"
+  ],
+  "embedding": [
+    "词嵌入,embedding,向量,token",
+    "<rect x=\"1\" y=\"4\" width=\"10\" height=\"6\" rx=\"3\" fill=\"#589DD2\"/><rect x=\"15\" y=\"4\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"19\" y=\"4\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#193752\"/><rect x=\"23\" y=\"4\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#F3A73D\"/><rect x=\"27\" y=\"4\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#147D78\"/><rect x=\"1\" y=\"13\" width=\"10\" height=\"6\" rx=\"3\" fill=\"#147D78\"/><rect x=\"15\" y=\"13\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#F3A73D\"/><rect x=\"19\" y=\"13\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#147D78\"/><rect x=\"23\" y=\"13\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"27\" y=\"13\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"1\" y=\"22\" width=\"10\" height=\"6\" rx=\"3\" fill=\"#F3A73D\"/><rect x=\"15\" y=\"22\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"19\" y=\"22\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#D6EEEB\"/><rect x=\"23\" y=\"22\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#193752\"/><rect x=\"27\" y=\"22\" width=\"3\" height=\"6\" rx=\"1\" fill=\"#F3A73D\"/>"
+  ],
+  "diffusion": [
+    "扩散去噪,diffusion,生成",
+    "<circle cx=\"2\" cy=\"10\" r=\"0.9\" fill=\"#147D78\"/><circle cx=\"4.3\" cy=\"17\" r=\"0.9\" fill=\"#589DD2\"/><circle cx=\"6.6\" cy=\"11\" r=\"0.9\" fill=\"#193752\"/><circle cx=\"8.899999999999999\" cy=\"18\" r=\"0.9\" fill=\"#DF6846\"/><circle cx=\"2\" cy=\"12\" r=\"0.9\" fill=\"#147D78\"/><circle cx=\"4.3\" cy=\"19\" r=\"0.9\" fill=\"#589DD2\"/><circle cx=\"6.6\" cy=\"13\" r=\"0.9\" fill=\"#193752\"/><circle cx=\"8.899999999999999\" cy=\"20\" r=\"0.9\" fill=\"#DF6846\"/><circle cx=\"2\" cy=\"14\" r=\"0.9\" fill=\"#147D78\"/><circle cx=\"4.3\" cy=\"21\" r=\"0.9\" fill=\"#589DD2\"/><circle cx=\"6.6\" cy=\"15\" r=\"0.9\" fill=\"#193752\"/><circle cx=\"8.899999999999999\" cy=\"22\" r=\"0.9\" fill=\"#DF6846\"/><circle cx=\"2\" cy=\"16\" r=\"0.9\" fill=\"#147D78\"/><circle cx=\"4.3\" cy=\"10\" r=\"0.9\" fill=\"#589DD2\"/><circle cx=\"6.6\" cy=\"17\" r=\"0.9\" fill=\"#193752\"/><circle cx=\"8.899999999999999\" cy=\"11\" r=\"0.9\" fill=\"#DF6846\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"#589DD2\"/><circle cx=\"14.7\" cy=\"17\" r=\"1.3\" fill=\"#147D78\"/><circle cx=\"17.4\" cy=\"13\" r=\"1.3\" fill=\"#147D78\"/><circle cx=\"12\" cy=\"18\" r=\"1.3\" fill=\"#F3A73D\"/><circle cx=\"14.7\" cy=\"14\" r=\"1.3\" fill=\"#589DD2\"/><circle cx=\"17.4\" cy=\"19\" r=\"1.3\" fill=\"#147D78\"/><circle cx=\"12\" cy=\"15\" r=\"1.3\" fill=\"#147D78\"/><circle cx=\"26\" cy=\"16\" r=\"5\" fill=\"#147D78\"/><path d=\"M2 25H24V22L30 26L24 30V27H2Z\" fill=\"#193752\"/>"
+  ],
+  "gripper": [
+    "机器人夹爪,机械臂,具身智能,robot,grasp",
+    "<rect x=\"11\" y=\"1\" width=\"10\" height=\"7\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"5\" y=\"7\" width=\"22\" height=\"5\" rx=\"1\" fill=\"#193752\"/><path d=\"M5 12H10L6 18L10 23L7 26L1 18Z\" fill=\"#147D78\"/><path d=\"M27 12H22L26 18L22 23L25 26L31 18Z\" fill=\"#147D78\"/><rect x=\"11\" y=\"20\" width=\"10\" height=\"10\" rx=\"1\" fill=\"#F3A73D\"/>"
+  ],
+  "violin": [
+    "小提琴图,实验,分布,violin plot",
+    "<path d=\"M9 1c-12 14 2 11 -5 18q-4 7 5 12q9 -5 5 -12c-7 -7 7 -4 -5 -18Z\" fill=\"#589DD2\"/><rect x=\"8\" y=\"8\" width=\"2\" height=\"16\" rx=\"1\" fill=\"#193752\"/><circle cx=\"9\" cy=\"12\" r=\"2\" fill=\"#FFFFFF\"/><path d=\"M23 1c-12 14 2 11 -5 18q-4 7 5 12q9 -5 5 -12c-7 -7 7 -4 -5 -18Z\" fill=\"#147D78\"/><rect x=\"22\" y=\"8\" width=\"2\" height=\"16\" rx=\"1\" fill=\"#193752\"/><circle cx=\"23\" cy=\"20\" r=\"2\" fill=\"#FFFFFF\"/>"
+  ],
+  "confidence-band": [
+    "置信区间,实验,误差带,uncertainty",
+    "<path d=\"M3 17L10 9L18 13L30 2V13L18 24L10 20L3 28Z\" fill=\"#D6EEEB\"/><path d=\"M3 21L10 13L18 17L29 6L31 8L18 21L10 17L3 25Z\" fill=\"#147D78\"/><path d=\"M1 2H4V28H31V31H1Z\" fill=\"#193752\"/><circle cx=\"18\" cy=\"19\" r=\"2.5\" fill=\"#DF6846\"/>"
+  ],
+  "error-bars": [
+    "误差棒,实验,柱状图,bar chart",
+    "<rect x=\"2\" y=\"14\" width=\"8\" height=\"15\" rx=\"1\" fill=\"#589DD2\"/><rect x=\"5\" y=\"8\" width=\"2\" height=\"12\" rx=\"1\" fill=\"#193752\"/><rect x=\"3\" y=\"8\" width=\"6\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"3\" y=\"19\" width=\"6\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"12\" y=\"8\" width=\"8\" height=\"21\" rx=\"1\" fill=\"#147D78\"/><rect x=\"15\" y=\"2\" width=\"2\" height=\"12\" rx=\"1\" fill=\"#193752\"/><rect x=\"13\" y=\"2\" width=\"6\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"13\" y=\"13\" width=\"6\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"22\" y=\"19\" width=\"8\" height=\"10\" rx=\"1\" fill=\"#F3A73D\"/><rect x=\"25\" y=\"13\" width=\"2\" height=\"12\" rx=\"1\" fill=\"#193752\"/><rect x=\"23\" y=\"13\" width=\"6\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"23\" y=\"24\" width=\"6\" height=\"2\" rx=\"1\" fill=\"#193752\"/><rect x=\"1\" y=\"29\" width=\"30\" height=\"2\" rx=\"1\" fill=\"#193752\"/>"
+  ],
+  "pareto": [
+    "帕累托前沿,实验,散点图,pareto",
+    "<path d=\"M1 1H4V28H31V31H1Z\" fill=\"#193752\"/><path d=\"M6 5Q21 5 27 23L25 24Q19 8 6 8Z\" fill=\"#147D78\"/><circle cx=\"7\" cy=\"6\" r=\"2.3\" fill=\"#DF6846\"/><circle cx=\"17\" cy=\"10\" r=\"2.3\" fill=\"#DF6846\"/><circle cx=\"23\" cy=\"16\" r=\"2.3\" fill=\"#DF6846\"/><circle cx=\"26\" cy=\"23\" r=\"2.3\" fill=\"#DF6846\"/><circle cx=\"9\" cy=\"14\" r=\"2.3\" fill=\"#589DD2\"/><circle cx=\"16\" cy=\"18\" r=\"2.3\" fill=\"#589DD2\"/><circle cx=\"20\" cy=\"24\" r=\"2.3\" fill=\"#589DD2\"/><circle cx=\"8\" cy=\"23\" r=\"2.3\" fill=\"#589DD2\"/>"
+  ]
+}

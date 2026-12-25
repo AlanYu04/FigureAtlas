@@ -8,7 +8,19 @@ __pycache__/
 .env
 .env.*
 !.env.example
-.private/
+.private/*
+# Reference library and material catalogue are versioned with the code
+!.private/atlas/
+.private/atlas/*
+!.private/atlas/releases/
+.private/atlas/releases/*
+!.private/atlas/releases/v3.2/
+.private/atlas/releases/v3.2/studio/
+!.private/style4/
+.private/style4/*
+!.private/style4/FigureAtlas-Materials/
+!.private/style4/palettes.json
+!.private/style4/palette-map.json
 private/
 data/
 library/
