@@ -7,7 +7,7 @@
 <p><strong>Draw editable scientific figures inside your AI chat: swipe pure images for 2 minutes to lock your taste, then export layered SVG, PowerPoint, and Figma files.</strong></p>
 
 <p>
-  <a href="https://alanyu04.github.io/FigureAtlas/showcase.html"><img src="https://img.shields.io/badge/Website-Live_Interactive_Demo-1E5BB8?style=for-the-badge" alt="Website"/></a>
+  <a href="https://alanyu04.github.io/FigureAtlas/"><img src="https://img.shields.io/badge/Website-Official_Site_%26_Film-1E5BB8?style=for-the-badge" alt="Website"/></a>
   <a href="docs/WALKTHROUGH.md"><img src="https://img.shields.io/badge/Walkthrough-4--Round_Log-33465B?style=for-the-badge" alt="Walkthrough"/></a>
   <a href="README.md"><img src="https://img.shields.io/badge/语言-简体中文-156A5D?style=for-the-badge" alt="简体中文"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-485B70?style=for-the-badge" alt="MIT"/></a>
@@ -55,7 +55,7 @@ The full conversation and intermediate drafts from first attempt to final delive
 ![FigureAtlas 4-Round Evolution](media/showcase/evolution-banner.png)
 
 <p align="center">
-  <a href="https://alanyu04.github.io/FigureAtlas/showcase.html"><strong>Open Live Split-Slider Compare</strong></a> &nbsp;·&nbsp;
+  <a href="https://alanyu04.github.io/FigureAtlas/"><strong>Open Official Website (Promo Film &amp; Interactive Compare)</strong></a> &nbsp;·&nbsp;
   <a href="docs/WALKTHROUGH.md">English Walkthrough</a> &nbsp;·&nbsp;
   <a href="docs/WALKTHROUGH_ZH.md">中文改图实录</a>
 </p>
