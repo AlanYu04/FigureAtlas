@@ -16,7 +16,7 @@ module.exports=function page(){
 <header>
   <div class="brand" aria-label="FigureAtlas">
     <svg viewBox="0 0 34 36" width="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 22l15 9 15-9M2 16l15 9 15-9M2 10l15 9 15-9L17 2Z"/><circle fill="#c25e37" stroke="none" cx="17" cy="10" r="4"/></svg>
-    <span>FigureAtlas</span>
+    <span>FigureAtlas</span><small id="recording" hidden>本地记录中</small>
   </div>
   <div class="controls">
     <button id="undo" aria-keyshortcuts="Z" title="撤销上一次选择 (Z)" hidden>↶ 撤销</button>

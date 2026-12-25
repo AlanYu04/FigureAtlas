@@ -27,6 +27,17 @@
     $('reload').hidden=!error;
   }
 
+  // A recommendation alone says nothing about whether a preview loaded.
+  // Display notifications have no effect on selection state or keyboard input.
+  function display(){
+    if(!current?.recording||!ready||document.hidden||!voting()||current.reported)return;
+    const visible=current;
+    visible.reported=true;
+    fetch('/pick',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'display',revision:visible.revision,recording:true}),signal:AbortSignal.timeout(5000)})
+      .then(r=>{if(!r.ok)visible.reported=false;}).catch(()=>{visible.reported=false;});
+  }
+
   function unavailable(){
     if(current.phase!=='references'){message('图稿加载失败，请刷新后重试。',true);return;}
     current.unavailable=true;
@@ -38,6 +49,7 @@
   function show(next){
     reset();
     current=next;
+    $('recording').hidden=!next.recording;
     ready=false;
     const {phase,axis,index,total,title,reason,image,colors,canMore,canUndo,kept}=next;
     const names={style:'画风',colors:'配色',layout:'构图',palette:'色板',icons:'图标',font:'字体'};
@@ -67,7 +79,8 @@
     $('title').textContent=title||'';
     $('title').title=title||'';
     $('reason').textContent=reason||'';
-    $('caption').hidden=!title&&!reason;
+    // Reference images are judged on the picture alone: no paper title or caption text.
+    $('caption').hidden=ref||(!title&&!reason);
 
     const swatches=palette&&Array.isArray(colors)?colors.filter(c=>/^#[0-9a-f]{6}$/i.test(c)):[];
     $('palette').replaceChildren(...swatches.map(color=>{
@@ -118,7 +131,7 @@
       art.src=image;
       art.decode().then(()=>{
         if(current!==next)return;
-        ready=true;sync();
+        ready=true;sync();display();
       }).catch(()=>{
         if(current!==next)return;
         unavailable();
@@ -137,7 +150,9 @@
       const next=await response.json();
       if(previous!==current||writing||blocked||viewer.open)return;
       if(!next.unchanged)show(next);
-      else if($('status').dataset.retry)message('连接已恢复。');
+      else if(!!next.recording!==!!current?.recording){
+        current=null;ready=false;sync();
+      }else if($('status').dataset.retry)message('连接已恢复。');
     }catch{
       if(previous===current&&!writing&&!blocked){
         message('暂时连不上本机，正在重试。',true);
@@ -158,7 +173,7 @@
     writing=true;reset();sync();
     try{
       const response=await fetch('/pick',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({revision,action}),signal:AbortSignal.timeout(20000)});
+        body:JSON.stringify({revision,action,recording:current.recording}),signal:AbortSignal.timeout(20000)});
       if(response.status===400){
         const {error}=await response.json();
         message(error||'未保存本次操作，请刷新核对。',true);
@@ -180,7 +195,7 @@
   sections.onchange=()=>{sections.blur();submit('sections');};
   $('reload').onclick=()=>location.reload();
   $('zoom').onclick=()=>{
-    $('zoom-title').textContent=art.alt;
+    $('zoom-title').textContent=current?.phase==='references'?'':art.alt;
     $('detail').src=art.src;
     $('detail').alt=art.alt;
     viewer.showModal();
@@ -200,6 +215,6 @@
     if(typeof action!=='string')return;
     e.preventDefault();if(!e.repeat)submit(action);
   });
-  document.addEventListener('visibilitychange',refresh);
+  document.addEventListener('visibilitychange',()=>{display();refresh();});
   refresh();setInterval(refresh,2000);
 })();

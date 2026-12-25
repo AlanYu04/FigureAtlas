@@ -9,7 +9,7 @@ const {isAsset,checkId}=require('../src/materials');
 const {guided,axes}=require('../src/guided');
 const usage='node tools/agent.js start <私有目录> [端口 [目录.csv 预览目录 [人工记录.csv]]]\n'+
   'node tools/agent.js migrate <旧会话目录> <新空目录> <旧目录.csv|json> <新目录.csv|json> <预览目录>\n'+
-  'node tools/agent.js learn|suggest|ask|tune|refine|finish|remember|status|wait http://127.0.0.1:端口/\nnode tools/agent.js tags';
+  'node tools/agent.js learn|suggest|ask|tune|refine|finish|remember|note|confirm|withdraw|status|wait http://127.0.0.1:端口/\nnode tools/agent.js tags';
 const check=(value,message=usage)=>{if(!value)throw Error(message);};
 const decode=bytes=>{
   const value=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(bytes));
@@ -117,7 +117,12 @@ function start(args){
   const app=guided(session(library,manual,palettes),library,manual,palettes);
   const libraryId=libraryKey(library.rows),store=sessionStore(target,libraryId);
   const dir=fs.realpathSync(target);
-  let state=store.read()||{...empty(),libraryId},card,busy=false;
+  let state=store.read()||{...empty(),libraryId},card,current,busy=false;
+  const traceDir=process.env.FIGUREATLAS_TRACE_DIR;
+  const trace=traceDir?require('../src/trajectory').sessionTrace(traceDir,dir,state):null;
+  const view=(s,draft)=>({...app.view(s,draft),...(trace?.active?{recording:true}:{})});
+  const status=()=>({...app.status(state),...(trace?{recording:trace.active,
+    confirmed:!!state.job?.output&&trace.confirmed(state.job.output)}:{})});
   const render=async s=>{
     const j=s.job;
     if(!j?.tasks)return;
@@ -125,14 +130,41 @@ function start(args){
   };
   function save(input,picking){
     if(busy||input.revision!==state.revision)return null;
+    if(picking&&!!input.recording!==!!trace?.active)return null;
     busy=true;
     return commit(input,picking).finally(()=>{busy=false;});
   }
   async function commit(input,picking){
+    const note=options=>trace?.record(input,state,current,options);
+    const fail=error=>{note({error});return {error};};
+    if(picking&&input.action==='display'){
+      if(!trace?.active||!['references','drafts'].includes(state.job?.phase)||!card.image)return {error:'当前没有可见候选'};
+      if(!trace.noted('display',state.revision))note();
+      return {revision:state.revision};
+    }
+    if(!picking&&input.command==='note'){
+      if(!trace?.active)return {error:'本次会话未开启轨迹记录'};
+      const {text,revision}=input.data;
+      if(revision!==state.revision||!['drafts','chosen','references'].includes(state.job?.phase)||
+        typeof text!=='string'||!text.trim()||text.length>300||/[\r\n]/.test(text))return fail('请绑定当前版本，只提交一条简短改图意见');
+      note();
+      return status();
+    }
+    if(!picking&&['confirm','withdraw'].includes(input.command)){
+      if(!trace?.active)return {error:'本次会话未开启轨迹记录'};
+      if(state.job?.phase!=='chosen'||!state.job.output||input.data.output!==state.job.output)
+        return fail('只能确认或撤回当前选定的导出版本');
+      if(trace.confirmed(state.job.output)!==(input.command==='confirm'))note();
+      return status();
+    }
     if(!picking&&input.command==='suggest'){
-      try{return app.suggest(state,input.data);}catch(err){return {error:err.message};}
+      let result;
+      try{result=app.suggest(state,input.data);}catch(err){return fail(err.message);}
+      note({result});
+      return result;
     }
     const next=structuredClone(state);
+    delete next.trace;
     try{
       if(picking)app.act(next,input.action);
       else if(input.command==='finish'){
@@ -143,41 +175,47 @@ function start(args){
       else if(input.command==='learn')app.learn(next,input.data);
       else if(input.command==='tune')app.tune(next,input.data);
       else await app.ask(next,input.data,input.command==='refine');
-    }catch(err){return {error:err.message};}
-    const draft=await render(next);
-    const preview=app.view(next,draft);
+    }catch(err){return fail(err.message);}
+    let draft,preview;
+    try{draft=await render(next);preview=view(next,draft);}
+    catch{ return fail('生成预览失败'); }
     if(next.job?.guide&&!valid(JSON.parse(JSON.stringify(next))))return {error:'素材元数据无法安全保存，已保留上次进度'};
     if(next.job.phase==='chosen'&&input.command!=='remember'){
       if((store.read()?.revision??0)!==state.revision)return null;
-      next.job.output=deliver(dir,next.job.tasks[next.job.index],draft);
+      try{next.job.output=deliver(dir,next.job.tasks[next.job.index],draft);}
+      catch{return fail('导出未完成，请检查本机目录');}
     }
-    const ok=store.save(next);
+    note({next,draft});
+    let ok;
+    try{ok=store.save(next);}finally{trace?.finish(!!ok);}
     if(!ok)return null;
     next.revision=preview.revision=ok.revision;
-    state=next;card=preview;
-    return picking?card:app.status(state);
+    if(trace?.active)preview.recording=true;
+    state=next;card=preview;current=draft;
+    return picking?card:status();
   }
   const pick={
     decode(bytes){
       const v=decode(bytes);
-      check(only(v,['revision','action'])&&(axes.some(a=>v.action==='focus-'+a)||['skip','keep','finish','more','undo','unavailable'].includes(v.action)));
+      check(only(v,['revision','action','recording'])&&(v.recording===undefined||typeof v.recording==='boolean')&&(axes.some(a=>v.action==='focus-'+a)||['skip','keep','finish','more','undo','unavailable','display'].includes(v.action)));
       return v;
     },
-    read(url){return url==='/pick?revision='+state.revision?{unchanged:true}:card;},
+    read(url){return url==='/pick?revision='+state.revision?{unchanged:true,...(trace?.active?{recording:true}:{})}:card;},
     save:v=>save(v,true)
   };
   const agent={
     decode(bytes){
       const v=decode(bytes);
-      check(only(v,['revision','command','data'])&&(['finish','remember'].includes(v.command)||['ask','refine','tune','learn','suggest'].includes(v.command))&&v.data&&Object.getPrototypeOf(v.data)===Object.prototype&&
-        only(v.data,v.command==='finish'?[]:v.command==='remember'?['output','axes']:v.command==='suggest'?['role','keywords','labels']:v.command==='learn'?['role','count','keywords','prefer','avoid','axes','resume','brief','operations','iconUses']:
+      check(only(v,['revision','command','data'])&&(['finish','remember'].includes(v.command)||['ask','refine','tune','learn','suggest','note','confirm','withdraw'].includes(v.command))&&v.data&&Object.getPrototypeOf(v.data)===Object.prototype&&
+        (v.data.resume===undefined||typeof v.data.resume==='boolean')&&
+        only(v.data,v.command==='finish'?[]:v.command==='remember'?['output','axes']:v.command==='note'?['text','revision']:['confirm','withdraw'].includes(v.command)?['output']:v.command==='suggest'?['role','keywords','labels']:v.command==='learn'?['role','count','keywords','prefer','avoid','axes','perAxis','resume','brief','operations','iconUses']:
           v.command==='tune'?['mix','keywords','prefer','avoid']:['task','count','keywords','prefer','avoid','feedback']));
       return v;
     },
-    read:()=>app.status(state),save:v=>save(v,false)
+    read:status,save:v=>save(v,false)
   };
   return render(state).then(draft=>{
-    card=app.view(state,draft);
+    current=draft;card=view(state,draft);
     serve(Buffer.from(require('./picker')()),port,{'/pick':pick,'/agent':agent});
   });
 }
@@ -211,9 +249,9 @@ async function main(){
   if(command==='start')return start(args);
   if(command==='tags')return console.log(JSON.stringify(facets,null,2));
   const port=Number(/^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})\/?$/.exec(args[0])?.[1]);
-  check(args.length===1&&port&&port<=65535&&['finish','remember','ask','refine','tune','learn','suggest','status','wait'].includes(command));
+  check(args.length===1&&port&&port<=65535&&['finish','remember','ask','refine','tune','learn','suggest','note','confirm','withdraw','status','wait'].includes(command));
   let info=await api(port);
-  if(['finish','remember','ask','tune','refine','learn','suggest'].includes(command)){
+  if(['finish','remember','ask','tune','refine','learn','suggest','note','confirm','withdraw'].includes(command)){
     const data=command==='finish'?{}:await read(process.stdin);
     info=await api(port,{command,data,revision:info.revision});
   }else if(command==='wait'){

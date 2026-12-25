@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const script=require.resolve('../tools/agent');
 const brief={task:{title:'问答',steps:['提问','检索','回答']},keywords:['检索'],prefer:['对照'],avoid:['矩阵'],count:2};
 
-async function studio(t){
+async function studio(t,record=false){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-agent-'));
   let child,url,origin;
   async function stop(){
@@ -16,7 +16,10 @@ async function studio(t){
   t.after(async()=>{await stop();fs.rmSync(dir,{recursive:true,force:true});});
   async function restart(){
     await stop();
-    child=spawn(process.execPath,[script,'start',dir,'0'],{cwd:dir});
+    const env={...process.env};
+    if(record)env.FIGUREATLAS_TRACE_DIR=path.join(dir,'trace');
+    else delete env.FIGUREATLAS_TRACE_DIR;
+    child=spawn(process.execPath,[script,'start',dir,'0'],{cwd:dir,env});
     url=await Promise.race([once(child.stdout,'data').then(([data])=>data.toString().trim()),
       once(child,'exit').then(()=>{throw Error('Agent failed to start');})]);
     assert.match(url,/^http:\/\/127\.0\.0\.1:\d+\/$/);
@@ -32,12 +35,12 @@ async function studio(t){
     return JSON.parse(r.stdout);
   }
   const get=async(suffix='')=>(await fetch(url+'pick'+suffix,{headers:{origin}})).json();
-  async function vote(revision,action,expected=200){
+  async function vote(revision,action,expected=200,recording=record){
     const r=await fetch(url+'pick',{method:'POST',headers:{origin,'content-type':'application/json'},
-      body:JSON.stringify({revision,action})});
+      body:JSON.stringify({revision,action,recording})});
     assert.equal(r.status,expected);
     const body=await r.json();
-    if(expected===200)assert.equal(body.revision,revision+1,body.error);
+    if(expected===200)assert.equal(body.revision,revision+(action==='display'?0:1),body.error);
     return body;
   }
   return {dir,cli,get,vote,restart};
@@ -229,4 +232,68 @@ test('suggest returns local suggestions without creating state or mutating an ac
   const chosen=cli('status');
   assert.deepEqual(chosen.selected.scheme.series,before.colors);
   assert.ok(fs.existsSync(path.join(dir,chosen.output,'figure.pptx')));
+});
+
+test('opt-in trace separates displayed references, undone votes, selected drafts and author confirmations',async t=>{
+  const {dir,cli,get,vote,restart}=await studio(t,true);
+  const log=path.join(dir,'trace');
+  cli('suggest',{keywords:['检索']});
+  cli('refine',{feedback:'这条未通过验证的内容不能原样记入'},true);
+  const start=cli('ask',{...brief,task:{...brief.task,extra:'EXTRA_NOT_RECORDED'}});
+  assert.equal((await get()).recording,true);
+  await vote(start.revision,'keep',409,false);
+  cli('learn',{resume:{transcript:'ignored'}},true);
+  await vote(start.revision,'display');
+  await vote(start.revision,'display');
+  const second=await vote(start.revision,'keep');
+  await vote(start.revision,'skip',409);
+  await restart();
+  const restored=await vote(second.revision,'undo');
+  const drafts=await vote(restored.revision,'finish');
+  const chosen=await vote(drafts.revision,'keep');
+  const initial=cli('status').output;
+  cli('note',{revision:chosen.revision-1,text:'过期的意见'},true);
+  cli('note',{revision:chosen.revision,text:'多行\n全文'},true);
+  const annotated=cli('note',{revision:chosen.revision,text:'换个排版，配色别动'});
+  assert.equal(annotated.revision,chosen.revision);
+  assert.equal(annotated.confirmed,false);
+  assert.deepEqual(annotated.selected,cli('status').selected);
+  assert.ok(initial);
+  const {open,verify}=require('../src/trajectory');
+  let logbook=open(log);
+  const events=logbook.events;
+  assert.equal(events.filter(e=>e.tool==='display').length,1);
+  assert.equal(events.find(e=>e.tool==='undo').undoOf,events.find(e=>e.tool==='keep').seq);
+  assert.ok(events.some(e=>e.tool==='suggest'&&e.ranking.layouts.length));
+  assert.ok(events.some(e=>e.tool==='refine'&&e.error));
+  assert.equal(events.find(e=>e.tool==='skip'),undefined);
+  assert.equal(events.filter(e=>e.tool==='confirm').length,0);
+  assert.ok(!JSON.stringify(events).match(/EXTRA_NOT_RECORDED|data:image|这条未通过/));
+  assert.equal(events.at(-1).after.output,initial);
+  assert.equal(events.at(-1).tool,'note');
+  assert.equal(events.at(-1).args.text,'换个排版，配色别动');
+  assert.deepEqual(Object.keys(events.at(-1).suggestedMix),['layout']);
+  assert.doesNotMatch(JSON.stringify(events),/过期的意见|多行/);
+  assert.equal(chosen.phase,'chosen');
+  const next=cli('refine',{feedback:'把检索改成召回'});
+  await vote(next.revision,'keep');
+  cli('confirm',{output:initial},true);
+  const latest=cli('status');
+  cli('confirm',{output:latest.output});
+  await restart();
+  logbook=open(log);
+  const edit=logbook.events.find(e=>e.tool==='refine'&&!e.error);
+  assert.equal(edit.episode,events.at(-1).episode);
+  assert.equal(edit.before.output,initial);
+  assert.notEqual(edit.after.scene,edit.before.scene);
+  assert.equal(edit.args.feedback,'把检索改成召回');
+  assert.equal(logbook.events.at(-1).tool,'confirm');
+  assert.equal(logbook.events.at(-1).after.output,latest.output);
+  assert.ok((await verify(logbook)).renders>=2);
+  assert.equal(cli('status').revision,latest.revision);
+  cli('withdraw',{output:latest.output});
+  assert.equal(open(log).events.at(-1).tool,'withdraw');
+  cli('confirm',{output:latest.output});
+  await vote(latest.revision,'undo');
+  assert.equal(open(log).events.at(-1).revokes,latest.output);
 });
