@@ -1,100 +1,117 @@
 ---
 name: figure-atlas
-description: 科研论文配图总入口（FigureAtlas）。用于画或改论文方法图、模型架构图、动机图、宣传首图（Teaser）、问题对比图和实验示意图。强制执行「论文提炼 → 一键独立紧凑选图台 → 留弃多角度视觉审美归因 + 点名复刻所选构图骨架 → 反 AI 味三阶段无边框矢量精绘与肉眼质检 → 导出可编辑 SVG / PPTX / Figma 图层」全流程。凡涉及画论文图、作图、架构图、方法图、动机图、首图、paper figure、method diagram、motivation figure、teaser、scientific figure 时优先使用本技能；绝不跳过选图直接裸画。
+description: 科研论文配图总入口（FigureAtlas）。用于画或改论文方法图、模型架构图、动机图、宣传首图（Teaser）、问题对比图和实验示意图。由代码级确定性状态机强制执行「论文提炼 → 隔离紧凑选图台 → 留弃视觉归因与骨架锚定（attest）→ 三阶段精绘 + 6 条防 AI 味 SVG 规则硬门禁 → 导出可编辑 SVG / PPTX / Figma 图层」全流程。凡涉及画论文图、作图、架构图、方法图、动机图、首图、paper figure、method diagram、motivation figure、teaser、scientific figure 时优先使用本技能。
 ---
 
-# FigureAtlas · 科研论文配图全流程
+# FigureAtlas · 科研论文配图确定性工作流
 
-> **铁律（硬门禁）**：收到画新论文图的需求时，**严禁跳过选图直接写代码或调生图工具出成品**。必须严格按下方 4 道门禁推进。仅当用户**明确说出**以下情形之一时，才允许跳过门禁 1：
-> - 「直接套作者预存风格 / 用内置某某风格画」→ 先用 `node tools/studio-draw.js presets` 列出仓库内可选预存风格，再用 `node tools/studio-draw.js gate "<workDir>" --preset <风格ID>` 载入（预存风格仅作可选参考，作者随时可覆盖任何细节）；
-> - 「跳过选图直接画」「你替我选」或「只改已有图」→ 使用 `--bypass "<用户原话授权原因>"`。
+本仓库通过 `tools/figureatlas.js`（底层 `tools/studio-draw.js` + `src/picker/workflow.js` + `src/picker/rules.js`）维护 `<workDir>/workflow-state.json` 账本与 SHA-256 校验，**在代码层硬性执行状态推进**：
 
----
+```text
+PICKING -> GATED -> ATTRIBUTED -> STAGE1 -> STAGE2 -> STAGE3 -> ACCEPTED
+```
 
-## 0. 先判意图与目录
-
-- 仅询问项目介绍、方案讨论或部署检查 → 直接回答或跑自检，**不启动选图台、不投票、不出稿**。
-- 定位 `FigureAtlas` 仓库根目录（包含 `tools/studio-draw.js` 与 `src/precision.js` 的目录）；若在远端服务器运行，按启动输出中的隧道提示做本地端口转发即可在浏览器打开选图台。
+每条命令都会在 JSON 末尾返回 `currentState`、`lockedActions` 与精确的 `nextCommand`。上下文压缩或中断恢复后，先运行 `node tools/figureatlas.js status "<workDir>"` 即可无歧义续接。
 
 ---
 
-## 门禁 1：论文提炼 + 一键开紧凑独立选图台（选完前禁画图）
+## 0. 意图判别与例外入口
 
-1. **吃透上下文**：读用户指定的论文草稿、图注或项目说明，提炼：
-   - 这张图一句话要让审稿人看懂的核心关系
-   - 图的角色 `role`：`方法` / `动机` / `宣传首图` / `实验`
-   - 栏宽（单栏 / 双栏）、核心机制、并行/对照/闭环关系、必留术语与精确数字（**绝不编造数字**）
-2. **一键启动独立紧凑选图台（防覆盖旧任务、防选图疲劳）**：
+- 仅询问项目介绍、方案讨论或部署自检 → 直接回答或运行 `node --test tests/*.test.js`，**不启动选图台、不投票、不出稿**。
+- 定位 `FigureAtlas` 仓库根目录（含 `tools/figureatlas.js` 与 `src/craft/precision.js`）。
+- 仅在作者明确授权时可跳过选图台：
+  - 套用预存可选参考风格：`node tools/figureatlas.js presets` 查看列表，再执行 `node tools/figureatlas.js gate "<workDir>" --preset <风格ID>`（预存风格仅作参考，作者指令永远优先）。
+  - 明确要求跳过选图 / 只改已有图：`node tools/figureatlas.js gate "<workDir>" --bypass "<作者明确授权原话>"`（拒绝空/短/占位词）。
+
+---
+
+## 步骤 1 · 提炼论文并启动独立选图台（`PICKING`）
+
+1. 读作者指定的论文草稿、图注或说明，提炼：核心关系（一句话）、角色 `role`（`方法` / `动机` / `宣传首图` / `实验`）、栏宽、并行/对照/闭环结构、必留术语与精确数值（**绝不编造数字**）。
+2. 启动独立紧凑选图台（自动空闲端口，默认 4 维 × 10 张 = 40 张，避免选图疲劳）：
    ```sh
-   node tools/studio-draw.js start "<workDir>" \
+   node tools/figureatlas.js start "<workDir>" \
      --role "方法" \
      --brief "一句话图意" \
      --keywords "关键词1,关键词2" \
      --operations "核心操作1,核心操作2" \
      --icon-uses "图标语义1,图标语义2"
    ```
-   - 默认自动分配空闲端口、隔离旧会话，推送 **4 维紧凑轮次（`layout,style,colors,icons` × 10 张 = 40 张，约 2 分钟刷完）**，避免 140 张选到一半疲劳。如需全 7 维可加 `--axes all --per-axis 15`。
-   - 若通过 SSH 在远端（如 Mac mini）启动，同时按输出中的 `sshTunnelHint` 建立本地端口转发，确保作者本机浏览器直接可点。
-3. **发链接并停下等待**：把选图台链接交给作者（**← 留下 · → 跳过 · Z 撤销 · 空格放大**，选图台只看纯图，无图注干扰），**立刻停下等作者回复「选好了 / 结束了」**。严禁代投票、严禁另做临时勾选页、严禁偷跑画图。
+   - 如需全 7 维加 `--axes all --per-axis 15`；若在远端主机启动，按输出中的 `sshTunnelHint` 建本地端口转发。
+3. **发链接并立刻停下**：告知作者快捷键（**`←` 留下 · `→` 跳过 · `Z` 撤销 · `空格` 放大**，无图注纯图筛选），**停下等待回复「选好了 / 结束了」**。严禁代投、严禁偷跑画图。
 
 ---
 
-## 门禁 2：自动收口 + 「留 vs 弃」多角度视觉归因 + 点名定构图骨架
+## 步骤 2 · 过选图门禁 + 视觉归因 + 骨架锚定（`GATED -> ATTRIBUTED`）
 
 作者回复「选好了 / 结束了」后执行：
 
-1. **过硬门禁（自动收口会话 + 导出留弃预览图）**：
+1. **收口选图台并过门禁**：
    ```sh
-   node tools/studio-draw.js gate "<workDir>"
+   node tools/figureatlas.js gate "<workDir>"
    ```
-   - 未投票时命令会以退出码 2 拦下，必须继续等待。
-   - 若作者未点网页「结束筛选」，命令会自动代为收口，并输出 `<workDir>/brief-pack.json`（含 `layoutPicks`、`picks`、`skipped`、`palette`）与一张 **`<workDir>/keep-vs-skip.png`** 留弃对照图。
-   - 仅当用户明确要求跳过选图或只改已有图时，才允许：`node tools/studio-draw.js gate "<workDir>" --bypass "<用户原话授权原因>"`。
-2. **强制做「留 vs 弃」4 角度视觉审美归因**：
-   - 用看图工具（`read_file`）打开 `keep-vs-skip.png` 与 `layoutPicks` 里的原图预览！
-   - 从 4 个角度向作者简明汇报：**① 构图骨架**（留下的是什么非对称/闭环结构，放弃的是什么呆板/杂乱结构）、**② 色彩气质**（留下的色系与白底比例，拒掉的荧光/脏粉彩/俗色）、**③ 视觉元素与密度**（偏爱哪些图标/微型图示，拒掉哪些截图/空框）、**④ 字体与层次**。
-3. **必须点名复刻某张作者留下的构图骨架**：
-   - 明确说出本次打算借鉴 `layoutPicks` 里的哪张原图骨架（例如“上二下一顺时针大闭环”、“左检索列 + 右上下双分支”、“顶部总控 + 中心验证环”），**严禁把作者辛苦选出的构图抛在脑后、惯性退回四平八稳的 1-2-3-4 等宽方框！**
-   - 向作者确认构图方向与字体后再进入门禁 3。
+   - 未投票时命令会以退出码 2 阻断；通过后生成 `brief-pack.json`（含 `layoutPicks`、`picks`、`skipped`、`palette`、`revisionRules`）与 `keep-vs-skip.png`。
+2. **肉眼查看对照图与原图**：
+   - 用看图工具（`read_file`）打开 `<workDir>/keep-vs-skip.png` 和 `layoutPicks[].previewPath`。
+   - 从 **构图、配色、元素、字体** 4 个角度向作者汇报「留 vs 弃」审美归因，并明确点名复用哪张留图（`keptId`）的非对称构图骨架。
+3. **提交结构化归因锁（解锁 Stage 1）**：
+   ```sh
+   node tools/figureatlas.js attest "<workDir>" \
+     --skeleton "<keptId>" \
+     --layout "构图留弃归因与选定非对称骨架说明（>=8字）" \
+     --palette "配色留弃归因与主次色占比说明（>=8字）" \
+     --elements "视觉元素、箭头与图标密度说明（>=8字）" \
+     --typography "字阶、对比度与字体选择说明（>=8字）" \
+     --viewed "<workDir>/keep-vs-skip.png,<anchorPreviewPath>"
+   ```
+   - **代码硬检**：必须处于 `GATED`/`ATTRIBUTED`；`--skeleton` 必须命中真实留图 ID（拒绝幻觉 ID 与弃图 ID）；4 项归因必须具体（拒绝占位词）；`--viewed` 中的文件必须真实存在于磁盘并覆盖 `keep-vs-skip.png` 与锚点预览图。未通过 `attest` 时，`build --stage 1` 会直接以退出码 2 拒执行。
 
 ---
 
-## 门禁 3：反 AI 味三阶段矢量精绘 + 肉眼质检
+## 步骤 3 · 三阶段矢量精绘 + 自动质检（`STAGE1 -> STAGE2 -> STAGE3`）
 
-**禁用旧版 `ask` 的 3–5 步死板模板画正式论文图！** 一律使用 `src/precision.js` + `tools/studio-draw.js` 自由构图并输出 **SVG + 2× PNG + 原生可编辑 PPTX + Figma 图层 JSON**。
+使用 `src/craft/precision.js` 编写 `<workDir>/figure.js`（导出 `({ P, S, V, brief, stage, wireframe }) => b.build()`），禁止退回四平八稳的 1-2-3-4 等宽方框。
 
-### 审美优先级与「参考基线」（用户选票永远第一，默认品味仅作参考）
-- **第一优先（绝对服从）**：作者本次在选图台里的「留 vs 弃」结果 + 对话中的明确要求。如果作者偏爱细描边、学术极简单色、Nature/Science 经典线条或某种特定布局，**一律无条件尊重作者选择**，绝不强行覆盖。
-- **第二优先（可选参考基线）**：以下 6 条是仓库作者经过多轮实战总结的一套「反 AI 味默认参考建议」，**仅在作者尚未指定具体视觉偏好时作为高质量起步参考**，任何一条均可按作者意愿自由覆盖：
-1. **尽量避免四平八稳的 1-2-3-4 等宽方框**：优先参考作者留下的非对称主次构图（如上二下一闭环、主流程 + 局部放大特写、不对称分栏）。
-2. **默认轻边框或去边框，靠色块层次区分主次**：大区、卡片、气泡默认可用 `b.island`、`b.bubble`、无描边或极细柔和描边配轻微投影，避免无意义的三层边框套娃（若作者选图明显偏爱精细边框线，则保留细描边）。
-3. **字阶清晰、高对比，避免缩印不可读的小号浅灰字**：文字优先保持清晰对比与可读字号（双栏缩印仍清楚），字体按作者所选或系统跨平台清晰无衬线/衬线族回退。
-4. **高学术信息密度 + 克制控色，既不空洞也不花哨**：每个区域填满高信号机制信息（避免空白无字的小色块），同时默认保持 **70%+ 中性纯白/浅灰底 + 2 主色与至多 1 辅助色**（若作者选了其他色系则按作者色板走）。
-5. **箭头有质感、有流向**：跨区可用 `b.blockArrow`（粗实体箭头），内部可用 `b.curvedArrow` / `b.sArrow`（圆润弧线与优雅 S 曲线配倒钩箭头）。
-6. **善用开源矢量图标**：通过 `node tools/studio-draw.js icons "<关键词>" --color-only`（或去掉 `--color-only` 检索极简线框图标）检索内置 5,120 个开源矢量素材（其中 5,038 个支持原生分层导出至 SVG / PPTX / Figma）。
+- **审美优先级**：作者本轮「留 vs 弃」选票与对话要求永远第一优先。未指定细节时可参考默认反 AI 味基线：非对称构图、`b.island`/`b.bubble` 无边框纯色分层、深色高对比大字（`>= 12px`）、高学术信息密度 + 70%+ 中性白灰配 2 主色、粗实体/弧线箭头（`sw >= 2.5px`）、开源矢量图标（`node tools/figureatlas.js icons "<关键词>" --color-only` 检索 5,038 个原生可导出图标）。
 
-### 三阶段强制推进（不可跳阶段）
-1. **Stage 1 · 无边框黑白线框定构图**：
+1. **Stage 1 · 无边框黑白线框锁骨架**：
    ```sh
-   node tools/studio-draw.js build "<workDir>/figure.js" "<workDir>" --stage 1
+   node tools/figureatlas.js build "<workDir>/figure.js" "<workDir>" --stage 1
    ```
-   肉眼查看 `stage1.png`，核对是否真正还原了 `layoutPicks` 的非对称骨架与留白呼吸感。
-2. **Stage 2 · 全彩 + 图标 + 同图换色对比**：
+   用看图工具查看 `<workDir>/stage1.png`，确认骨架与留白完全贴合锚点原图。
+2. **Stage 2 · 全彩 + 图标 + 肉眼质检**：
    ```sh
-   node tools/studio-draw.js build "<workDir>/figure.js" "<workDir>" --stage 2
+   node tools/figureatlas.js build "<workDir>/figure.js" "<workDir>" --stage 2
    ```
-   - 配色拿不准时，用 `node tools/studio-draw.js compare "<workDir>/figure.js" "<workDir>" --themes "a,b,c"` 在**真实线框上同图对比 2–3 套干净配色**（大面积纯白或柔和纯色 + 2 色高净度主色，绝不用四色脏粉彩铺满背景），不要让作者看抽象小圆点盲选。
-   - **必做肉眼 6 项质检**：① 零文字重叠/换行压边/小号灰字 ② 零多余边框套娃 ③ 箭头不压字、不穿框 ④ 图标不裁切 ⑤ 真正吸收所选构图与配色 ⑥ 术语与数值 100% 忠于论文。发现任何瑕疵立即修完重跑 `--stage 2`。
-3. **Stage 3 · 自动复核与全格式终稿导出**：
+   - 配色拿不准时，在同一线框上对比 2–3 套配色：`node tools/figureatlas.js compare "<workDir>/figure.js" "<workDir>" --themes "a,b,c"`。
+   - 用看图工具逐项检查 `<workDir>/stage2.png`（零重叠/越界/灰字、无多余描边、箭头有力不穿字、图标无裁切、术语与数值忠于论文），发现瑕疵修完重跑 `--stage 2`。
+3. **Stage 3 · 双重硬门禁终稿导出**：
    ```sh
-   node tools/studio-draw.js build "<workDir>/figure.js" "<workDir>" --stage 3 --required "必留术语1,必留术语2"
+   node tools/figureatlas.js build "<workDir>/figure.js" "<workDir>" --stage 3 --required "必留术语1,必留术语2"
    ```
-   - 自动阻断任何溢出、重叠、低对比度或缺失术语。
-   - 通过后输出 `final.png`、`final.svg`、`final.pptx`、`final.scene.json`、`review.json`、`manifest.json`。再看一遍 `final.png` 后交付，并可运行 `node tools/studio-draw.js stop "<workDir>"` 关闭本轮选图台。
+   - **代码硬检**：必须已完成 Stage 2 且磁盘文件哈希匹配；自动运行 `Team.reviews`（重叠/越界/对比度/必留术语）与 `src/picker/rules.js`（全部活跃防 AI 味规则；加 `--strict-rules` 强制全 6 项）。
+   - **违规硬拒签**：任一硬错或活跃规则违规会以退出码 3 拦截，写出 `stage3-report.json` 与 `stage3-candidate.png`，**拒绝生成 `final.pptx` / `final.scene.json`**，状态停留在 `STAGE2`；按报告修完重跑即可。
+   - 通过后输出 `final.svg`、`final.png`、`final.pptx`、`final.scene.json`、`review.json`、`manifest.json`。肉眼再看一遍 `final.png` 后交付，并运行 `node tools/figureatlas.js stop "<workDir>"` 关闭本轮选图台。
 
 ---
 
-## 门禁 4：定向改稿与显式偏好记忆
+## 步骤 4 · 局部修改、规则记忆与显式长期风格锁（`ACCEPTED`）
 
-- **局部微调**：单图层改字/改色可用 `tools/edit.js`；构图或视觉调整直接改 `figure.js` 重跑 `--stage 2` → `--stage 3`，保留所有未要求改动的部分。
-- **长期偏好**：仅当作者明确确认定稿并要求以后沿用时，才调用 `remember` 写入偏好；试稿和一次性吐槽绝不污染长期偏好。
+- **单图层外科手术改稿**（不重画其他层）：
+  ```sh
+  node tools/figureatlas.js edit "<workDir>/final.scene.json" "<图层名>" <fill|stroke|text> "<新值>" > "<workDir>/edited.scene.json"
+  node tools/figureatlas.js deliver "<workDir>/edited.scene.json" "<newOutDir>"
+  ```
+- **记住通用改图规则（防再犯同类 AI 味问题）**：
+  - 仅在作者表达通用审美原则时写入（如「不要灰色字体」「箭头加粗」「不要浅蓝底框」「色块不要描边」）：
+    ```sh
+    node tools/figureatlas.js rules add "<通用规则>"
+    node tools/figureatlas.js rules list
+    node tools/figureatlas.js rules check "<workDir>/final.svg" --kinds all
+    ```
+- **显式长期风格保存锁**：
+  - 绘图过程中长期风格库只读；**仅当 `STAGE3` 通过且作者明确确认定稿并要求以后沿用**时才可执行：
+    ```sh
+    node tools/figureatlas.js accept "<workDir>" --author-confirm "<作者确认原话>" --scope "layout,palette,font"
+    ```
+  - 查看已存长期风格用 `node tools/figureatlas.js styles`，撤回用 `node tools/figureatlas.js forget-style <styleId>`。

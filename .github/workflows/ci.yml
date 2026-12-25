@@ -22,13 +22,70 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - name: 运行测试
+      - name: 运行全部核心与门禁测试
         run: node --test tests/*.test.js
-      - name: 构建单文件工作台
-        run: node bundle.js > "$RUNNER_TEMP/FigureAtlas.html"
-      - name: 验证示例导出
-        run: node tools/deliver.js samples/orbit.json "$RUNNER_TEMP/atlas-sample"
-      - name: 构建选材工作台
-        run: node tools/build-board.js > "$RUNNER_TEMP/board.html"
-      - name: 离线生成两份可编辑草图
-        run: echo '海岸调查：读取卫星图 → 标注地图 → 乘船勘察' | node tools/create.js - "$RUNNER_TEMP/drafts"
+      - name: 验证统一 CLI 与预存参考风格
+        run: node tools/figureatlas.js presets
+      - name: 端到端现代绘图管线与 6 条防 AI 味规则验证
+        run: |
+          WORK="$RUNNER_TEMP/ci-modern-smoke"
+          mkdir -p "$WORK"
+          cat <<'JS' > "$WORK/fig.js"
+          module.exports = ({ P, wireframe }) => {
+            const b = P.create('CI Modern Smoke', 1200, 560, { wireframe });
+            b.island('Left', 32, 32, 520, 496, '#F5F5F4', { title: 'A) Reference Gate' });
+            b.island('Right', 620, 32, 548, 496, '#FDF6EC', { title: 'B) Precision Craft' });
+            b.box('N1', 72, 160, 420, 110, 'Adaptive Planner', { fill: '#FFFFFF', textColor: '#112233', size: 18 });
+            b.box('N2', 660, 160, 460, 110, 'Editable Vector', { fill: '#FFFFFF', textColor: '#112233', size: 18 });
+            b.curvedArrow('MainFlow', 560, 215, 590, 175, 616, 215, { color: '#0E7C6B', sw: 5, head: 14 });
+            return b.build();
+          };
+          JS
+          node tools/figureatlas.js gate "$WORK" --preset alan-analytical-dual
+          node tools/figureatlas.js build "$WORK/fig.js" "$WORK" --stage 1
+          node tools/figureatlas.js build "$WORK/fig.js" "$WORK" --stage 2
+          node tools/figureatlas.js build "$WORK/fig.js" "$WORK" --stage 3 --strict-rules --required "Adaptive Planner,Editable Vector"
+          node tools/figureatlas.js rules check "$WORK/final.svg" --kinds all
+          for f in final.svg final.png final.pptx final.scene.json review.json manifest.json workflow-state.json; do
+            test -s "$WORK/$f" || { echo "Missing $f"; exit 1; }
+          done
+      - name: 验证单图层外科手术改稿与交付
+        run: node tools/figureatlas.js edit samples/coast.json 'Upper route' stroke '#7650B2' | node tools/figureatlas.js deliver - "$RUNNER_TEMP/coast-edited"
+      - name: 校验文档内部链接零断链
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const files = [
+            'README.md',
+            'README_EN.md',
+            'AGENTS.md',
+            'skills/figure-atlas/SKILL.md',
+            'docs/README.md',
+            'docs/AGENT_GUIDE.md',
+            'docs/WALKTHROUGH.md',
+            'docs/WALKTHROUGH_ZH.md',
+            'docs/PRIVATE_LIBRARY.md',
+            'figma/README.md',
+            '.github/CONTRIBUTING.md',
+          ];
+          const broken = [];
+          const linkRe = /(?:\[[^\]]*\]\(([^)]+)\)|(?:href|src)="([^"]+)")/g;
+          for (const file of files) {
+            const text = fs.readFileSync(file, 'utf8');
+            let m;
+            while ((m = linkRe.exec(text))) {
+              const raw = (m[1] || m[2] || '').trim();
+              if (!raw || raw.startsWith('#') || /^(?:https?:|mailto:|data:)/i.test(raw)) continue;
+              const target = decodeURIComponent(raw.split('#')[0]);
+              if (!target) continue;
+              const resolved = path.resolve(path.dirname(file), target);
+              if (!fs.existsSync(resolved)) broken.push({ file, link: raw, resolved });
+            }
+          }
+          if (broken.length) {
+            console.error('Broken internal links:', JSON.stringify(broken, null, 2));
+            process.exit(1);
+          }
+          console.log(`Verified ${files.length} markdown files: 0 broken internal links.`);
+          NODE
