@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),a=require('node:assert/strict');
-const S=require('../src/scene'),T=require('../src/team'),C=require('../src/compose');
-const P=require('../src/pptx'),Starter=require('../src/starter'),Memory=require('../src/memory');
+const S=require('../src/craft/scene'),T=require('../src/export/team'),C=require('../src/export/compose');
+const P=require('../src/export/pptx'),Starter=require('../src/craft/starter'),Memory=require('../src/picker/memory');
 const story={title:'Review',parallel:true,steps:[
   {label:'Drafts',detail:'Two summaries',icon:'atlas-outline'},
   {label:'Content',detail:'Required labels',icon:'atlas-planner'},

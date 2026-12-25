@@ -7,10 +7,10 @@ const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-const P = require('../src/precision');
-const S = require('../src/scene');
-const Team = require('../src/team');
-const PPTX = require('../src/pptx');
+const P = require('../src/craft/precision');
+const S = require('../src/craft/scene');
+const Team = require('../src/export/team');
+const PPTX = require('../src/export/pptx');
 
 test('AtlasPrecision builds borderless asymmetric figure with islands, bubbles, badges, sculpted arrows & Fluent color icons', () => {
   const b = P.create('Anti-AI-Slop Method', 1440, 720);

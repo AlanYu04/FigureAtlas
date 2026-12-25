@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),a=require('node:assert/strict');
-const {validateMix}=require('../src/starter');
-const {suggest}=require('../src/feedback');
+const {validateMix}=require('../src/craft/starter');
+const {suggest}=require('../src/export/feedback');
 const mix=Object.freeze({layout:'flow',icons:'studio',palette:'field',font:'Chalkboard SE',density:'regular',title:'show'});
 test('explicit feedback changes only the requested axes',()=>{
   a.deepEqual(suggest('换个排版，配色和图标别动，去掉标题',mix),{layout:'arc',title:'hide'});

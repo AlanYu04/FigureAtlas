@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const Pilot=require('../src/pilot'),S=require('../src/starter');
-const {recommend,fromBrief,defaults,taskFor,readTask}=require('../src/board-mix');
+const Pilot=require('../src/export/pilot'),S=require('../src/craft/starter');
+const {recommend,fromBrief,defaults,taskFor,readTask}=require('../src/picker/board-mix');
 test('a single approved color changes the palette only, with no inferred fallback colors',()=>{
   const base=defaults('studio','方法');
   for(const {colors,id} of S.list){

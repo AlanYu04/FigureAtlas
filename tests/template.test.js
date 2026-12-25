@@ -1,9 +1,9 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const S=require('../src/scene.js');
-const pptx=require('../src/pptx.js');
-const {fromDesign}=require('../src/template.js');
+const S=require('../src/craft/scene.js');
+const pptx=require('../src/export/pptx.js');
+const {fromDesign}=require('../src/craft/template.js');
 const D=globalThis.AtlasDesign;
 function all(scene,type){
   const list=[];
@@ -59,7 +59,7 @@ test('only the selected design is converted, raw SVG input is rejected',()=>{
 test('browser scripts export without a DOM or a node import',()=>{
   const vm=require('node:vm'),fs=require('node:fs');
   const ctx=vm.createContext({});
-  for(const file of ['design','scene','template']){
+  for(const file of ['craft/design','craft/scene','craft/template']){
     vm.runInContext(fs.readFileSync(require.resolve('../src/'+file+'.js'),'utf8'),ctx);
   }
   const spec={...D.initial(),type:'failure',title:'</text><g>分组'};

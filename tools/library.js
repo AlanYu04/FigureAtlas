@@ -1,7 +1,7 @@
 'use strict';
 // The library exposes metadata to the ranker. Only an exact catalogue ID can retrieve a preview.
 const fs=require('node:fs'),path=require('node:path');
-if(!globalThis.AtlasCSV)require('../src/csv');
+if(!globalThis.AtlasCSV)require('../src/picker/csv');
 const MiB=1024**2;
 const formats={webp:'webp',png:'png',jpg:'jpeg',jpeg:'jpeg'};
 const same=(a,b)=>a.ino===b.ino&&a.dev===b.dev;

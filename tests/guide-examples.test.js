@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {examples}=require('../src/guide-examples');
+const {examples}=require('../src/picker/guide-examples');
 
 test('offline guide has distinct, self-contained diagrams with visible palette colors',()=>{
   const {rows,image}=examples('动机');

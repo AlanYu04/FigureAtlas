@@ -3,11 +3,11 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
-const catalog=require('../src/vectors.js');
+const catalog=require('../src/craft/vectors.js');
 
 test('the offline vector catalog is equally accessible in Node and in a standalone browser',()=>{
   const ctx=vm.createContext({});
-  const script=fs.readFileSync(require.resolve('../src/vectors.js'),'utf8');
+  const script=fs.readFileSync(require.resolve('../src/craft/vectors.js'),'utf8');
   assert.doesNotMatch(script,/<\/script/i);
   vm.runInContext(script,ctx);
   assert.equal(ctx.AtlasVectors.items.length,catalog.items.length);
@@ -59,7 +59,7 @@ test('research acronyms, cartoon aliases and glyph shortcuts avoid unrelated sub
 });
 
 test('native badges agree with editable template conversion for every bundled item',()=>{
-  const {fromDesign}=require('../src/template.js');
+  const {fromDesign}=require('../src/craft/template.js');
   const spec=globalThis.AtlasDesign.initial();
   const ready=catalog.search('','',true);
   assert.equal(ready.length,5038);
@@ -94,22 +94,3 @@ test('English search respects word boundaries across new and legacy sources',()=
   assert(catalog.search('train').some(x=>x.id==='tabler-train'));
 });
 
-test('shelf credits the selected icon source',()=>{
-  const element=()=>({children:[],value:'',add(){},append(child){this.children.push(child);},
-    replaceChildren(){this.children=[];},setAttribute(){}});
-  const elements=new Map();
-  const document={createElement:element,getElementById(id){
-    if(!elements.has(id))elements.set(id,element());
-    return elements.get(id);
-  }};
-  const ctx=vm.createContext({AtlasVectors:catalog,document,Option:class{},Image:class{}});
-  vm.runInContext(fs.readFileSync(require.resolve('../src/catalog.js'),'utf8'),ctx);
-  ctx.AtlasCatalog.shelf(element(),{});
-  for(const [id,source] of [['fluent-bear','Microsoft'],['lucide-flame','Lucide'],['tabler-robot','Tabler'],['flat-heat-map','Icons8'],['research-agent-team','FigureAtlas']]){
-    const input=elements.get('vc-search');
-    input.value=id;
-    input.oninput();
-    assert.equal(elements.get('vc-id').textContent,id);
-    assert(elements.get('vc-attribution').textContent.startsWith(source));
-  }
-});

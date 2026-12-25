@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),a=require('node:assert/strict');
-const {empty,session,facets}=require('../src/session'),pilot=require('../src/pilot');
+const {empty,session,facets}=require('../src/picker/session'),pilot=require('../src/export/pilot');
 const samples=require('../tools/library').load();
 const task={title:'Data: input',steps:['Query','Retrieve','Answer']};
 

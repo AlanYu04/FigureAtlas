@@ -10,7 +10,7 @@ module.exports=function page(){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FigureAtlas · 选图</title>
-<style>${read('styles/picker.css')}</style>
+<style>${read('picker/picker.css')}</style>
 </head>
 <body>
 <header>
@@ -52,7 +52,7 @@ module.exports=function page(){
   <div class="heading"><strong id="zoom-title"></strong><button id="close">收起 ×</button></div>
   <div id="scroll"><img id="detail" alt=""></div>
 </dialog>
-${script('board-gestures.js')}
-${script('picker.js')}
+${script('picker/board-gestures.js')}
+${script('picker/picker.js')}
 </body></html>`;
 };

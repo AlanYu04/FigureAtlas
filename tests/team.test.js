@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'), assert=require('node:assert/strict');
-const T=require('../src/team'), S=require('../src/scene');
+const T=require('../src/export/team'), S=require('../src/craft/scene');
 test('text-only series compiles to editable, named layers with repeatable geometry',async()=>{
   for(const task of T.examples){
     const result=await T.run(task);
@@ -43,7 +43,7 @@ test('repairs distinguish duplicate label names and leave unfit text flagged and
   const out=await T.run({plan:{scene:c.scene}});
   assert.equal(out.scene.nodes[0].children.at(-1).fill,'#ffffff');
   assert.ok(out.rounds.at(-1).report.layout.length);
-  assert.ok(require('../src/pptx').encode(out.scene).length);
+  assert.ok(require('../src/export/pptx').encode(out.scene).length);
 });
 test('unparseable coordinates fail before export',()=>{
   for(const d of ['M .5 2 L 3 4','M 5 2 L 3 4 -']){

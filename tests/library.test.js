@@ -118,7 +118,7 @@ test('a preprint is labeled before selection and retains its provenance after se
   write([raw]);
   fs.writeFileSync(path.join(previews,raw.id+'.png'),png);
   const lib=load(file,previews);
-  const {session,empty}=require('../src/session');
+  const {session,empty}=require('../src/picker/session');
   const app=session(lib),state=empty();
   app.learn(state,{count:1,axes:['style']});
   const view=app.view(state);

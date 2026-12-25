@@ -2,8 +2,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {inflateSync,crc32}=require('node:zlib');
-const {fonts,palettes}=require('../src/guide-materials');
-const {catalogue}=require('../src/materials');
+const {fonts,palettes}=require('../src/picker/guide-materials');
+const {catalogue}=require('../src/craft/materials');
 
 test('guided schemes are distinct and pass the native scheme and contrast checks',()=>{
   assert.ok(palettes.length>=20);
@@ -62,15 +62,15 @@ test('portable type samples contain three readable, uncropped lines of distinct 
 });
 
 test('the chosen family survives drawing, scene export, Figma import, and accepted memory',async()=>{
-  const Pilot=require('../src/pilot'),Scene=require('../src/scene');
-  const {encode}=require('../src/pptx'),Memory=require('../src/memory');
+  const Pilot=require('../src/export/pilot'),Scene=require('../src/craft/scene');
+  const {encode}=require('../src/export/pptx'),Memory=require('../src/picker/memory');
   const vm=require('node:vm'),fs=require('node:fs');
   const figma={showUI(){},ui:{},async loadFontAsync({family,style}){
     if(family==='Futura'&&style==='Regular')throw Error('Only Medium available');
   }};
   const importer=vm.runInNewContext(fs.readFileSync(require.resolve('../figma/code'),'utf8')+'\n({parse,fontFor})',{figma,__html__:''});
   assert.equal((await importer.fontFor('Futura','Regular')).style,'Medium');
-  assert.equal(require('../src/starter').list.length,3);
+  assert.equal(require('../src/craft/starter').list.length,3);
   for(const {font} of fonts){
     const run=await Pilot.run({title:'Overview',steps:['Query','Retrieve','Rank'],mix:{font}});
     const draft=run.candidates[run.index];

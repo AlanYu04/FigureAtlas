@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),test=require('node:test');
-const A=require('../src/author');
+const A=require('../src/picker/author');
 function fixture(){
   const profile=A.empty();
   profile.roles['动机']={...A.blank(),rows:A.capture([

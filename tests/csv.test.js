@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-require('../src/csv.js');
+require('../src/picker/csv.js');
 const { parse, serialize } = globalThis.AtlasCSV;
 
 const catalog = '\uFEFF序号,批次（非审美排名）,会议目录 2026,论文题名,arXiv 编号,首次提交日期,主分类,arXiv 链接,会议页面,会议版图注线索（自动初标）,看图状态\r\n';

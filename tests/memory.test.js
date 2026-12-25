@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {learn,remember}=require('../src/memory');
+const {learn,remember}=require('../src/picker/memory');
 const role='方法';
 const story={title:'Secret draft',steps:[{label:'Inspect pollen',icon:'fluent-bear'},
   {label:'训练机器人',icon:'fluent-robot'},{label:'Teacher feedback',icon:'fluent-teacher'}]};
@@ -62,7 +62,7 @@ test('invalid memory and injected icon names are rejected and history is bounded
 });
 test('reuse layout and known motifs from a reference even when one subject had no icon',()=>{
   const mixed={...story,steps:[story.steps[0],{label:'Unknown concept'},story.steps[2]]};
-  const compose=require('../src/compose');
+  const compose=require('../src/export/compose');
   for(const layout of ['flow','fold','arc']){
     const reference=compose.draw(mixed,style,layout);
     const memory=accept(null,{story:mixed,scene:reference,layout});

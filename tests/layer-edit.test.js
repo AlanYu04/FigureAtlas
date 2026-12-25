@@ -1,8 +1,8 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const S=require('../src/scene.js');
-const {anonymize,diff,edit}=require('../src/layer-edit.js');
+const S=require('../src/craft/scene.js');
+const {anonymize,diff,edit}=require('../src/export/layer-edit.js');
 
 function fixture(){
   const c=S.canvas('Original');

@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test'),a=require('node:assert/strict');
-const {plan,roleFor,isEdit,example,pinned,isMore}=require('../src/chat-plan');
-const Pilot=require('../src/pilot');
+const {plan,roleFor,isEdit,example,pinned,isMore}=require('../src/export/chat-plan');
+const Pilot=require('../src/export/pilot');
 const brief='给我画一张方法图，先提问，然后检索，接着重排，最后回答。';
 const qa=['提问','检索','重排','回答'];
 test('example renders editable parallel alternatives with a single story and no method title',async()=>{

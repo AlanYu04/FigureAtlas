@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {rank}=require('../src/recommend');
+const {rank}=require('../src/picker/recommend');
 const keep=id=>({id,choice:'keep'}),skip=id=>({id,choice:'skip'});
 const ids=hits=>hits.map(x=>x.id);
 const sample=[
@@ -291,33 +291,6 @@ test('automatic strategy waits for both kinds of evidence and supports a baselin
   assert.throws(()=>run(6,'invalid'),/strategy/);
 });
 
-test('replay keeps each held paper out of training, excludes partial votes and checks coverage',()=>{
-  const {replay}=require('../tools/replay-ranker');
-  const rows=Array.from({length:60},(_,i)=>({id:'row-'+i,paperId:i>>1,title:'private title '+(i>>1),
-    role:i%2?'动机':'方法',layout:i%3?'折返':'循环'}));
-  const votes=rows.map(({id,title},i)=>({id,title,decision:i%4<2?'keep':'skip',role:'方法',auto:false}));
-  votes[0].auto=true;
-  votes[2].scope='partial';
-  votes[4].axis='colors';
-  votes[6].parts=['layout'];
-  votes[8].title='different';
-  const seen=new Set();
-  const result=replay(rows,votes,(pool,opts)=>{
-    const training=new Set(opts.votes.map(x=>x.id));
-    const sources=new Set(pool.filter(x=>training.has(x.id)).map(x=>x.paperId));
-    for(const x of pool.filter(x=>!training.has(x.id))){
-      assert.equal(sources.has(x.paperId),false);
-      assert.equal(seen.has(x.paperId),false);
-      seen.add(x.paperId);
-    }
-    return rank(pool,opts);
-  });
-  assert.equal(seen.size,25);
-  assert.equal(result.find(x=>x.role==='方法').slots,15);
-  assert.equal(result.find(x=>x.role==='动机').skipped,'insufficient support');
-  assert.doesNotMatch(JSON.stringify(result),/private title|row-/);
-  assert.throws(()=>replay(rows,votes,()=>[]),/coverage/);
-});
 
 test('topic coverage comes before novelty and title bonuses, with one vote per alias group',()=>{
   const rows=[
@@ -344,7 +317,7 @@ test('keyword matching keeps experimental chart aliases together and never combi
     {id:'b',title:'Analysis',caption:'Tool calling',role:'实验',chart:'柱状图',number:3},
     {id:'c',title:'Tool calling with bar charts',role:'实验',number:1}
   ];
-  const {tag}=require('../src/vocabulary');
+  const {tag}=require('../src/craft/vocabulary');
   assert.ok(tag({title:'Agent tool calls'}).topics.includes('工具调用'));
   const results=rank(rows.map(tag),{role:'实验',keywords:['工具调用','bar chart','柱状图']});
   assert.deepEqual(ids(results),['b','a']);

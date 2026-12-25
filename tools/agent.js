@@ -3,10 +3,10 @@
 // Talk to a local agent through stdin and loopback only. Never read the surrounding project.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {randomUUID,createHash}=require('node:crypto');
-const {serve,storage,valid}=require('./board'),{session,empty,facets}=require('../src/session');
-const Pilot=require('../src/pilot'),PPTX=require('../src/pptx'),Scene=require('../src/scene');
-const {isAsset,checkId}=require('../src/materials');
-const {guided,axes}=require('../src/guided');
+const {serve,storage,valid}=require('./board'),{session,empty,facets}=require('../src/picker/session');
+const Pilot=require('../src/export/pilot'),PPTX=require('../src/export/pptx'),Scene=require('../src/craft/scene');
+const {isAsset,checkId}=require('../src/craft/materials');
+const {guided,axes}=require('../src/picker/guided');
 const usage='node tools/agent.js start <私有目录> [端口 [目录.csv 预览目录 [人工记录.csv]]]\n'+
   'node tools/agent.js migrate <旧会话目录> <新空目录> <旧目录.csv|json> <新目录.csv|json> <预览目录>\n'+
   'node tools/agent.js learn|suggest|ask|tune|refine|finish|remember|note|confirm|withdraw|status|wait http://127.0.0.1:端口/\nnode tools/agent.js tags';
@@ -119,7 +119,7 @@ function start(args){
   const dir=fs.realpathSync(target);
   let state=store.read()||{...empty(),libraryId},card,current,busy=false;
   const traceDir=process.env.FIGUREATLAS_TRACE_DIR;
-  const trace=traceDir?require('../src/trajectory').sessionTrace(traceDir,dir,state):null;
+  const trace=traceDir?require('../src/export/trajectory').sessionTrace(traceDir,dir,state):null;
   const view=(s,draft)=>({...app.view(s,draft),...(trace?.active?{recording:true}:{})});
   const status=()=>({...app.status(state),...(trace?{recording:trace.active,
     confirmed:!!state.job?.output&&trace.confirmed(state.job.output)}:{})});
