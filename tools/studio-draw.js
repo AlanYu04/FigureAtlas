@@ -745,7 +745,7 @@ function checkGate(absWork) {
     throw Error('门禁缺失：当前工作目录没有 brief-pack.json。请先运行 `node tools/studio-draw.js gate <workDir>` 通过选图门禁。');
   }
   const pack = JSON.parse(fs.readFileSync(packPath, 'utf8'));
-  if (!pack.gateToken || !['picker-saved', 'picker-active-with-picks', 'explicit-bypass'].includes(pack.mode)) {
+  if (!pack.gateToken || !['picker-saved', 'picker-active-with-picks', 'explicit-bypass', 'preset-reference'].includes(pack.mode)) {
     throw Error('门禁令牌无效：请重新运行 `node tools/studio-draw.js gate`。');
   }
   return pack;

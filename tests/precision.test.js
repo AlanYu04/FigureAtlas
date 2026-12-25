@@ -188,6 +188,11 @@ test('studio-draw CLI lists optional author style presets and loads preset clean
     const bp = JSON.parse(fs.readFileSync(path.join(tmp, 'brief-pack.json'), 'utf8'));
     assert.equal(bp.preset.skeleton.pattern, 'left-analytical-column-right-dual-case-lanes');
 
+    const figScript = path.join(tmp, 'preset-fig.js');
+    fs.writeFileSync(figScript, `module.exports = ({ P, wireframe }) => { const b = P.create('Preset Smoke', 1200, 560, { wireframe }); b.island('I1', 40, 40, 1120, 480, '#EBF3FC', { title: 'Preset Build Check' }); b.box('B1', 120, 180, 360, 100, 'Preset OK', { fill: '#FFFFFF' }); return b.build(); };`);
+    const pBuild = JSON.parse(execFileSync(process.execPath, [cli, 'build', figScript, tmp, '--stage', '1'], { encoding: 'utf8' }));
+    assert.equal(pBuild.ok, true);
+
     const bad = spawnSync(process.execPath, [cli, 'gate', tmp, '--preset', 'nonexistent-style'], { encoding: 'utf8' });
     assert.notEqual(bad.status, 0);
   } finally {

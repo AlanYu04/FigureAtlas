@@ -8,7 +8,7 @@ const {isDeepStrictEqual:equal,parseArgs}=require('node:util');
 const S=require('../src/scene');
 const {edit,anonymize}=require('../src/layer-edit');
 const keys=['text','fill','stroke'];
-const samples=['architecture','coast','orbit','orchestra','recall'];
+const samples=['coast','orbit','orchestra','recall'];
 const apply=(scene,a)=>edit(scene,a.name,a.key,a.value);
 const patch=(layer,key)=>({name:layer.name,key,value:layer[key]});
 function corrupt(action){

@@ -1,26 +1,29 @@
 <div align="center">
 
+<img src="media/motivation.png" alt="FigureAtlas — Editable Layered Scientific Figures" width="100%"/>
+
 # FigureAtlas
 
-Draw editable scientific figures inside your AI coding chat: swipe pure images for 2 minutes to pin down your taste, then export layered SVG, PowerPoint, and Figma files.
+<p><strong>Draw editable scientific figures inside your AI chat: swipe pure images for 2 minutes to lock your taste, then export layered SVG, PowerPoint, and Figma files.</strong></p>
 
-[简体中文](README.md) · **English** · [Interactive Compare](https://alanyu04.github.io/FigureAtlas/showcase.html) · [4-Round Walkthrough](docs/WALKTHROUGH.md) · [Style Presets](presets/index.json) · [Agent Entry](AGENTS.md)
+<p>
+  <a href="https://alanyu04.github.io/FigureAtlas/showcase.html"><img src="https://img.shields.io/badge/Website-Live_Interactive_Demo-1E5BB8?style=for-the-badge" alt="Website"/></a>
+  <a href="docs/WALKTHROUGH.md"><img src="https://img.shields.io/badge/Walkthrough-4--Round_Log-33465B?style=for-the-badge" alt="Walkthrough"/></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/语言-简体中文-156A5D?style=for-the-badge" alt="简体中文"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-485B70?style=for-the-badge" alt="MIT"/></a>
+</p>
 
 </div>
 
-<br/>
-
-![FigureAtlas — Planner, Drawing Agent, and Review collaborating around one editable layered figure](media/motivation.png)
-
 Describing visual taste to an AI in plain text rarely works, and image generators output flat bitmaps you cannot edit. FigureAtlas splits the job in two: first you swipe pure-image references in a local browser so the agent learns from both what you keep and what you skip; then it writes structured, named vector layers and exports **SVG, 2× PNG, native PPTX, and Figma JSON** together.
 
-The repository already bundles **11,961 caption-free paper figures**, **5,120 open-license vector icons** (5,038 export natively as editable vector shapes), **360 palettes**, and **24 font specimens**. It runs locally on **Node.js 22+** with Chrome, Chromium, or Edge—no API keys and no `npm install`.
+The repository bundles **11,961 caption-free paper figures**, **5,120 open-license vector icons** (5,038 export natively as editable vector shapes), **360 palettes**, and **24 font specimens**. It runs locally on **Node.js 22+** with Chrome, Chromium, or Edge—no API keys and no `npm install`.
 
 ---
 
 ## Real Outputs (Download & Edit Directly)
 
-Both figures below were produced with this workflow, passed overlap and contrast checks with zero warnings, and include their original editable files:
+Both figures below were built with this workflow, passed overlap and contrast checks with zero warnings, and include their original editable files:
 
 <table>
   <tr>
@@ -47,14 +50,14 @@ Both figures below were produced with this workflow, passed overlap and contrast
   </tr>
 </table>
 
-We also kept the unvarnished conversation and intermediate drafts from first attempt to final delivery:
+The full conversation and intermediate drafts from first attempt to final delivery are public too:
 
 ![FigureAtlas 4-Round Evolution](media/showcase/evolution-banner.png)
 
 <p align="center">
-  <a href="docs/WALKTHROUGH.md">English Walkthrough</a> ·
-  <a href="docs/WALKTHROUGH_ZH.md">中文改图实录</a> ·
-  <a href="https://alanyu04.github.io/FigureAtlas/showcase.html">Interactive Split-Slider Compare (v1 vs v4.1)</a>
+  <a href="https://alanyu04.github.io/FigureAtlas/showcase.html"><strong>Open Live Split-Slider Compare</strong></a> &nbsp;·&nbsp;
+  <a href="docs/WALKTHROUGH.md">English Walkthrough</a> &nbsp;·&nbsp;
+  <a href="docs/WALKTHROUGH_ZH.md">中文改图实录</a>
 </p>
 
 ---
@@ -80,7 +83,7 @@ Open the repo in Claude Code, Codex, Cursor, or any file-capable agent and send:
 
 The workflow runs in three steps:
 
-1. **Swipe 40 pure images.** The agent starts an isolated local picker (10 cards each for layout, style, colors, and icons; captions hidden). Use **`←` Keep, `→` Skip, `Z` Undo, `Space` Zoom**, then reply *"done"*.
+1. **Swipe 40 pure images.** The agent opens an isolated local picker (10 cards each for layout, style, colors, and icons; captions hidden). Use **`←` Keep, `→` Skip, `Z` Undo, `Space` Zoom**, then reply *"done"*.
 2. **Compare Keep vs. Skip and lock the skeleton.** The agent inspects both what you kept and what you rejected, summarizes the visual differences, and explicitly picks a kept layout skeleton before coding.
 3. **Draw in three stages.** Wireframe first to check structure, then full color and icons with visual inspection, then an automated overlap/contrast check exporting SVG, 2× PNG, native PPTX, and Figma layers. Preferences are saved locally only when you explicitly confirm a finished figure.
 
@@ -94,7 +97,7 @@ If you want to try drawing right away without swiping, [`presets/`](presets/inde
 | :--- | :--- | :--- |
 | `alan-clockwise-loop` | Author reference: 2-over-1 clockwise loop, borderless islands, bold ink, color vector characters | [PNG](media/showcase/v4_1-final.png) · [PPTX](media/showcase/figureatlas-method.pptx) |
 | `alan-analytical-dual` | Author reference: left math/gain curve column + right dual case lanes + bottom legend | [PNG](media/showcase/icml-specdec-final.png) · [PPTX](media/showcase/icml-specdec.pptx) |
-| `classic-journal-clean` | Alternative: pure white canvas, 1px slate hairlines, single accent, line icons | [SVG](samples/architecture.svg) |
+| `classic-journal-clean` | Alternative: pure white canvas, 1px slate hairlines, single accent, line icons | [SVG](media/navigation.svg) |
 
 To try one directly, tell your agent: *"List the built-in presets and use `alan-analytical-dual` as an optional starting reference for this figure."*
 
@@ -111,21 +114,21 @@ Every label, shape, arrow, and icon is a named layer. Try a single-layer edit on
 ## Tools & Documentation
 
 <details>
-<summary>Expand: test suite, manual board.html workbench, CLI commands, and docs</summary>
+<summary>Expand: test suite, manual workbench, CLI commands, and docs</summary>
 
 - **Run tests:** `node --test tests/*.test.js` (339 tests)
 - **CLI shortcuts:**
   ```sh
-  node tools/studio-draw.js presets                                      # List optional style presets
+  node tools/studio-draw.js presets
   node tools/studio-draw.js start .private/my-fig --role "方法" --brief "..."
-  node tools/studio-draw.js gate .private/my-fig                         # Close session & build Keep-vs-Skip sheet
-  node tools/studio-draw.js icons "robot" --color-only                   # Search built-in color vector icons
+  node tools/studio-draw.js gate .private/my-fig
+  node tools/studio-draw.js icons "robot" --color-only
   ```
 - **Manual workbench:** Open `board.html` in your browser (see [Workbench Guide](docs/BOARD.md))
 - **Docs:**
-  - [English Walkthrough](docs/WALKTHROUGH.md) · [中文改图实录](docs/WALKTHROUGH_ZH.md) · [Interactive Compare](https://alanyu04.github.io/FigureAtlas/showcase.html)
+  - [Editable Gallery](docs/GALLERY.md) · [English Walkthrough](docs/WALKTHROUGH.md) · [中文改图实录](docs/WALKTHROUGH_ZH.md)
   - [Agent Conventions](AGENTS.md) · [Skill Spec](skills/figure-atlas/SKILL.md) · [CLI & Server Guide](docs/AGENT_GUIDE.md)
-  - [Editable Gallery](docs/GALLERY.md) · [5,120 Vector Icons](docs/VECTORS.md) · [Palettes](docs/PALETTES.md) · [Custom Libraries](docs/PRIVATE_LIBRARY.md) · [API](docs/API.md) · [Changelog](docs/CHANGELOG.md)
+  - [5,120 Vector Icons](docs/VECTORS.md) · [Palettes](docs/PALETTES.md) · [Custom Libraries](docs/PRIVATE_LIBRARY.md) · [API](docs/API.md) · [Changelog](docs/CHANGELOG.md)
 
 </details>
 
@@ -136,5 +139,3 @@ Every label, shape, arrow, and icon is a named layer. Try a single-layer edit on
 - **Privacy:** Picker votes, saved preferences, and unpublished manuscripts stay local and are never uploaded automatically.
 - **Licenses:** Source code is under the [MIT License](LICENSE). Bundled open-license vector icons keep their upstream licenses in [`licenses/`](licenses/).
 - **Academic reference thumbnails:** Bundled paper figure thumbnails are included solely for non-commercial academic research, layout retrieval, and visual style reference. Original copyrights remain with the respective authors, venues, and publishers. Rights holders can open a GitHub issue for prompt removal.
-
-[MIT License](LICENSE) · [Contributing](.github/CONTRIBUTING.md) · [Asset Licenses](licenses/) · [All Docs](docs/README.md)

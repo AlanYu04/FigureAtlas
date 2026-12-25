@@ -84,7 +84,7 @@ printf '%s\n' 'Evidence QA: Query → Retrieve → Rerank → Answer' | node too
 ```sh
 mkdir -p .private
 node - <<'JS' > .private/method.json
-const image = 'data:image/svg+xml;base64,' + require('node:fs').readFileSync('samples/architecture.svg').toString('base64');
+const image = 'data:image/svg+xml;base64,' + require('node:fs').readFileSync('media/showcase/figureatlas-method.svg').toString('base64');
 console.log(JSON.stringify({brief:'展示两份草稿怎样进入并行评审。',rows:[
   {id:'ref-structure', group:'架构', title:'双稿评审', source:'FigureAtlas', figure:'技术图',
     note:'观察评审读取哪一份信息，谁来作决定。', tag:'并行', image},
