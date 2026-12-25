@@ -1,6 +1,6 @@
 # 从“AI 味丑图”到顶会方法图：一份真实的人机 4 轮画图实录
 
-**中文实录** · [English Walkthrough](WALKTHROUGH.md) · [交互式原地对比页（支持滑块对比 v1 → v4.1）](../showcase.html) · 下载本图可编辑源稿：[SVG](../media/showcase/figureatlas-method.svg) · [原生 PPTX](../media/showcase/figureatlas-method.pptx) · [Figma 图层 JSON](../media/showcase/figureatlas-method.scene.json)
+**中文实录** · [English Walkthrough](WALKTHROUGH.md) · [交互式原地对比页（支持滑块对比 v1 → v4.1）](https://alanyu04.github.io/FigureAtlas/#evolution) · 下载本图可编辑源稿：[SVG](../media/showcase/figureatlas-method.svg) · [原生 PPTX](../media/showcase/figureatlas-method.pptx) · [Figma 图层 JSON](../media/showcase/figureatlas-method.scene.json)
 
 ![FigureAtlas 真实 4 轮画图进化对比：v1 AI 味初稿 → v3 骨架破局 → v4.1 顶会定稿](../media/showcase/evolution-banner.png)
 
@@ -165,4 +165,4 @@
 
 ---
 
-👉 **想原地对比每一版的视觉变化？** 直接打开仓库里的 [交互式单页展示页（showcase.html）](../showcase.html)，支持用键盘 `←` / `→` 逐版切换，以及拖动中缝滑块直观对比 **v1 vs v4.1**。
+👉 **想原地对比每一版的视觉变化？** 直接打开仓库里的 [交互式单页展示页（showcase.html）](https://alanyu04.github.io/FigureAtlas/#evolution)，支持用键盘 `←` / `→` 逐版切换，以及拖动中缝滑块直观对比 **v1 vs v4.1**。

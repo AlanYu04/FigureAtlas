@@ -111,24 +111,26 @@ Every label, shape, arrow, and icon is a named layer. Try a single-layer edit on
 
 ---
 
-## Tools & Documentation
+## Architecture, CLI & Documentation
 
 <details>
-<summary>Expand: test suite, manual workbench, CLI commands, and docs</summary>
+<summary>Expand: 3-layer architecture, unified CLI, tests, and docs</summary>
 
-- **Run tests:** `node --test tests/*.test.js` (339 tests)
-- **CLI shortcuts:**
+- **3-layer core**: `src/picker/` (compact picker, deterministic harness `workflow.js`, 6 anti-AI SVG rules `rules.js`) · `src/craft/` (`precision.js` vector DSL, `scene.js`, 5,120 open icons `vectors.js`) · `src/export/` (native SVG/PPTX, surgical layer edit, automated review)
+- **Run tests:** `node --test tests/*.test.js` (214 core & harness tests)
+- **Unified CLI (state-machine enforced):**
   ```sh
-  node tools/studio-draw.js presets
-  node tools/studio-draw.js start .private/my-fig --role "方法" --brief "..."
-  node tools/studio-draw.js gate .private/my-fig
-  node tools/studio-draw.js icons "robot" --color-only
+  node tools/figureatlas.js presets
+  node tools/figureatlas.js start .private/my-fig --role "方法" --brief "..."
+  node tools/figureatlas.js gate .private/my-fig
+  node tools/figureatlas.js status .private/my-fig
+  node tools/figureatlas.js rules check path/to/final.svg --kinds all
+  node tools/figureatlas.js icons "robot" --color-only
   ```
-- **Manual workbench:** Open `board.html` in your browser (see [Workbench Guide](docs/BOARD.md))
 - **Docs:**
-  - [Editable Gallery](docs/GALLERY.md) · [English Walkthrough](docs/WALKTHROUGH.md) · [中文改图实录](docs/WALKTHROUGH_ZH.md)
+  - [English Walkthrough](docs/WALKTHROUGH.md) · [中文改图实录](docs/WALKTHROUGH_ZH.md) · [Docs Index](docs/README.md)
   - [Agent Conventions](AGENTS.md) · [Skill Spec](skills/figure-atlas/SKILL.md) · [CLI & Server Guide](docs/AGENT_GUIDE.md)
-  - [5,120 Vector Icons](docs/VECTORS.md) · [Palettes](docs/PALETTES.md) · [Custom Libraries](docs/PRIVATE_LIBRARY.md) · [API](docs/API.md) · [Changelog](docs/CHANGELOG.md)
+  - [Figma Importer](figma/README.md) · [Optional Style Presets](presets/index.json) · [Custom Libraries](docs/PRIVATE_LIBRARY.md) · [Open-Source Licenses](licenses/)
 
 </details>
 

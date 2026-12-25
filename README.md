@@ -111,24 +111,26 @@ cd FigureAtlas
 
 ---
 
-## 其他工具与文档
+## 架构、命令与文档
 
 <details>
-<summary>展开查看：自检测试、手动工作台、命令行说明与文档目录</summary>
+<summary>展开查看：三层源码结构、统一命令行与文档目录</summary>
 
-- **运行自检**：`node --test tests/*.test.js`（共 339 项测试）
-- **常用命令**：
+- **三层核心架构**：`src/picker/`（紧凑选图、状态机账本 `workflow.js` 与 6 条防 AI 味规则 `rules.js`）· `src/craft/`（矢量积木 `precision.js`、场景图 `scene.js` 与 5,120 开源图标 `vectors.js`）· `src/export/`（原生 SVG/PPTX、单图层修改与自动评审）
+- **运行自检**：`node --test tests/*.test.js`（全部 214 项核心与门禁回归测试）
+- **统一命令行（状态机硬门禁）**：
   ```sh
-  node tools/studio-draw.js presets
-  node tools/studio-draw.js start .private/my-fig --role "方法" --brief "..."
-  node tools/studio-draw.js gate .private/my-fig
-  node tools/studio-draw.js icons "robot" --color-only
+  node tools/figureatlas.js presets
+  node tools/figureatlas.js start .private/my-fig --role "方法" --brief "..."
+  node tools/figureatlas.js gate .private/my-fig
+  node tools/figureatlas.js status .private/my-fig
+  node tools/figureatlas.js rules check path/to/final.svg --kinds all
+  node tools/figureatlas.js icons "robot" --color-only
   ```
-- **手动组合**：直接用浏览器打开 `board.html`（说明见 [工作台指南](docs/BOARD.md)）
 - **相关文档**：
-  - [可编辑作品画廊](docs/GALLERY.md) · [中文改图实录](docs/WALKTHROUGH_ZH.md) · [English Walkthrough](docs/WALKTHROUGH.md)
-  - [智能体入口约定](AGENTS.md) · [技能说明](skills/figure-atlas/SKILL.md) · [底层命令与选图服务](docs/AGENT_GUIDE.md)
-  - [5,120 矢量素材](docs/VECTORS.md) · [色板说明](docs/PALETTES.md) · [自建扩库](docs/PRIVATE_LIBRARY.md) · [接口文档](docs/API.md) · [更新记录](docs/CHANGELOG.md)
+  - [中文改图实录](docs/WALKTHROUGH_ZH.md) · [English Walkthrough](docs/WALKTHROUGH.md) · [文档索引](docs/README.md)
+  - [智能体入口约定](AGENTS.md) · [技能流程规范](skills/figure-atlas/SKILL.md) · [命令行与服务参考](docs/AGENT_GUIDE.md)
+  - [导入 Figma 图层](figma/README.md) · [预存可选风格](presets/index.json) · [自建参考库](docs/PRIVATE_LIBRARY.md) · [开源素材许可](licenses/)
 
 </details>
 

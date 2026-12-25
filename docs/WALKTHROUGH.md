@@ -1,6 +1,6 @@
 # From AI-Slop First Draft to Editable Top-Venue Figure: A Real 4-Round Walkthrough
 
-**English Walkthrough** · [中文完整实录](WALKTHROUGH_ZH.md) · [Interactive Before/After Page (Slider + Stepper)](../showcase.html) · Download real editable outputs: [SVG](../media/showcase/figureatlas-method.svg) · [Native PPTX](../media/showcase/figureatlas-method.pptx) · [Figma Layers JSON](../media/showcase/figureatlas-method.scene.json)
+**English Walkthrough** · [中文完整实录](WALKTHROUGH_ZH.md) · [Interactive Before/After Page (Slider + Stepper)](https://alanyu04.github.io/FigureAtlas/#evolution) · Download real editable outputs: [SVG](../media/showcase/figureatlas-method.svg) · [Native PPTX](../media/showcase/figureatlas-method.pptx) · [Figma Layers JSON](../media/showcase/figureatlas-method.scene.json)
 
 ![FigureAtlas Real 4-Round Evolution: v1 AI Default -> v3 Skeleton Shift -> v4.1 Publication Grade](../media/showcase/evolution-banner.png)
 
@@ -164,4 +164,4 @@ How you critique an AI draft determines whether you converge in 3 rounds or spin
 
 ---
 
-👉 **Want to morph between versions in place?** Open [showcase.html](../showcase.html) for an interactive **v1 → v2 → v3 → v4 → v4.1** proof sheet with keyboard stepping (`←` / `→`) and a drag-to-compare split curtain slider.
+👉 **Want to morph between versions in place?** Open [showcase.html](https://alanyu04.github.io/FigureAtlas/#evolution) for an interactive **v1 → v2 → v3 → v4 → v4.1** proof sheet with keyboard stepping (`←` / `→`) and a drag-to-compare split curtain slider.
