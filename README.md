@@ -4,13 +4,14 @@
 
 **Swipe pure-image references for 2 minutes. Craft editable top-venue paper figures directly in your AI chat.**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-1E5BB8?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-1E5BB8?style=flat-square)](https://nodejs.org/)
 [![Reference Atlas](https://img.shields.io/badge/Paper_Figures-11%2C961_Caption--Free-33465B?style=flat-square)](#whats-bundled-out-of-the-box)
 [![Vector Icons](https://img.shields.io/badge/Open_SVGs-5%2C120_Native_Editable-156A5D?style=flat-square)](docs/VECTORS.md)
 [![Automated Tests](https://img.shields.io/badge/Tests-339%2F339_Passing-156A5D?style=flat-square)](#advanced-tools--documentation)
 [![Zero Dependencies](https://img.shields.io/badge/Setup-Zero_API_Keys_%C2%B7_Zero_npm-485B70?style=flat-square)](#quick-start-in-60-seconds)
 
-**English** · [简体中文](README_ZH.md) · [Interactive Before/After Page](showcase.html) · [Real 4-Round Walkthrough](docs/WALKTHROUGH.md) · [Style Presets](presets/index.json) · [Agent Entry](AGENTS.md)
+**English** · [简体中文](README_ZH.md) · [Interactive Before/After Demo](https://alanyu04.github.io/FigureAtlas/showcase.html) · [Real 4-Round Walkthrough](docs/WALKTHROUGH.md) · [Style Presets](presets/index.json) · [Agent Entry](AGENTS.md)
 
 </div>
 
@@ -20,7 +21,7 @@
 
 <p align="center">
   <em>Every figure below was built through the exact same workflow and exported with <strong>0 overlaps, 0 contrast warnings</strong> into native editable PowerPoint, SVG, and Figma layers.</em><br/>
-  Read the unvarnished <a href="docs/WALKTHROUGH.md"><strong>English Walkthrough</strong></a> · <a href="docs/WALKTHROUGH_ZH.md"><strong>中文完整实录</strong></a> · Try the <a href="showcase.html"><strong>Interactive Split-Slider Proof Sheet</strong></a>
+  Read the unvarnished <a href="docs/WALKTHROUGH.md"><strong>English Walkthrough</strong></a> · <a href="docs/WALKTHROUGH_ZH.md"><strong>中文完整实录</strong></a> · Try the <a href="https://alanyu04.github.io/FigureAtlas/showcase.html"><strong>Live Interactive Split-Slider Proof Sheet</strong></a>
 </p>
 
 ---
@@ -150,8 +151,10 @@ Every text label, island, arrow, and vector icon is exported as a named layer—
 
 ---
 
-## Privacy & Licenses
+## Privacy, Academic Reference Notice & Licenses
 
-Your picker votes, confirmed preferences, and unpublished manuscript drafts stay strictly local in isolated directories and are never uploaded automatically.
+- **Local-first privacy:** Your picker votes, confirmed preferences, and unpublished manuscript drafts stay strictly local in isolated directories and are never uploaded automatically.
+- **Code & icon licenses:** Source code in this repository is released under the [MIT License](LICENSE). Bundled open-license vector icons retain their respective upstream licenses (see [`licenses/`](licenses/)).
+- **Academic reference thumbnails disclaimer:** The bundled paper figure thumbnails are provided **solely for non-commercial academic research, layout retrieval, and visual style reference** (never for copying or redistributing original figure content). All copyrights remain with the original authors, conferences, and publishers. If you are a rights holder and would like any reference thumbnail removed, please open a GitHub issue and it will be removed promptly.
 
-[Contributing](.github/CONTRIBUTING.md) · [Third-Party Asset Licenses](licenses/) · [Docs Directory](docs/README.md)
+[MIT License](LICENSE) · [Contributing](.github/CONTRIBUTING.md) · [Third-Party Asset Licenses](licenses/) · [Docs Directory](docs/README.md)

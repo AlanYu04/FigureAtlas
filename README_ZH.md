@@ -4,13 +4,14 @@
 
 **2 分钟纯图刷出审美，在 AI 对话里直接画出可编辑的顶会论文图。**
 
+[![License: MIT](https://img.shields.io/badge/开源协议-MIT-1E5BB8?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-1E5BB8?style=flat-square)](https://nodejs.org/)
 [![顶会论文图库](https://img.shields.io/badge/去图注论文图-11%2C961_张-33465B?style=flat-square)](#开箱自带什么)
 [![开源矢量图标](https://img.shields.io/badge/开源矢量图标-5%2C120_个原生可编辑-156A5D?style=flat-square)](docs/VECTORS.md)
 [![自动化测试](https://img.shields.io/badge/自动化测试-339%2F339_通过-156A5D?style=flat-square)](#进阶工具与完整文档)
 [![零依赖](https://img.shields.io/badge/开箱即用-零密钥_%C2%B7_零_npm_安装-485B70?style=flat-square)](#60-秒快速上手)
 
-[English](README.md) · **简体中文** · [交互式原地对比页](showcase.html) · [真实 4 轮画图实录](docs/WALKTHROUGH_ZH.md) · [预存风格参考](presets/index.json) · [智能体入口](AGENTS.md)
+[English](README.md) · **简体中文** · [在线交互式对比页](https://alanyu04.github.io/FigureAtlas/showcase.html) · [真实 4 轮画图实录](docs/WALKTHROUGH_ZH.md) · [预存风格参考](presets/index.json) · [智能体入口](AGENTS.md)
 
 </div>
 
@@ -20,7 +21,7 @@
 
 <p align="center">
   <em>下方两张顶会级方法图均由同一套流程直接生成，自检 <strong>0 重叠、0 对比度告警</strong>，并无损导出为可二次编辑的原生 PowerPoint、SVG 与 Figma 图层。</em><br/>
-  查看完整脱敏复盘：<a href="docs/WALKTHROUGH_ZH.md"><strong>中文进化实录</strong></a> · <a href="docs/WALKTHROUGH.md"><strong>English Walkthrough</strong></a> · 打开 <a href="showcase.html"><strong>交互式滑块对比页</strong></a>
+  查看完整脱敏复盘：<a href="docs/WALKTHROUGH_ZH.md"><strong>中文进化实录</strong></a> · <a href="docs/WALKTHROUGH.md"><strong>English Walkthrough</strong></a> · 打开 <a href="https://alanyu04.github.io/FigureAtlas/showcase.html"><strong>在线交互式滑块对比页</strong></a>
 </p>
 
 ---
@@ -150,8 +151,10 @@ cd FigureAtlas
 
 ---
 
-## 隐私与许可
+## 隐私、学术参考免责声明与开源许可
 
-个人选票、已确认风格记忆与未发表论文草稿均默认保存在本机隔离目录，不自动上传。
+- **本地隐私隔离：** 个人选票、已确认风格记忆与未发表论文草稿均默认保存在本机隔离目录，不自动上传。
+- **代码与矢量图标协议：** 本项目源码采用 [MIT 开源协议](LICENSE)；内置开源矢量图标遵循各自上游许可（见 [`licenses/`](licenses/)）。
+- **论文参考图学术免责声明：** 仓库内随附的论文配图缩略图**仅限非商业性学术研究、版式检索与视觉风格参考**，严禁直接照搬或商业再分发原图内容。所有原图版权均归原作者、对应学术会议与出版机构所有；如您为版权方并希望下架任意参考缩略图，请提 GitHub Issue，我们将第一时间核实并移除。
 
-[参与贡献](.github/CONTRIBUTING.md) · [第三方素材许可](licenses/) · [文档目录](docs/README.md)
+[MIT 开源协议](LICENSE) · [参与贡献](.github/CONTRIBUTING.md) · [第三方素材许可](licenses/) · [文档目录](docs/README.md)
