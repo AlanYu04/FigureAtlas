@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>FigureAtlas · 论文复刻</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;padding:0 3vw;max-width:2400px;min-height:100dvh;display:flex;flex-direction:column;background:#f7f6f2;color:#222c2f;font:14px/1.55 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding:12px 0;border-bottom:1px solid #ccd1ce}
+b{font:700 22px Georgia,serif;color:#165c52}
+nav,.end{margin-left:auto}
+button,a{color:#165c52}
+button{font:inherit;padding:6px 13px;border:1px solid #ced5d1;border-radius:5px;cursor:pointer;background:transparent}
+button:hover:enabled{border-color:#165c52}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true],#keep{color:white;background:#165c52;border-color:#165c52}
+#revise{color:#954226}
+a{text-underline-offset:4px}
+#position{font-variant-numeric:tabular-nums;min-width:67px;text-align:center}
+h1{font:600 clamp(18px,1.8vw,28px)/1.18 Georgia,serif;margin:14px 0 6px;overflow-wrap:anywhere}
+.row{margin-bottom:12px}
+small,#meta,#fonts,#status{font-size:13px;color:#566566}
+#stage{background:white;border:1px solid #d8ddda;display:flex;flex:1 0 40dvh;min-height:260px;overflow:auto;position:relative}
+figure{position:relative;flex:1;margin:0;min-width:0}
+.viewport{position:absolute;inset:0;overflow:hidden}
+.split .viewport{top:24px}
+.split figure+figure{border-left:1px solid #d8ddda}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+figcaption{display:none}
+.split figcaption{display:block;text-align:center;font-size:13px;color:#566566}
+
+.zoom figure{flex:0 0 200%;height:200%}
+.zoom.split figure{flex-basis:100%}
+aside{padding:10px 0;overflow-wrap:anywhere}
+#note{margin:0}
+footer{padding:12px 0;border-top:1px solid #ccd1ce}
+#status{margin-right:auto}
+@media(max-width:760px){
+body{font-size:13px}nav{margin:0}button{padding:5px 9px}.row{gap:6px}
+#stage.split{flex-direction:column;flex-basis:70dvh}
+.split figure{min-height:0}.split figure+figure{border-left:0;border-top:1px solid #d8ddda}
+.zoom.split figure{width:200%}#meta,#status{width:100%}.end{margin-left:0}
+}
+</style>
+<header><b>FigureAtlas</b> 论文复刻
+<nav><button id="prev">上一张</button><span id="position"></span><button id="next">下一张</button></nav>
+</header>
+<h1 id="title"></h1>
+<div class="row">
+<span id="meta"></span><a id="paper" target="_blank" rel="noopener noreferrer">论文原文 ↗</a>
+<a id="download" download>下载分层 SVG</a>
+<button class="end" id="copy">复刻</button><button id="original">原图</button>
+<button id="split">并排</button><button id="zoom">放大</button><small>按住空格看原图</small>
+</div>
+<div id="stage">
+<figure><figcaption>复刻</figcaption><div class="viewport"><img alt="分层复刻"></div></figure>
+<figure hidden><figcaption>原图</figcaption><div class="viewport"><img alt="论文原图"></div></figure>
+</div>
+<aside><p id="note"></p><span id="fonts"></span></aside>
+<footer>
+<span id="status" role="status">正在读取…</span>
+<div id="feedback" hidden>
+<button id="keep">← 留下复刻</button>
+<button id="revise">退修 →</button>
+<button id="skip">跳过</button>
+<button id="undo">撤销 Z</button>
+</div>
+</footer>
+<script type="application/json" id="package"><!--PACKAGE--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {deck,offline,batch}=JSON.parse($('package').textContent);
+const images=[...document.querySelectorAll('img')];
+const modes=['copy','original','split'];
+const labels={keep:'已留',revise:'已退修',skip:'已跳过'};
+let index=0,mode='copy',peek=false,ready=false,saving=false,revision=0,choices=[],generation=0;
+function view(){
+  const current=peek?'original':mode;
+  for(const name of modes)$(name).setAttribute('aria-pressed',String(current===name));
+  $('stage').classList.toggle('split',current==='split');
+  images[0].closest('figure').hidden=current==='original';
+  images[1].closest('figure').hidden=current==='copy';
+}
+// Fit the original figure to the same viewport as its reconstruction.
+function frameOriginal(){
+  const im=images[1],box=im.parentNode;
+  if(!ready||!box.clientWidth||!box.clientHeight)return;
+  const [x,y,w,h]=deck[index].frame||[0,0,1,1];
+  const scale=Math.min(box.clientWidth/(w*im.naturalWidth),box.clientHeight/(h*im.naturalHeight));
+  const width=scale*im.naturalWidth,height=scale*im.naturalHeight;
+  const left=(box.clientWidth-width*w)/2-width*x,top=(box.clientHeight-height*h)/2-height*y;
+  Object.assign(im.style,{inset:'auto',left:left+'px',top:top+'px',width:width+'px',height:height+'px',
+    clipPath:'inset('+[y,1-x-w,1-y-h,x].map(n=>Math.max(n,0)*100+'%').join(' ')+')'});
+}
+new ResizeObserver(frameOriginal).observe(images[1].parentNode);
+for(const name of modes)$(name).onclick=()=>{mode=name;view();};
+function zoom(on){
+  $('stage').classList.toggle('zoom',on);
+  $('zoom').textContent=on?'适应窗口':'放大';
+  $('stage').scrollTo(0,0);
+}
+$('zoom').onclick=()=>zoom(!$('stage').classList.contains('zoom'));
+function controls(){
+  $('prev').disabled=!generation||saving||index===0;
+  $('next').disabled=!generation||saving||index===deck.length-1;
+  for(const action of ['keep','revise','skip','undo'])
+    $(action).disabled=saving||(action==='undo'?!choices.length:!ready);
+}
+async function request(route,options){
+  const result=await fetch(route,options);
+  if(!result.ok)throw Error('Request failed');
+  return result.json();
+}
+function status(){
+  const latest=choices.findLast(c=>c.id===deck[index].id);
+  $('status').textContent=offline?'离线浏览 · ↑ ↓ 翻页':
+    (latest?labels[latest.action]:'未评价')+'　已记录 '+new Set(choices.map(c=>c.id)).size+' / '+deck.length+'　↑ ↓ 仅翻页';
+}
+async function show(i){
+  if(saving||i<0||i>=deck.length)return;
+  const token=++generation;
+  index=i;
+  const {id,title,source,venue,role,type,number,note,fonts}=deck[i];
+  ready=false;
+  controls();
+  zoom(false);
+  mode='copy';
+  view();
+  $('position').textContent=(i+1)+' / '+deck.length;
+  $('title').textContent=title;
+  $('meta').textContent=[venue,'图 '+number,role,type].filter(Boolean).join(' · ');
+  $('paper').href=source;
+  $('note').textContent=note?'差异说明　'+note:'';
+  $('fonts').textContent=fonts.length?'字体　'+fonts.join(' / ')+'　缺少字体时使用系统替代字体。':'';
+  $('download').hidden=true;
+  $('status').textContent='正在读取…';
+  for(const img of images)img.removeAttribute('src');
+  try{
+    const urls=offline?['files/'+id+'.svg','files/'+id+'.webp']:await request('/images/'+id);
+    if(token!==generation)return;
+    await Promise.all(images.map((img,n)=>{img.src=urls[n];return img.decode();}));
+    if(token!==generation)return;
+    $('download').href=urls[0];
+    $('download').download=id+'.svg';
+    $('download').hidden=false;
+    ready=true;
+    frameOriginal();
+    controls();
+    status();
+  }catch{
+    if(token===generation)$('status').textContent='图片读取失败，请检查图包或刷新页面。';
+  }
+}
+$('prev').onclick=()=>show(index-1);
+$('next').onclick=()=>show(index+1);
+async function record(action){
+  if(offline||saving||$(action).disabled||(action!=='undo'&&(!ready||peek)))return;
+  saving=true;
+  controls();
+  const id=deck[index].id;
+  try{
+    const result=await request('/reproductions',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id,batch,revision,action})});
+    revision=result.revision;
+    saving=false;
+    if(action==='undo'){
+      const last=choices.pop();
+      return show(deck.findIndex(item=>item.id===last.id));
+    }
+    choices.push({id,action});
+    if(index+1<deck.length)return show(index+1);
+    status();
+    controls();
+  }catch{
+    $('status').textContent='无法确认保存结果，请刷新后核对。';
+  }
+}
+for(const action of ['keep','revise','skip','undo'])$(action).onclick=()=>record(action);
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.code==='Space'){e.preventDefault();peek=true;view();return;}
+  const action={ArrowUp:'prev',ArrowDown:'next',ArrowLeft:'keep',ArrowRight:'revise',z:'undo',Z:'undo'}[e.key];
+  if(!action||(offline&&['keep','revise','undo'].includes(action)))return;
+  e.preventDefault();
+  if(!e.repeat&&!peek)$(action).click();
+});
+function release(){peek=false;view();}
+window.addEventListener('keyup',e=>{if(e.code==='Space')release();});
+window.addEventListener('blur',release);
+async function start(){
+  controls();
+  if(!offline){
+    const state=await request('/reproductions');
+    if(state.batch!==batch)throw Error('Package changed');
+    ({choices,revision}=state);
+    $('feedback').hidden=false;
+    const seen=new Set(choices.map(c=>c.id));
+    index=Math.max(0,deck.findIndex(item=>!seen.has(item.id)));
+  }
+  await show(index);
+}
+start().catch(()=>{$('status').textContent='无法读取反馈，请刷新后重试。';});
+</script>
+</html>

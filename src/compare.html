@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FigureAtlas · 双稿审美</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:2200px;padding:18px 3vw;background:#f5f5f0;color:#1b3235;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer,.caption,#tags{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #d6ded9;padding-bottom:14px}
+header b{font: bold 24px Georgia;color:#155d56;margin-right:auto}
+button{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #cad4cf;padding:7px 15px;border-radius:9px}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#d9eee7;border-color:#187268}
+button:disabled{opacity:.56;cursor:default}
+h1{font-size:clamp(20px,2vw,30px);margin:18px 0 0}
+p{margin:4px 0 18px;color:#526668}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw;margin-bottom:20px}
+article{min-width:0}
+.pick{display:block;width:100%;padding:4px;overflow:hidden;border:2px solid #dde2df;border-radius:14px}
+.pick img{display:block;width:100%;height:clamp(190px,26vw,55vh);object-fit:contain;background:white;border-radius:10px}
+.caption{justify-content:space-between;margin-top:10px}
+.primary{font-weight:bold;background:#175d55;color:white;border-color:#175d55;flex:1}
+.primary:hover:not(:disabled){background:#0b4942}
+footer{justify-content:center;margin-top:24px}
+#tags{gap:8px}
+#tags button{font-size:15px;border-radius:24px;padding:5px 14px}
+#status{text-align:center;margin-top:16px}
+dialog{border:0;padding:12px;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;text-align:center}
+dialog img{display:block;width:100%;height:calc(100% - 60px);object-fit:contain}
+#switch{color:#116156}
+.matched .pick img{height:clamp(310px,calc(100dvh - 350px),880px)}
+.matched.zoom .pick img{height:auto}
+.matched h1{font-size:20px;margin:10px 0 0}
+.matched p{margin:2px 0 10px}
+.matched footer{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:720px){#cards{grid-template-columns:1fr;gap:16px}.pick img{height:43vw}header{gap:6px}button{padding:6px 9px}header b{font-size:18px}}
+</style>
+<header><b>FigureAtlas</b><span id="progress"></span>
+<a id="switch" hidden href="#matched">同稿对比</a><button id="zoom" hidden>放大两图</button><button id="undo" disabled>撤销 Z</button><button id="exit" disabled>结束</button></header>
+<main hidden>
+<h1 id="topic"></h1>
+<p id="help">同一主题的不同视图，具体内容可能不同。只看视觉效果，点击更喜欢的图。</p>
+<div id="cards"></div>
+<nav id="tags">影响判断的因素（可先多选）</nav>
+<footer><button id="neither">两张都不要 · 空格</button><button id="skip">跳过此题</button></footer>
+</main>
+<div role="status" id="status">正在读取…</div>
+<dialog><img alt="全屏预览"><button id="close">关闭预览 Esc</button></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const labels={method:'方法',motivation:'动机',teaser:'宣传首图',experiment:'实验'};
+const matched=location.hash==='#matched'&&!$('#switch').hidden;
+const endpoint=matched?'/matched':'/compare';
+window.addEventListener('hashchange',()=>location.reload());
+if(matched){
+  document.body.classList.add('matched');
+  $('#switch').textContent='对比原稿';
+  $('#switch').href='#original';
+  $('#zoom').hidden=false;
+  $('#zoom').onclick=()=>{
+    $('#zoom').textContent=document.body.classList.toggle('zoom')?'适应屏幕':'放大两图';
+  };
+  $('#help').textContent='同一份组稿与一个调整版。只评当前这一项，左右键留图，空格两张都不要。';
+}
+let state,busy=true,paused=false;
+function lock(value){
+  busy=value;
+  document.querySelectorAll('button').forEach(b=>b.disabled=value);
+  $('#undo').disabled=value||!state?.done||paused;
+}
+function button(text,click){
+  const b=document.createElement('button');
+  b.textContent=text;
+  b.onclick=click;
+  return b;
+}
+function card(side,label){
+  const box=document.createElement('article'),img=new Image(),row=document.createElement('div');
+  const vote=()=>submit(side);
+  const pick=button('',vote),keep=button(label,vote);
+  pick.className='pick';
+  keep.className='primary';
+  img.alt=label;
+  img.src=state.pair[side];
+  pick.append(img);
+  row.className='caption';
+  row.append(keep,button('全屏查看',()=>{
+    $('dialog img').src=img.src;
+    $('dialog').showModal();
+  }));
+  box.append(pick,row);
+  $('#cards').append(box);
+  return img.decode();
+}
+async function load(){
+  const res=await fetch(endpoint);
+  if(!res.ok)throw Error();
+  state=await res.json();
+  $('#progress').textContent='已处理 '+state.done+' / '+state.count;
+  $('main').hidden=true;
+  $('#status').textContent='本轮已完成，记录已保存。可以关闭页面。';
+  if(state.pair){
+    $('#status').textContent='正在载入两张图…';
+    $('#topic').textContent=(matched?'只看'+state.pair.axis+'　':'')+labels[state.pair.role]+' · '+state.pair.topic;
+    $('#tags').textContent='影响判断的因素（可先多选）';
+    for(const tag of state.reasons){
+      const b=button(tag,()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+      b.setAttribute('aria-pressed','false');
+      $('#tags').append(b);
+    }
+    $('#cards').replaceChildren();
+    if(matched)window.scrollTo(0,0);
+    await Promise.all([card('left','← 留左图'),card('right','留右图 →')]);
+    $('main').hidden=false;
+    $('#status').textContent='每次选择自动保存在私有目录，可随时关闭。';
+  }
+  lock(false);
+}
+function failed(){
+  lock(true);
+  $('#status').textContent='无法确认最新记录，请刷新页面核对进度。';
+}
+async function submit(action){
+  if(busy||paused||$('dialog').open||(!state.pair&&action!=='undo')||(action==='undo'&&!state.done))return;
+  lock(true);
+  $('#status').textContent='正在保存…';
+  const tags=action==='skip'?[]:Array.from(document.querySelectorAll('[aria-pressed=true]'),b=>b.textContent);
+  try{
+    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action,tags,batch:state.batch,revision:state.revision})});
+    if(res.status===409){
+      $('#status').textContent='记录已在其他页面更新，本次未写入。请刷新后继续。';
+      return;
+    }
+    if(!res.ok)throw Error();
+    await load();
+  }catch{failed();}
+}
+$('#undo').onclick=()=>submit('undo');
+$('#neither').onclick=()=>submit('neither');
+$('#skip').onclick=()=>submit('skip');
+$('#close').onclick=()=>$('dialog').close();
+$('#exit').onclick=()=>{
+  paused=!paused;
+  $('main').hidden=paused||!state.pair;
+  $('#undo').disabled=paused||!state.done;
+  $('#exit').textContent=paused?'继续':'结束';
+  $('#status').textContent=paused?'已暂停，可以关闭页面。下次打开将从这里继续。':'已恢复。';
+};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||$('dialog').open||paused)return;
+  if(e.key===' '&&e.target instanceof HTMLButtonElement)return;
+  const action=({ArrowLeft:'left',ArrowRight:'right',' ':'neither',z:'undo',Z:'undo'})[e.key];
+  if(action){
+    e.preventDefault();
+    if(!e.repeat)submit(action);
+  }
+});
+load().catch(failed);
+</script>
+</html>
