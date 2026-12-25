@@ -1,82 +1,157 @@
-![FigureAtlas · 作者挑选两条航线的画法，规划、绘制和评审围绕同一份分层海图协作。](media/motivation.png)
+<div align="center">
 
-**在你常用的 AI 对话里画科研图。** 把项目和论文交给 Codex 或能读写本地文件的助手。助手找参考、出稿和修改，你在选图台挑画法，在原对话里提意见。
+# FigureAtlas
 
-[给智能体的入口](AGENTS.md) · [快速上手](docs/AGENT_GUIDE.md#用对话带着作者选图) · [可编辑示例](docs/GALLERY.md) · [文档](docs/README.md) · [更新记录](docs/CHANGELOG.md)
+**Swipe pure-image references for 2 minutes. Craft editable top-venue paper figures directly in your AI chat.**
 
-## 第一次使用
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-1E5BB8?style=flat-square)](https://nodejs.org/)
+[![Reference Atlas](https://img.shields.io/badge/Paper_Figures-11%2C961_Caption--Free-33465B?style=flat-square)](#whats-bundled-out-of-the-box)
+[![Vector Icons](https://img.shields.io/badge/Open_SVGs-5%2C120_Native_Editable-156A5D?style=flat-square)](docs/VECTORS.md)
+[![Automated Tests](https://img.shields.io/badge/Tests-339%2F339_Passing-156A5D?style=flat-square)](#advanced-tools--documentation)
+[![Zero Dependencies](https://img.shields.io/badge/Setup-Zero_API_Keys_%C2%B7_Zero_npm-485B70?style=flat-square)](#quick-start-in-60-seconds)
 
-> 帮我画论文的方法图。先看检索和比较两个步骤怎么表达，再让我选画法。
+**English** · [简体中文](README_ZH.md) · [Interactive Before/After Page](showcase.html) · [Real 4-Round Walkthrough](docs/WALKTHROUGH.md) · [Style Presets](presets/index.json) · [Agent Entry](AGENTS.md)
 
-助手读完材料，从你授权的收藏和图库里找参考，发来本机选图台链接。你也可以只说「这次只挑构图和配色」。只问用途或要求部署时，助手会先说明项目或检查环境。
+</div>
 
-1. **选参考。** 一屏一张，**← 留下、→ 跳过、Z 撤销、空格放大或收起**。默认依次看任务表达、构图、画风、原图配色、成套色板、图标和字体。每类至少 20 个不同的可预览候选。同一类连续看，也能手动换类、提前结束或下次续选。
-2. **核对选择。** 点击「结束筛选」，回到原对话说「选好了」。助手按类别总结你给这张图选了什么，然后停下。只留构图就只借鉴构图。
-3. **出稿与修改。** 说「按这些选择画第一稿」。左选草稿后可拿到 SVG、可编辑 PowerPoint 和 Figma 可导入的图层 JSON。继续说「保留颜色，只换排版」，可以反复改稿。
-4. **决定下次沿用什么。** 例如「这版定稿，以后画方法图沿用这版构图和字体」。助手只把你指定的方面绑定到这份定稿。
+<br/>
 
-选图与绘制需要 Node.js 22+，无需另配模型密钥。内置 12 张原有作品、20 张操作示意图、24 套色板、24 份字体样张和多系列图标。[接入自己的图库](docs/AGENT_GUIDE.md#接手与启动)后，候选不足时用标明来源的离线示例补齐。导出后编辑文字需要本机有对应字体。图库、投票和稿件保存在本机，对话材料由你所用的助手处理。
+![FigureAtlas — From AI-Slop First Draft to Editable Top-Venue Figure](media/showcase/evolution-banner.png)
 
-## 需要进一步了解绘制与评审时
+<p align="center">
+  <em>Every figure below was built through the exact same workflow and exported with <strong>0 overlaps, 0 contrast warnings</strong> into native editable PowerPoint, SVG, and Figma layers.</em><br/>
+  Read the unvarnished <a href="docs/WALKTHROUGH.md"><strong>English Walkthrough</strong></a> · <a href="docs/WALKTHROUGH_ZH.md"><strong>中文完整实录</strong></a> · Try the <a href="showcase.html"><strong>Interactive Split-Slider Proof Sheet</strong></a>
+</p>
 
-以下是独立的双稿工具，仅在明确要求时使用。对话选图台的定稿复用操作见[助手指南](docs/AGENT_GUIDE.md#记忆范围)。
+---
 
-- **规划与绘制**　已有步骤时直接绘图。只有任务描述时，规划器先整理提纲。绘图程序为每份稿件创建具名图层，检查文字和布局。
-- **评审与选择**　默认在本机检查。启用模型后，三位评审分别从内容、布局和风格出发，读取两稿的摘要，返回选择与理由。先比较本机发现的问题数，数量相同再看多数票。
-- **保留修改**　确认参考只规定这次可以借鉴什么。定稿后用 `accept` 保存采纳的修改，下次通过 `--memory` 读取。
+## Live Editable Showcase (Download & Edit Directly in PPTX / Figma)
 
-[可编辑的技术图](docs/GALLERY.md#可编辑架构图) · [PowerPoint 源稿](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/architecture.pptx) · [SVG](samples/architecture.svg) · [Figma 图层 JSON](samples/architecture.json)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="media/showcase/v4_1-final.png"><img src="media/showcase/v4_1-final.png" alt="FigureAtlas Method Overview v4.1"/></a>
+      <p align="center">
+        <strong>FigureAtlas Method Overview</strong><br/>
+        <sub>Asymmetric 2-over-1 clockwise loop · borderless islands · 9 native color vector characters · 0 warnings</sub><br/>
+        <a href="media/showcase/figureatlas-method.pptx">PowerPoint (.pptx)</a> ·
+        <a href="media/showcase/figureatlas-method.svg">SVG</a> ·
+        <a href="media/showcase/figureatlas-method.scene.json">Figma JSON</a> ·
+        <code>alan-clockwise-loop</code>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="media/showcase/icml-specdec-final.png"><img src="media/showcase/icml-specdec-final.png" alt="Speculative Decoding ICML 2023 Oral Redraw"/></a>
+      <p align="center">
+        <strong>Speculative Decoding (ICML 2023 Oral Redraw)</strong><br/>
+        <sub>One-shot result after 40 pure-image swipes · exact ICML 2023 curve &amp; formulas · 0 warnings</sub><br/>
+        <a href="media/showcase/icml-specdec.pptx">PowerPoint (.pptx)</a> ·
+        <a href="media/showcase/icml-specdec.svg">SVG</a> ·
+        <a href="media/showcase/icml-specdec.scene.json">Figma JSON</a> ·
+        <code>alan-analytical-dual</code>
+      </p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Why FigureAtlas?
+
+| Pain Point in Typical AI Drawing | How FigureAtlas Solves It |
+| :--- | :--- |
+| **Prompt guessing** — describing visual taste in text almost always misses the mark | **2-minute pure-image picker** (`← Keep` / `→ Skip`, 40 cards, zero caption noise) + **Keep vs. Skip 4-angle visual attribution** |
+| **Rigid 1-2-3-4 nested boxes** — LLMs default to flat columns and tiny grey text | **Explicit skeleton anchoring** directly from your kept layout picks + clean borderless / hairline precision primitives |
+| **Uneditable bitmaps** — fixing one typo means regenerating the entire image | **100% structured vector scenes** exported simultaneously to **SVG, 2× PNG, native editable PPTX, and Figma named layers** |
+| **Silent style drift** — one-off drafts pollute your future figures | **Strict 3-stage gate** (Wireframe → Color QA → 0-Warning Export) + **opt-in local memory** saved only when you confirm |
+
+---
+
+## What's Bundled Out of the Box
+
+| Bundled Offline Asset | Scale | What You Get Immediately |
+| :--- | :--- | :--- |
+| **Caption-Free Top-Venue Figures** | **11,961** | Spanning 11,691 NeurIPS / ICML / ICLR / CVPR papers (tagged by method, teaser, motivation, experiment); pure visual judgment with zero caption clutter |
+| **Open-License Vector Icons** | **5,120** | 27 categories (incl. 1,164 colorful Microsoft Fluent &amp; 294 character icons); **5,038 export as native editable vector shapes** in PPTX &amp; Figma |
+| **Palettes &amp; Typography** | **360 + 24** | 360 curated palettes &amp; 24 font specimens; compare 2–3 themes directly on your real figure wireframe instead of abstract color dots |
+| **Optional Style Presets** | **3** | 2 battle-tested author reference styles + 1 classic hairline journal alternative ready for 10-second try-outs |
+
+---
+
+## Quick Start in 60 Seconds
+
+### 1. Shallow Clone (Zero `npm install`, Zero API Keys)
+
+Because the full 11,961-figure offline reference atlas is bundled directly in the repo (~920 MB), use `--depth 1` for a fast download:
+
+```sh
+git clone --depth 1 https://github.com/AlanYu04/FigureAtlas.git
+cd FigureAtlas
+```
+
+**Requirements:** macOS, Windows, or Linux with **Node.js 22+** and any local Chrome / Chromium / Edge browser.
+
+### 2. Ask Your AI Assistant to Draw
+
+Open the repo in **Claude Code, Codex, Cursor, Antigravity**, or any file-capable AI agent (it automatically reads [AGENTS.md](AGENTS.md) and [skills/figure-atlas/SKILL.md](skills/figure-atlas/SKILL.md)) and send:
+
+> Read `skills/figure-atlas/SKILL.md` first. Using my paper draft, let's build a method overview figure—start the picker so I can choose visual references first.
+
+### 3. Follow the 3-Stage Flow
+
+1. **Swipe 40 pure images (~2 min)** — The agent launches an isolated local picker on a free port (`layout`, `style`, `colors`, `icons` × 10). Use **`←` Keep · `→` Skip · `Z` Undo · `Space` Zoom**, then reply *"done"*.
+2. **Review Keep vs. Skip attribution** — The agent generates a visual Keep-vs-Skip sheet, explains what you preferred and rejected across 4 angles, and locks onto a specific asymmetric skeleton you kept.
+3. **Inspect & export 4 editable formats** — Runs **Stage 1 Wireframe → Stage 2 Full Color & Visual QA → Stage 3 Automated Overlap & Contrast Gate**, delivering **SVG, 2× PNG, native PPTX, and Figma Layers JSON**.
+
+---
+
+## Optional Pre-Stored Style Presets (Reference Only — Your Votes Always Win)
+
+Want a 10-second starting point without swiping first? FigureAtlas ships **3 opt-in reference presets** in [`presets/`](presets/index.json). **Author presets are strictly optional starting references—whenever you use the picker or specify your own taste, your preferences always take priority.**
+
+| Preset ID | Style Summary | Reference Proof |
+| :--- | :--- | :--- |
+| `alan-clockwise-loop` | **Author Ref 1 · Borderless Clockwise Loop** — 2-over-1 evolution loop, zero outer strokes, bold legible ink, dense mechanisms, restrained 2+1 palette &amp; color Fluent icons | [PNG](media/showcase/v4_1-final.png) · [PPTX](media/showcase/figureatlas-method.pptx) |
+| `alan-analytical-dual` | **Author Ref 2 · Analytical Curve + Dual-Case Flow** — left exact math/gain column + right dual parallel lanes + unified state legend | [PNG](media/showcase/icml-specdec-final.png) · [PPTX](media/showcase/icml-specdec.pptx) |
+| `classic-journal-clean` | **Alternative · Classic Hairline Minimal** — pure white ground, 1px slate hairlines, single muted accent, clean monochrome line icons for Nature/Science aesthetics | [SVG](samples/architecture.svg) |
+
+> **Instant try-out prompt:** *"List built-in style presets and use `alan-analytical-dual` as an optional starting reference to draft my method figure."*
+
+---
+
+## Targeted Single-Layer Revisions
+
+Every text label, island, arrow, and vector icon is exported as a named layer—change one element without touching anything else. Try it on the bundled coastal map sample ([PPTX](samples/coast.pptx) · [SVG](samples/coast.svg) · [Scene JSON](samples/coast.json) · [Figma Plugin Guide](figma/README.md)):
+
+> Open `samples/coast.json`, change only the upper route and its arrowhead to `#7650B2`, keep the dash pattern and every other layer untouched, and export SVG, PPTX, and Figma layers.
+
+---
+
+## Advanced Tools & Documentation
 
 <details>
-<summary>展开查看各模块传递的消息</summary>
+<summary>Expand: full test self-check, manual board.html workbench, CLI commands, and documentation index</summary>
 
-| 环节 | 传递的内容 |
-| --- | --- |
-| [选材](tools/brief.js) | 确认的清单生成绘图说明和风格提示。只选配色时，构图和字体不会跟着进入提示。 |
-| [规划](src/pilot.js) | 任务 `brief`、用途 `role`、必留文字 `required` 和风格摘要生成标题 `title` 与步骤 `steps`。已有步骤时直接绘制。 |
-| [绘制与检查](src/team.js) | 两套布局分别生成具名图层，检查文字、边界、对比度和分组。 |
-| [并行评审](src/council.js) | 评审读取提纲、画布、文字框位置和问题数等摘要，各自返回 `choice` 与 `reason`。本地问题较少的一稿优先，问题数相同再按多数票推荐。 |
-| [作者采纳](tools/create.js) | 作者选择并修改图稿后，用 `accept` 把布局、色彩和图标关联留给下次同类任务。 |
+- **Verify your environment:** `node --test tests/*.test.js` (339/339 automated tests covering picker gates, presets, precision primitives, PPTX/SVG/Figma export, and single-layer edits)
+- **CLI quick reference:**
+  ```sh
+  node tools/studio-draw.js presets                                      # List optional style presets
+  node tools/studio-draw.js start .private/my-fig --role "方法" --brief "..."
+  node tools/studio-draw.js gate .private/my-fig                         # Auto-finish + Keep-vs-Skip sheet
+  node tools/studio-draw.js icons "robot" --color-only                   # Search 5,038 native vector icons
+  ```
+- **Manual composition workbench:** Open `board.html` directly in your browser (see [Workbench Guide](docs/BOARD.md))
+- **Documentation index:**
+  - [Real 4-Round Walkthrough (EN)](docs/WALKTHROUGH.md) · [中文完整实录 (ZH)](docs/WALKTHROUGH_ZH.md) · [Interactive Showcase](showcase.html)
+  - [Agent Conventions](AGENTS.md) · [Skill Specification](skills/figure-atlas/SKILL.md) · [Agent CLI Guide](docs/AGENT_GUIDE.md)
+  - [Editable Gallery](docs/GALLERY.md) · [5,120 Vector Icons](docs/VECTORS.md) · [Palettes](docs/PALETTES.md) · [Custom Library Expansion](docs/PRIVATE_LIBRARY.md) · [API Reference](docs/API.md) · [Changelog](docs/CHANGELOG.md)
 
 </details>
 
-## 可选的手动编辑方式
+---
 
-打开 `board.html`，点 **试画风 → 自由组合**。在图下改步骤和说明，点图标换素材。可以让中间几步并行，也可以按顺序画。构图、配色、字体、图标外形、密度与图名都能单独调整。
+## Privacy & Licenses
 
-想保留原来的配色和图标，只换构图？在「用一句话改画风」输入「换个排版，其他不动」，检查建议后点「预览改动」。两份候选都可查看。当前稿能直接下载 SVG、可编辑 PowerPoint、Figma 图层和可再次打开的任务 JSON。浏览器中的渲染与反馈识别都在本机运行。
+Your picker votes, confirmed preferences, and unpublished manuscript drafts stay strictly local in isolated directories and are never uploaded automatically.
 
-[查看组合与导出指南](docs/BOARD.md#自由组合) · [试用并行评审任务](samples/mix-review.json)
-
-手动工作台还可查看[自然图谱](samples/styles/field.svg)、[期刊版画](samples/styles/press.svg)和[工程轴测](samples/styles/studio.svg)，或使用[逐项审核](docs/BOARD.md#方法图逐项审核)。这些入口供已有工作台用户使用，对话选图统一走[原生选图台](docs/AGENT_GUIDE.md#用对话带着作者选图)。
-
-## 试着只改一条航线
-
-[下载海图 PowerPoint](https://github.com/AlanYu04/FigureAtlas/raw/refs/heads/main/samples/coast.pptx) · [预览 SVG](samples/coast.svg) · [获取图层 JSON](samples/coast.json) · [导入 Figma](figma/README.md)
-
-把项目目录交给 Codex、Gemini 或其他能读写文件的智能体，发出这条指令。
-
-> 先读 docs/AGENT_GUIDE.md。打开 samples/coast.json，把上方航线和它的箭头换成紫色 #7650B2，保留虚线和位置。其他对象原样保留。给我修改前后的 SVG、可编辑 PPTX 和 Figma 导入文件。
-
-也可以在项目根目录用 Node.js 22 直接完成。已有图稿可离线编辑和导出，无需 Skydive、模型密钥或安装 npm 依赖。
-
-```sh
-node tools/deliver.js samples/coast.json original
-node tools/edit.js original/figure.scene.json 'Upper route' stroke '#7650B2' | \
-  node tools/edit.js - 'North arrowhead' fill '#7650B2' | \
-  node tools/deliver.js - revised
-```
-
-比较 `original` 和 `revised` 两个新目录。用 `figure.pptx` 修改形状和文本框，用 `figure.svg` 排版。下次改图时交给智能体 `figure.scene.json`，也可以用 Figma 插件导入。检查建议保存在 `review.json`。
-
-[从一段文字构思新图](docs/AGENT_GUIDE.md#从纯文字开始) · [同一任务的两种构图](docs/GALLERY.md#两种构图) · [看 10 秒分层动画](media/orbit.mp4?raw=true)
-
-## 让下一张图更像你
-
-- **续选。** 回到原对话说「继续选上次的方法图」。助手会核对已保存的类别和进度。旧版[快筛](docs/START.md)按键方向不同，请用原选图台链接。
-- **找素材。** 搜索火焰、雪花、小熊和机器人。[5,120 个 SVG](docs/VECTORS.md) 分 27 类，其中 5,038 个支持原生分层导出。[参考检索](docs/PAPERS.md) 支持 arXiv 和 Crossref。
-- **分工改稿。** 可配置模型负责规划、布局、颜色与语义评审。本地程序负责图层、导出和格式检查，作者决定哪些修改值得采用。[模型配置](docs/AGENT_GUIDE.md#从纯文字开始)
-
-个人图库和手选记录默认留在本机。联网检索发送查询条件，`direct` 会向指定模型服务发送任务、必要原文、可选风格摘要和生成的图层。使用外部智能体前请确认它的文件访问范围。
-
-[参与贡献](.github/CONTRIBUTING.md) · [接口](docs/API.md) · [第三方素材许可](licenses/)。项目代码许可证尚未选定。
+[Contributing](.github/CONTRIBUTING.md) · [Third-Party Asset Licenses](licenses/) · [Docs Directory](docs/README.md)

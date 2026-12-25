@@ -165,3 +165,32 @@ test('studio-draw CLI supports compact one-command start/stop, Keep-vs-Skip gate
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('studio-draw CLI lists optional author style presets and loads preset cleanly via gate --preset', () => {
+  const cli = path.join(root, 'tools', 'studio-draw.js');
+  const listed = JSON.parse(execFileSync(process.execPath, [cli, 'presets'], { encoding: 'utf8' }));
+  assert.equal(listed.ok, true);
+  assert.ok(listed.count >= 3, 'should ship at least 3 optional reference presets');
+  const ids = listed.presets.map(p => p.id);
+  assert.ok(ids.includes('alan-clockwise-loop'));
+  assert.ok(ids.includes('alan-analytical-dual'));
+  assert.ok(ids.includes('classic-journal-clean'));
+  assert.ok(listed.presets.every(p => p.optionalReference === true));
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fa-preset-'));
+  try {
+    const gated = JSON.parse(execFileSync(process.execPath, [cli, 'gate', tmp, '--preset', 'alan-analytical-dual'], { encoding: 'utf8' }));
+    assert.equal(gated.ok, true);
+    assert.equal(gated.mode, 'preset-reference');
+    assert.equal(gated.optionalReference, true);
+    assert.equal(gated.presetId, 'alan-analytical-dual');
+    assert.ok(fs.existsSync(path.join(tmp, 'brief-pack.json')));
+    const bp = JSON.parse(fs.readFileSync(path.join(tmp, 'brief-pack.json'), 'utf8'));
+    assert.equal(bp.preset.skeleton.pattern, 'left-analytical-column-right-dual-case-lanes');
+
+    const bad = spawnSync(process.execPath, [cli, 'gate', tmp, '--preset', 'nonexistent-style'], { encoding: 'utf8' });
+    assert.notEqual(bad.status, 0);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

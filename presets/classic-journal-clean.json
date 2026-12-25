@@ -1,0 +1,45 @@
+{
+  "id": "classic-journal-clean",
+  "name": "经典期刊 · 细线极简学术风（对照参考）",
+  "nameEn": "Classic Journal · Crisp Hairline Minimal",
+  "author": "FigureAtlas Built-in Alternative",
+  "optionalReference": true,
+  "disclaimer": "内置可选对照风格，适合偏爱纯白底、细描边与极简单色学术审美的作者；用户选图与指令永远优先。",
+  "bestFor": [
+    "Nature / Science / 传统工程与统计期刊风格的极简架构图",
+    "偏好克制细线框、纯白底面与无卡通元素的严谨论文插图"
+  ],
+  "skeleton": {
+    "pattern": "asymmetric-clean-zones-with-hairlines",
+    "description": "Pure white background with subtle 1px slate hairlines, structured two-tier flow or overview-plus-zoom hierarchy, minimal surface tinting, and crisp directional arrows.",
+    "avoid": ["heavy-thick-borders", "neon-gradients", "decorative-cartoon-clutter"]
+  },
+  "palette": {
+    "background": "#FFFFFF",
+    "ink": "#182433",
+    "secondaryInk": "#46596E",
+    "hairlineStroke": "#CBD5E1",
+    "softFill": "#F8FAFC",
+    "primaryAccents": ["#0F5E6B", "#1E4E8C"],
+    "ratioRule": "85%+ pure white canvas with 1px slate hairlines and a single dominant deep teal or navy accent."
+  },
+  "typography": {
+    "font": "Helvetica Neue",
+    "fallbackStack": "Helvetica Neue, Arial, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif",
+    "boldDefault": false,
+    "minFontPx": 14,
+    "zeroTinyGreySubtitles": true
+  },
+  "primitives": {
+    "borderMode": "hairline-1px",
+    "interStageArrows": "arrow",
+    "internalArrows": "sArrow",
+    "iconStyle": "monochrome-lucide-tabler",
+    "iconQueryHint": ""
+  },
+  "density": {
+    "targetWhitespace": 0.48,
+    "zeroBlankPlaceholders": true
+  },
+  "preview": "samples/architecture.svg"
+}
