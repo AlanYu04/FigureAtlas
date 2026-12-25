@@ -31,7 +31,7 @@
       "author": "FigureAtlas Built-in Alternative",
       "optionalReference": true,
       "recommendedRoles": ["方法", "动机", "实验"],
-      "preview": "samples/architecture.svg",
+      "preview": "media/navigation.svg",
       "summary": "纯白底板、1px 柔和细描边、克制单主色（深海蓝/墨青）、极简线框矢量图标；适合偏爱传统 Nature/Science 或极简线条风格的作者。",
       "summaryEn": "Pure white canvas, crisp 1px slate hairlines, restrained single accent hue, and clean monochrome line icons—built for authors who prefer classic journal minimalism over color islands."
     }

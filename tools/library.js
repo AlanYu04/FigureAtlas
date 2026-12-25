@@ -84,7 +84,7 @@ function examples(){
     ['samples/styles/field','从提纲到改稿','方法','分阶段','智能体、图标、并行评审、手写体、绘图','#075F5B #26558A #AD4523 #F3B64A','Chalkboard SE'],
     ['samples/styles/press','问答两稿的并行评审','方法','并行分支','智能体、检索、重排、风格、圆章','#67233C #305244 #C79143 #362631','Georgia'],
     ['samples/styles/studio','跨任务复用图层','方法','层级','问答、检索、框架、图标、轴测','#17449F #DB4E24 #087378 #202B44','Arial'],
-    ['samples/architecture','协作绘图架构','方法','分阶段','规划、智能体、评审、反馈','#253D3C #C78440 #00796D','Georgia'],
+    ['media/showcase/figureatlas-method','FigureAtlas 协作方法总览','方法','循环','选图、归因、精绘、审稿、导出','#1E5BB8 #C85E18 #156A5D','Avenir Next'],
     ['samples/orchestra','智能体如何绘制和校对蝴蝶','宣传首图','循环','智能体、评审、图层、插画','#163740 #CD4E32 #06766F','Arial'],
     ['samples/recall','相同观察下的两次决策','动机','对照','机器人、记忆、决策、动作','#233646 #EDB889 #B4DCDC','Arial'],
     ['samples/coast','海岛的两条航线','宣传首图','对照','地图、航行、路径、手写体','#253D3C #87C3D7 #C78440','Chalkboard SE'],
