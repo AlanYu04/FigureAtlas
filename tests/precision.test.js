@@ -141,6 +141,21 @@ test('studio-draw CLI supports compact one-command start/stop, Keep-vs-Skip gate
     const skipS1 = spawnSync(process.execPath, [cli, 'build', scriptPath, drawDir, '--stage', '2'], { encoding: 'utf8' });
     assert.notEqual(skipS1.status, 0);
 
+    // Build Stage 1 must be blocked until attest is recorded for real-picker votes
+    const unattested = spawnSync(process.execPath, [cli, 'build', scriptPath, drawDir, '--stage', '1'], { encoding: 'utf8' });
+    assert.equal(unattested.status, 2);
+
+    const attested = JSON.parse(execFileSync(process.execPath, [
+      cli, 'attest', drawDir,
+      '--skeleton', 'ref-keep-1',
+      '--layout', 'Two asymmetric borderless islands linked left-to-right',
+      '--palette', 'Clean white background with deep teal and restrained orange accents',
+      '--elements', 'Colorful Fluent icons paired with bold solid block arrows',
+      '--typography', 'Avenir Next bold titles with crisp dark ink body labels',
+    ], { encoding: 'utf8' }));
+    assert.equal(attested.ok, true);
+    assert.equal(attested.currentState, 'ATTRIBUTED');
+
     const s1 = JSON.parse(execFileSync(process.execPath, [cli, 'build', scriptPath, drawDir, '--stage', '1'], { encoding: 'utf8' }));
     assert.equal(s1.ok, true);
     assert.equal(s1.hardIssues, 0);

@@ -169,10 +169,10 @@
     // -------------------------------------------------------------------------
 
     // Borderless floating color island with whisper-soft shadow (zero harsh outer strokes!)
-    function island(iName, x, y, w, h, fill = '#E4F0FD', opts = {}) {
+    function island(iName, x, y, w, h, fill = '#F5F5F4', opts = {}) {
       const r = opts.r ?? 22;
       const shadow = opts.shadow !== false;
-      const shColor = opts.shadowColor || '#E9EEF4';
+      const shColor = opts.shadowColor || '#EAEAEA';
       const titleSize = opts.titleSize || Math.max(21, minFont + 7);
       group(iName, () => {
         if (shadow) rect(`${iName} Shadow`, x + (opts.dx ?? 5), y + (opts.dy ?? 7), w, h, shColor, r, 'none', 0);
@@ -337,7 +337,7 @@
     }
 
     function zone(zName, x, y, w, h, opts = {}) {
-      const fill = opts.fill || '#F4F8FC';
+      const fill = opts.fill || '#F6F6F5';
       const stroke = opts.stroke || 'none';
       const sw = opts.sw ?? (stroke === 'none' ? 0 : 1.8);
       const r = opts.r ?? 18;
@@ -545,7 +545,7 @@
       const sw = opts.sw ?? (stroke === 'none' ? 0 : 1.1);
       const r = opts.r ?? 4;
       const fills = opts.fills || null;
-      const defFill = opts.defaultFill || '#DCEEFB';
+      const defFill = opts.defaultFill || '#EFEFED';
       group(gName, () => {
         for (let rr = 0; rr < rows; rr++) {
           for (let cc = 0; cc < cols; cc++) {
