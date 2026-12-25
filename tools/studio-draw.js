@@ -1,15 +1,20 @@
 #!/usr/bin/env node
 'use strict';
-// Unified FigureAtlas pipeline CLI:
-//   start   -> One-command isolated picker launch (auto free port, anti-fatigue compact deck)
-//   gate    -> Auto-finish picker, enforce hard gate, extract BOTH kept & skipped votes,
-//              highlight layoutPicks, and render keep-vs-skip.png for 4-angle visual taste attribution
-//   icons   -> Search 5,038 native-ready vector icons (including 1,164 colorful Fluent icons)
-//   build   -> Enforce 3-stage progression (Stage 1 Wireframe -> Stage 2 Color+Icons -> Stage 3 Final SVG/PNG/PPTX/Figma)
-//   compare -> Render 2-3 palettes on the EXACT same layout into themes-compare.png
-//   render  -> Render any SVG to crisp 2x PNG via headless Chrome (or macOS qlmanage)
-//   stop    -> Stop an isolated task picker cleanly
-//   check   -> Inspect gate/stage/delivery status of a workspace
+// Deterministic FigureAtlas pipeline CLI (enforces PICKING -> GATED -> ATTRIBUTED -> STAGE1 -> STAGE2 -> STAGE3 -> ACCEPTED):
+//   presets       -> List optional author style reference presets
+//   start         -> One-command isolated picker launch (auto free port, anti-fatigue compact deck)
+//   gate          -> Auto-finish picker, enforce hard gate, emit brief-pack.json + keep-vs-skip.png
+//   attest        -> Record verified 4-axis keep-vs-skip visual attribution & kept layout anchor
+//   icons         -> Search 5,038 native-ready vector icons (including 1,164 colorful Fluent icons)
+//   build         -> Enforce 3-stage progression + Team.reviews + active anti-AI revision rules check
+//   compare       -> Render 2-3 palettes on the EXACT same layout into themes-compare.png
+//   rules         -> Manage and run the 6 anti-AI revision rules on any exported SVG
+//   accept        -> Explicitly save a STAGE3-verified style to long-term preferences (read-only during drafting)
+//   forget-style  -> Revoke a previously saved long-term style record
+//   styles        -> List saved long-term approved styles (read-only)
+//   status|check  -> Inspect workflow-state.json ledger, locked actions, and nextCommand
+//   render        -> Render any SVG to crisp 2x PNG via headless Chrome (or macOS qlmanage)
+//   stop          -> Stop an isolated task picker cleanly
 const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
@@ -23,22 +28,36 @@ const V = require(path.join(rootDir, 'src', 'craft', 'vectors'));
 const P = require(path.join(rootDir, 'src', 'craft', 'precision'));
 const Team = require(path.join(rootDir, 'src', 'export', 'team'));
 const PPTX = require(path.join(rootDir, 'src', 'export', 'pptx'));
+const Rules = require(path.join(rootDir, 'src', 'picker', 'rules'));
+const Workflow = require(path.join(rootDir, 'src', 'picker', 'workflow'));
 
 const COMPACT_AXES = ['layout', 'style', 'colors', 'icons'];
 const ALL_AXES = ['task', 'layout', 'style', 'colors', 'palette', 'icons', 'font'];
 
+class CliError extends Error {
+  constructor(message, exitCode = 1) {
+    super(message);
+    this.exitCode = exitCode;
+  }
+}
+
 const usage = [
   '用法:',
-  '  node tools/studio-draw.js presets                                                # 查看内置可选风格参考包（含作者预存风格）',
-  '  node tools/studio-draw.js start <workDir> --role <方法|动机|宣传首图|实验> --brief "<一句话图意>" [--keywords "词1,词2"] [--axes "layout,style,colors,icons" | all] [--per-axis 10]',
-  '  node tools/studio-draw.js gate <workDir> [--preset <风格ID>] [--bypass "<用户明确授权跳过原因>"] [--no-finish]',
-  '  node tools/studio-draw.js gate <pickerURL|sessionDir> <workDir> [--bypass "<原因>"] [--previews <dir>]',
-  '  node tools/studio-draw.js icons <关键词> [--category <分类>] [--color-only] [--limit 12]',
-  '  node tools/studio-draw.js build <script.js|scene.json> <workDir> --stage <1|2|3> [--wireframe] [--required "词1,词2"] [--allow-small-font]',
-  '  node tools/studio-draw.js compare <script.js> <workDir> --themes "t1,t2,t3"',
-  '  node tools/studio-draw.js render <input.svg> <output.png> [--scale 2]',
-  '  node tools/studio-draw.js stop <workDir>',
-  '  node tools/studio-draw.js check <workDir>',
+  '  node tools/figureatlas.js presets',
+  '  node tools/figureatlas.js start <workDir> --role <方法|动机|宣传首图|实验> --brief "<一句话图意>" [--keywords "词1,词2"] [--axes "layout,style,colors,icons" | all] [--per-axis 10]',
+  '  node tools/figureatlas.js gate <workDir> [--preset <风格ID>] [--bypass "<用户明确授权原因>"] [--no-finish]',
+  '  node tools/figureatlas.js gate <pickerURL|sessionDir> <workDir> [--bypass "<原因>"] [--previews <dir>]',
+  '  node tools/figureatlas.js attest <workDir> --skeleton "<keptId>" --layout "..." --palette "..." --elements "..." --typography "..." [--viewed "keep-vs-skip.png,anchor.webp"]',
+  '  node tools/figureatlas.js build <script.js|scene.json> <workDir> --stage <1|2|3> [--wireframe] [--required "词1,词2"] [--strict-rules] [--allow-small-font]',
+  '  node tools/figureatlas.js compare <script.js> <workDir> --themes "t1,t2,t3"',
+  '  node tools/figureatlas.js rules <list|add|remove|check> [args...]',
+  '  node tools/figureatlas.js accept <workDir> --author-confirm "<作者确认原话>" [--scope "layout,palette,font"] [--name "<风格名>"]',
+  '  node tools/figureatlas.js forget-style <styleId>',
+  '  node tools/figureatlas.js styles',
+  '  node tools/figureatlas.js status <workDir>',
+  '  node tools/figureatlas.js icons <关键词> [--category <分类>] [--color-only] [--limit 12]',
+  '  node tools/figureatlas.js render <input.svg> <output.png> [--scale 2]',
+  '  node tools/figureatlas.js stop <workDir>',
 ].join('\n');
 
 function loadPresetIndex() {
@@ -49,11 +68,11 @@ function loadPresetIndex() {
 
 function loadPreset(id) {
   const clean = String(id || '').trim();
-  if (!/^[a-z0-9-]+$/i.test(clean)) throw Error(`非法风格 ID: ${clean}`);
+  if (!/^[a-z0-9-]+$/i.test(clean)) throw new CliError(`非法风格 ID: ${clean}`, 1);
   const filePath = path.join(rootDir, 'presets', `${clean}.json`);
   if (!fs.existsSync(filePath)) {
     const avail = loadPresetIndex().presets.map(p => p.id).join(', ');
-    throw Error(`未找到预存风格 "${clean}"。可用可选风格参考: ${avail || '(无)'}`);
+    throw new CliError(`未找到预存风格 "${clean}"。可用可选风格参考: ${avail || '(无)'}`, 1);
   }
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
@@ -75,26 +94,39 @@ function sha256(data) {
 function parseFlags(argv) {
   const pos = [];
   const flags = {};
+  const multi = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a.startsWith('--')) {
-      const key = a.slice(2);
-      const next = argv[i + 1];
-      if (!next || next.startsWith('--')) {
-        flags[key] = true;
+    if (a.startsWith('--') && a.length > 2) {
+      const eq = a.indexOf('=');
+      let key, val;
+      if (eq > 2) {
+        key = a.slice(2, eq);
+        val = a.slice(eq + 1);
       } else {
-        flags[key] = next;
-        i++;
+        key = a.slice(2);
+        const next = argv[i + 1];
+        if (next === undefined || next.startsWith('--')) {
+          val = true;
+        } else {
+          val = next;
+          i++;
+        }
       }
+      if (!multi[key]) multi[key] = [];
+      multi[key].push(val);
+      flags[key] = val;
     } else {
       pos.push(a);
     }
   }
+  flags._multi = multi;
   return { pos, flags };
 }
 
 function splitList(val) {
   if (!val || val === true) return [];
+  if (Array.isArray(val)) return val.flatMap(v => splitList(v));
   return String(val).split(/[,，、;；]+/).map(s => s.trim()).filter(Boolean);
 }
 
@@ -198,7 +230,7 @@ function renderSvgToPng(svgPath, pngPath, scale = 2) {
       return { renderer: 'qlmanage', width, height };
     }
   }
-  throw Error('未找到可用的 SVG 渲染器（请安装 Chrome / Chromium / Edge，或通过环境变量 FIGUREATLAS_CHROME 指定浏览器路径）');
+  throw new CliError('未找到可用的 SVG 渲染器（请安装 Chrome / Chromium / Edge，或通过环境变量 FIGUREATLAS_CHROME 指定浏览器路径）', 1);
 }
 
 function findFreePort() {
@@ -245,15 +277,15 @@ async function agentHttp(urlBase, body) {
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(10000),
   });
-  if (!res.ok) throw Error(`选图台请求失败 (HTTP ${res.status})`);
+  if (!res.ok) throw new CliError(`选图台请求失败 (HTTP ${res.status})`, 1);
   const data = await res.json();
-  if (data.error) throw Error(data.error);
+  if (data.error) throw new CliError(data.error, 1);
   return data;
 }
 
 async function cmdStart(pos, flags) {
   const [workDir] = pos;
-  if (!workDir) throw Error(usage);
+  if (!workDir) throw new CliError(usage, 1);
   const absWork = path.resolve(workDir);
   const studioDir = path.join(absWork, 'studio');
   fs.mkdirSync(studioDir, { recursive: true, mode: 0o700 });
@@ -291,7 +323,6 @@ async function cmdStart(pos, flags) {
   fs.closeSync(logOut);
   fs.closeSync(logErr);
 
-  // Wait for picker HTTP readiness
   let ready = false;
   for (let i = 0; i < 40; i++) {
     try {
@@ -302,10 +333,9 @@ async function cmdStart(pos, flags) {
   }
   if (!ready) {
     try { process.kill(child.pid); } catch {}
-    throw Error(`选图台启动超时，请检查 ${path.join(absWork, 'picker.err')}`);
+    throw new CliError(`选图台启动超时，请检查 ${path.join(absWork, 'picker.err')}`, 1);
   }
 
-  // Push compact learn brief immediately
   const st0 = await agentHttp(url);
   const learnPayload = { role, brief, axes: axesArg, perAxis };
   if (keywords.length) learnPayload.keywords = keywords;
@@ -327,6 +357,8 @@ async function cmdStart(pos, flags) {
     startedAt: new Date().toISOString(),
   };
   fs.writeFileSync(path.join(absWork, 'picker.json'), JSON.stringify(meta, null, 2) + '\n', { mode: 0o600 });
+  const state = Workflow.recordPicking(absWork, meta);
+  const footer = Workflow.guidance(absWork, state.currentState);
 
   console.log(JSON.stringify({
     ok: true,
@@ -340,16 +372,22 @@ async function cmdStart(pos, flags) {
     sections: st1.sections,
     totalCards: (st1.sections || []).reduce((s, x) => s + x.total, 0),
     sshTunnelHint: `ssh -fNT -L 127.0.0.1:${port}:127.0.0.1:${port} <your-remote-host>`,
-    nextStep: `请把 ${url} 发给作者选图，停下等作者回复「选好了/结束了」，然后执行 node tools/studio-draw.js gate "${absWork}"。`,
+    nextStep: `请把 ${url} 发给作者选图，停下等作者回复「选好了/结束了」，然后执行 node tools/figureatlas.js gate "${absWork}"。`,
+    ...footer,
   }, null, 2));
 }
 
 function cmdStop(pos) {
   const [workDir] = pos;
-  if (!workDir) throw Error('用法: node tools/studio-draw.js stop <workDir>');
-  const metaPath = path.join(path.resolve(workDir), 'picker.json');
+  if (!workDir) throw new CliError('用法: node tools/figureatlas.js stop <workDir>', 1);
+  const absWork = path.resolve(workDir);
+  const metaPath = path.join(absWork, 'picker.json');
+  const state = Workflow.readState(absWork);
+  const packPath = path.join(absWork, 'brief-pack.json');
+  const pack = fs.existsSync(packPath) ? JSON.parse(fs.readFileSync(packPath, 'utf8')) : null;
+  const footer = Workflow.guidance(absWork, state?.currentState || null, pack);
   if (!fs.existsSync(metaPath)) {
-    console.log(JSON.stringify({ ok: true, stopped: false, reason: '未找到 picker.json' }));
+    console.log(JSON.stringify({ ok: true, stopped: false, reason: '未找到 picker.json', ...footer }, null, 2));
     return;
   }
   const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
@@ -357,7 +395,7 @@ function cmdStop(pos) {
   if (meta.pid) {
     try { process.kill(meta.pid, 'SIGTERM'); stopped = true; } catch {}
   }
-  console.log(JSON.stringify({ ok: true, stopped, pid: meta.pid, port: meta.port }));
+  console.log(JSON.stringify({ ok: true, stopped, pid: meta.pid, port: meta.port, ...footer }, null, 2));
 }
 
 function readSessionFile(sessionPath) {
@@ -438,16 +476,15 @@ function renderKeepVsSkipSheet(kept, skipped, outPng) {
     .b{padding:1px 7px;border-radius:999px;font-size:11px;color:#fff}
     .b.k{background:#0E7C6B} .b.s{background:#C93D34}
   </style></head><body>
-    <h2 class="k">KEPT (${kept.length} total, showing ${kList.length}) — Study layout skeleton, colors & visual rhythm</h2>
+    <h2 class="k">KEPT (${kept.length} total, showing ${kList.length}) — Study layout skeleton, colors &amp; visual rhythm</h2>
     <div class="g">${kList.map(x => card(x, 'k')).join('')}</div>
-    ${sList.length ? `<h2 class="s">SKIPPED (${skipped.length} total, showing ${sList.length}) — Identify rejected anti-patterns & pitfalls</h2>
+    ${sList.length ? `<h2 class="s">SKIPPED (${skipped.length} total, showing ${sList.length}) — Identify rejected anti-patterns &amp; pitfalls</h2>
     <div class="g">${sList.map(x => card(x, 's')).join('')}</div>` : ''}
   </body></html>`;
   return renderHtmlToPng(html, outPng, 1360, Math.min(2400, height), 1);
 }
 
 async function cmdGate(pos, flags) {
-  // Support both `gate <workDir>` (reads picker.json) and `gate <url|sessionDir> <workDir>`
   let target = pos[0], workDir = pos[1];
   let pickerMeta = null;
   if (pos.length === 1 && pos[0]) {
@@ -459,10 +496,10 @@ async function cmdGate(pos, flags) {
     } else if (flags.bypass || flags.preset) {
       target = 'none';
     } else {
-      throw Error(`未在 ${workDir} 找到 picker.json；请先运行 start 或使用 --preset <风格ID> 或传入 <pickerURL|sessionDir> <workDir>`);
+      throw new CliError(`未在 ${workDir} 找到 picker.json；请先运行 start 或使用 --preset <风格ID> 或传入 <pickerURL|sessionDir> <workDir>`, 2);
     }
   }
-  if (!target || !workDir) throw Error(usage);
+  if (!target || !workDir) throw new CliError(usage, 1);
   const absWork = path.resolve(workDir);
   fs.mkdirSync(absWork, { recursive: true, mode: 0o700 });
 
@@ -470,6 +507,8 @@ async function cmdGate(pos, flags) {
     const pJson = path.join(absWork, 'picker.json');
     if (fs.existsSync(pJson)) pickerMeta = JSON.parse(fs.readFileSync(pJson, 'utf8'));
   }
+
+  const revisionRules = Rules.brief({ project: flags.project || null, file: flags['rules-file'] });
 
   if (flags.preset) {
     const preset = loadPreset(flags.preset);
@@ -480,7 +519,7 @@ async function cmdGate(pos, flags) {
       preset.palette?.semanticAccent,
     ].filter(Boolean);
     const pack = {
-      version: 2,
+      version: 3,
       mode: 'preset-reference',
       optionalReference: true,
       presetId: preset.id,
@@ -494,6 +533,7 @@ async function cmdGate(pos, flags) {
       picks: [],
       skipped: [],
       palette: pal,
+      revisionRules,
       profile: {
         prefer: [],
         avoid: preset.skeleton?.avoid || [],
@@ -504,6 +544,25 @@ async function cmdGate(pos, flags) {
     pack.gateToken = sha256(JSON.stringify(pack)).slice(0, 24);
     const packPath = path.join(absWork, 'brief-pack.json');
     fs.writeFileSync(packPath, JSON.stringify(pack, null, 2) + '\n', { mode: 0o600 });
+
+    const autoAttr = {
+      version: 1,
+      mode: 'preset-auto',
+      gateToken: pack.gateToken,
+      briefPackSha256: Workflow.sha256File(packPath),
+      skeleton: preset.skeleton?.pattern || preset.id,
+      axes: {
+        layout: `Preset ${preset.id}: ${preset.skeleton?.pattern || preset.name}`,
+        palette: `Preset palette: ${pal.join(', ') || 'neutral + restrained accents'}`,
+        elements: preset.elements?.summary || 'Preset vector composition baseline',
+        typography: `Font ${preset.typography?.font || 'Avenir Next'}`,
+      },
+      viewed: preset.preview ? [path.join(rootDir, preset.preview)] : [],
+      attestedAt: new Date().toISOString(),
+    };
+    const state = Workflow.recordGate(absWork, pack, autoAttr);
+    const footer = Workflow.guidance(absWork, state.currentState, pack);
+
     console.log(JSON.stringify({
       ok: true,
       blocked: false,
@@ -516,16 +575,15 @@ async function cmdGate(pos, flags) {
       gateToken: pack.gateToken,
       role,
       palette: pack.palette,
-      nextStep: `已载入可选预存参考风格「${preset.name}」（仅作起步参考，作者随时可在对话中覆盖任何细节）。请先查看示例预览 ${preset.preview || ''} 吃透骨架与色阶，再按 Stage 1 -> Stage 2 -> Stage 3 绘制。`,
+      revisionRulesCount: revisionRules.count,
+      nextStep: `已载入可选预存参考风格「${preset.name}」。请按 Stage 1 -> Stage 2 -> Stage 3 依次推进。`,
+      ...footer,
     }, null, 2));
     return;
   }
 
   if (flags.bypass) {
-    const reason = String(flags.bypass).trim();
-    if (reason.length < 4 || reason === 'true') {
-      throw Error('使用 --bypass 必须写明用户的明确授权原因');
-    }
+    const reason = Workflow.validateBypassReason(flags.bypass);
     let status = null;
     if (target !== 'none' && /^https?:\/\//i.test(target)) {
       try { status = await agentHttp(target); } catch {}
@@ -533,7 +591,7 @@ async function cmdGate(pos, flags) {
     const role = flags.role || status?.role || '方法';
     const prof = status?.profiles?.[role] || {};
     const pack = {
-      version: 2,
+      version: 3,
       mode: 'explicit-bypass',
       bypassReason: reason,
       createdAt: new Date().toISOString(),
@@ -545,26 +603,53 @@ async function cmdGate(pos, flags) {
       picks: status?.picks || [],
       skipped: [],
       palette: extractPalette(status?.picks, prof),
+      revisionRules,
       profile: {
         prefer: prof.prefer || [],
         avoid: prof.avoid || [],
         font: prof.mix?.font || prof.priorStyle?.font || 'Avenir Next',
         density: prof.mix?.density || 'regular',
       },
-      nextStep: '已记录用户明确授权跳过选图。请按三阶段流程绘制：stage 1 -> 肉眼查看 stage1.png -> stage 2 -> 肉眼查看 stage2.png -> stage 3。',
+      nextStep: '已记录用户明确授权跳过选图。请严格按三阶段流程推进：stage 1 -> 看图 -> stage 2 -> 看图 -> stage 3。',
     };
     pack.gateToken = sha256(JSON.stringify({ mode: pack.mode, reason, at: pack.createdAt })).slice(0, 24);
     const outPath = path.join(absWork, 'brief-pack.json');
     fs.writeFileSync(outPath, JSON.stringify(pack, null, 2) + '\n', { mode: 0o600 });
-    console.log(JSON.stringify({ ok: true, mode: pack.mode, briefPack: outPath, gateToken: pack.gateToken, palette: pack.palette, profile: pack.profile }, null, 2));
+
+    const autoAttr = {
+      version: 1,
+      mode: 'bypass-auto',
+      gateToken: pack.gateToken,
+      briefPackSha256: Workflow.sha256File(outPath),
+      skeleton: 'explicit-bypass',
+      axes: {
+        layout: `Explicit author bypass: ${reason}`,
+        palette: `Palette baseline: ${pack.palette.join(', ') || 'neutral white + restrained accents'}`,
+        elements: 'Author-directed custom diagram elements',
+        typography: `Font ${pack.profile.font}`,
+      },
+      viewed: [],
+      attestedAt: new Date().toISOString(),
+    };
+    const state = Workflow.recordGate(absWork, pack, autoAttr);
+    const footer = Workflow.guidance(absWork, state.currentState, pack);
+
+    console.log(JSON.stringify({
+      ok: true,
+      mode: pack.mode,
+      briefPack: outPath,
+      gateToken: pack.gateToken,
+      palette: pack.palette,
+      profile: pack.profile,
+      revisionRulesCount: revisionRules.count,
+      ...footer,
+    }, null, 2));
     return;
   }
 
-  // Fetch status from live URL or session file
   let status, sessionObj = null, sessionDir = null;
   if (/^https?:\/\//i.test(target)) {
     status = await agentHttp(target);
-    // Auto-finish guided session if user already voted and hasn't clicked "结束筛选" yet (unless --no-finish)
     if (!flags['no-finish'] && status.phase === 'references' && Number(status.seen || 0) > 0 && status.learn && Array.isArray(status.sections) && status.sections.length > 0) {
       try { status = await agentHttp(target, { command: 'finish', data: {}, revision: status.revision }); } catch {}
     }
@@ -574,7 +659,7 @@ async function cmdGate(pos, flags) {
     }
   } else {
     sessionObj = readSessionFile(target);
-    if (!sessionObj) throw Error(`无法读取会话文件: ${target}`);
+    if (!sessionObj) throw new CliError(`无法读取会话文件: ${target}`, 1);
     sessionDir = path.dirname(sessionObj.file);
     const raw = sessionObj.data;
     const job = raw.job || {};
@@ -590,7 +675,6 @@ async function cmdGate(pos, flags) {
   }
 
   const picksRaw = Array.isArray(status.picks) ? status.picks : [];
-  // Deduplicate picks by (axis, id)
   const seenPickKey = new Set();
   const picks = [];
   for (const p of picksRaw) {
@@ -604,6 +688,8 @@ async function cmdGate(pos, flags) {
   const hasSelections = picks.length > 0 && seen > 0;
 
   if (!finished && !hasSelections) {
+    const curState = Workflow.readState(absWork)?.currentState || 'PICKING';
+    const footer = Workflow.guidance(absWork, curState);
     console.log(JSON.stringify({
       ok: false,
       blocked: true,
@@ -612,6 +698,7 @@ async function cmdGate(pos, flags) {
       picks: picks.length,
       reason: '选图门禁未通过：作者尚未在选图台完成本轮参考选择。',
       nextStep: '请先把选图台链接发给作者，等作者选完并回复「选好了」后，再重新执行 gate；严禁跳过选图直接画图。',
+      ...footer,
     }, null, 2));
     process.exitCode = 2;
     return;
@@ -636,7 +723,6 @@ async function cmdGate(pos, flags) {
   const enrichedPicks = picks.map(p => enrich(p));
   const layoutPicks = enrichedPicks.filter(p => p.axis === 'layout');
 
-  // Collect ALL skipped votes from session.json when available (critical for Keep-vs-Skip taste attribution!)
   const skipped = [];
   const rawVotes = sessionObj?.data?.job?.votes || [];
   for (const v of rawVotes) {
@@ -659,13 +745,17 @@ async function cmdGate(pos, flags) {
     avgWhitespaceSkipped: avgWs(skipped),
   };
 
-  // Render visual Keep-vs-Skip contact sheet (zero Python needed!)
   const sheetPath = path.join(absWork, 'keep-vs-skip.png');
   const sheetRendered = renderKeepVsSkipSheet(enrichedPicks, skipped, sheetPath);
+  const keepVsSkipSheet = sheetRendered ? sheetPath : null;
+  const inspectImages = [
+    ...(keepVsSkipSheet ? [keepVsSkipSheet] : []),
+    ...layoutPicks.map(p => p.previewPath).filter(Boolean),
+  ];
 
   const prof = status.profiles?.[status.role] || {};
   const pack = {
-    version: 2,
+    version: 3,
     mode: finished ? 'picker-saved' : 'picker-active-with-picks',
     createdAt: new Date().toISOString(),
     source: target,
@@ -675,22 +765,27 @@ async function cmdGate(pos, flags) {
     keywords: status.keywords || [],
     seen,
     tasteSummary,
-    keepVsSkipSheet: sheetRendered ? sheetPath : null,
+    keepVsSkipSheet,
+    inspectImages,
     layoutPicks,
     picks: enrichedPicks,
     skipped: skipped.slice(0, 40),
     palette: extractPalette(enrichedPicks, prof),
+    revisionRules,
     profile: {
       prefer: prof.prefer || [],
       avoid: prof.avoid || [],
       font: prof.mix?.font || prof.priorStyle?.font || 'Avenir Next',
       density: prof.mix?.density || 'regular',
     },
-    nextStep: '门禁已通过！动笔前务必：(1) 用看图工具打开 keep-vs-skip.png 做 4 角度留弃视觉审美归因；(2) 重点细看 layoutPicks 里的原图，明确点名借鉴作者留下的构图骨架；所有视觉风格一律以作者本次选图和指令为最高优先，默认无边框高对比积木仅作为可选参考基线。',
   };
+  pack.nextStep = Workflow.nextCommandFor(absWork, 'GATED', pack);
   pack.gateToken = sha256(JSON.stringify({ rev: pack.revision, ids: enrichedPicks.map(p => p.id), role: pack.role })).slice(0, 24);
   const outPath = path.join(absWork, 'brief-pack.json');
   fs.writeFileSync(outPath, JSON.stringify(pack, null, 2) + '\n', { mode: 0o600 });
+
+  const state = Workflow.recordGate(absWork, pack, null);
+  const footer = Workflow.guidance(absWork, state.currentState, pack);
 
   console.log(JSON.stringify({
     ok: true,
@@ -700,11 +795,38 @@ async function cmdGate(pos, flags) {
     gateToken: pack.gateToken,
     role: pack.role,
     tasteSummary,
-    keepVsSkipSheet: pack.keepVsSkipSheet,
+    keepVsSkipSheet,
+    inspectImages,
     layoutPickIds: layoutPicks.map(p => p.id),
     palette: pack.palette,
     profile: pack.profile,
+    revisionRulesCount: revisionRules.count,
     nextStep: pack.nextStep,
+    ...footer,
+  }, null, 2));
+}
+
+function cmdAttest(pos, flags) {
+  const [workDir] = pos;
+  if (!workDir) {
+    throw new CliError('用法: node tools/figureatlas.js attest <workDir> --skeleton "<keptId>" --layout "..." --palette "..." --elements "..." --typography "..." [--viewed "keep-vs-skip.png,anchor.webp"]', 1);
+  }
+  const absWork = path.resolve(workDir);
+  const { attribution, attributionPath, state } = Workflow.recordAttest(absWork, {
+    skeleton: flags.skeleton,
+    layout: flags.layout,
+    palette: flags.palette,
+    elements: flags.elements,
+    typography: flags.typography,
+    viewed: flags._multi?.viewed ? splitList(flags._multi.viewed) : splitList(flags.viewed),
+  });
+  const pack = JSON.parse(fs.readFileSync(path.join(absWork, 'brief-pack.json'), 'utf8'));
+  const footer = Workflow.guidance(absWork, state.currentState, pack);
+  console.log(JSON.stringify({
+    ok: true,
+    attributionFile: attributionPath,
+    attribution,
+    ...footer,
   }, null, 2));
 }
 
@@ -734,40 +856,27 @@ function loadSceneFromInput(inputPath, brief, stage, wireframe) {
   delete require.cache[require.resolve(abs)];
   const mod = require(abs);
   const fn = typeof mod === 'function' ? mod : mod?.build || mod?.default;
-  if (typeof fn !== 'function') throw Error('绘图脚本必须导出一个函数：module.exports = ({ P, brief, stage, wireframe }) => scene');
+  if (typeof fn !== 'function') {
+    throw new CliError('绘图脚本必须导出一个函数：module.exports = ({ P, brief, stage, wireframe }) => scene', 1);
+  }
   const out = fn({ P, S, V, brief, stage, wireframe });
   return S.validate(out?.build ? out.build() : out);
-}
-
-function checkGate(absWork) {
-  const packPath = path.join(absWork, 'brief-pack.json');
-  if (!fs.existsSync(packPath)) {
-    throw Error('门禁缺失：当前工作目录没有 brief-pack.json。请先运行 `node tools/studio-draw.js gate <workDir>` 通过选图门禁。');
-  }
-  const pack = JSON.parse(fs.readFileSync(packPath, 'utf8'));
-  if (!pack.gateToken || !['picker-saved', 'picker-active-with-picks', 'explicit-bypass', 'preset-reference'].includes(pack.mode)) {
-    throw Error('门禁令牌无效：请重新运行 `node tools/studio-draw.js gate`。');
-  }
-  return pack;
 }
 
 function cmdBuild(pos, flags) {
   const [inputPath, workDir] = pos;
   const stage = Number(flags.stage);
   if (!inputPath || !workDir || ![1, 2, 3].includes(stage)) {
-    throw Error('用法: node tools/studio-draw.js build <script.js|scene.json> <workDir> --stage <1|2|3>');
+    throw new CliError('用法: node tools/figureatlas.js build <script.js|scene.json> <workDir> --stage <1|2|3>', 1);
   }
   const absWork = path.resolve(workDir);
-  const brief = checkGate(absWork);
-
-  const s1Png = path.join(absWork, 'stage1.png');
-  const s2Png = path.join(absWork, 'stage2.png');
-  if (stage >= 2 && !fs.existsSync(s1Png)) {
-    throw Error('阶段门禁：缺少 stage1.png。必须先完成 --stage 1（无边框线框定构图）并渲染核验，才能进入 stage 2。');
+  let ready;
+  try {
+    ready = Workflow.assertStageReady(absWork, stage);
+  } catch (err) {
+    throw new CliError(err.message, 2);
   }
-  if (stage === 3 && !fs.existsSync(s2Png)) {
-    throw Error('阶段门禁：缺少 stage2.png。必须先完成 --stage 2（全彩+图标版）并肉眼看图自查，才能导出 stage 3 终稿。');
-  }
+  const { pack: brief } = ready;
 
   const wireframe = flags.wireframe === true || (stage === 1 && flags.wireframe !== 'false');
   const scene = loadSceneFromInput(inputPath, brief, stage, wireframe);
@@ -777,14 +886,141 @@ function cmdBuild(pos, flags) {
   const hardLayout = report.layout.filter(x => !(flags['allow-small-font'] && x.issue.startsWith('小字号')));
   const hardCount = hardLayout.length + report.contrast.length + report.integrity.length;
   const totalCount = report.layout.length + report.contrast.length + report.integrity.length;
+  const svgText = S.svg(scene);
 
-  const prefix = stage === 3 ? 'final' : `stage${stage}`;
+  if (stage === 3) {
+    const activeBrief = Rules.brief({ project: flags.project || null, file: flags['rules-file'] });
+    const activeKinds = flags['strict-rules']
+      ? Object.keys(Rules.KINDS)
+      : activeBrief.checks.map(c => c.kind);
+    const rulesEnforced = activeKinds.length > 0;
+    const rulesMode = flags['strict-rules']
+      ? 'strict-all'
+      : (rulesEnforced ? 'enforced-active' : 'advisory-builtin');
+    const kindsToCheck = rulesEnforced ? activeKinds : Object.keys(Rules.KINDS);
+
+    const candidateSvgPath = path.join(absWork, 'stage3-candidate.svg');
+    const candidatePngPath = path.join(absWork, 'stage3-candidate.png');
+    const stage3ReportPath = path.join(absWork, 'stage3-report.json');
+    const rulesReport = Rules.checkSvgString(svgText, kindsToCheck, {
+      filePath: path.join(absWork, 'final.svg'),
+    });
+    const rulesBlocked = rulesEnforced && !rulesReport.passed;
+
+    if (hardCount > 0 || rulesBlocked) {
+      fs.writeFileSync(candidateSvgPath, svgText, { mode: 0o600 });
+      const renderInfo = renderSvgToPng(candidateSvgPath, candidatePngPath, Number(flags.scale || 2));
+      // Refuse to emit final deliverables and remove any stale final.pptx / final.scene.json
+      for (const stale of ['final.pptx', 'final.scene.json', 'manifest.json']) {
+        const p = path.join(absWork, stale);
+        if (fs.existsSync(p)) {
+          try { fs.unlinkSync(p); } catch {}
+        }
+      }
+      const diag = {
+        ok: false,
+        stage: 3,
+        blocked: true,
+        hardIssues: hardCount,
+        ruleViolations: rulesReport.violations.length,
+        rulesMode,
+        rulesBlocked,
+        report,
+        rulesReport,
+        candidateSvg: candidateSvgPath,
+        candidatePng: candidatePngPath,
+        render: renderInfo,
+        checkedAt: new Date().toISOString(),
+      };
+      fs.writeFileSync(stage3ReportPath, JSON.stringify(diag, null, 2) + '\n', { mode: 0o600 });
+      const curState = Workflow.readState(absWork)?.currentState || 'STAGE2';
+      const footer = Workflow.guidance(absWork, curState, brief);
+      console.log(JSON.stringify({
+        ...diag,
+        diagnosticReport: stage3ReportPath,
+        reason: hardCount > 0 && rulesBlocked
+          ? '终稿硬门禁拒签：同时存在排版/对比度/术语硬错误与活跃防 AI 味规则违规。已拒绝生成 final.pptx 与 final.scene.json，请根据 stage3-report.json 修复后重跑 --stage 3。'
+          : (rulesBlocked
+            ? '终稿硬门禁拒签：违反活跃防 AI 味修改规则（详见 stage3-report.json）。已拒绝生成 final.pptx 与 final.scene.json，请修复后重跑 --stage 3。'
+            : '终稿硬门禁拒签：存在文字溢出、重叠、越界、对比度不足或缺失必留术语。已拒绝生成 final.pptx 与 final.scene.json，请修复后重跑 --stage 3。'),
+        ...footer,
+      }, null, 2));
+      process.exitCode = 3;
+      return;
+    }
+
+    const svgPath = path.join(absWork, 'final.svg');
+    const pngPath = path.join(absWork, 'final.png');
+    const scenePath = path.join(absWork, 'final.scene.json');
+    const pptxPath = path.join(absWork, 'final.pptx');
+    const reviewPath = path.join(absWork, 'review.json');
+
+    fs.writeFileSync(svgPath, svgText, { mode: 0o600 });
+    fs.writeFileSync(scenePath, JSON.stringify(scene, null, 2) + '\n', { mode: 0o600 });
+    const renderInfo = renderSvgToPng(svgPath, pngPath, Number(flags.scale || 2));
+    fs.writeFileSync(pptxPath, PPTX.encode(scene), { mode: 0o600 });
+
+    const reviewObj = {
+      stage: 3,
+      wireframe: false,
+      hardIssues: 0,
+      totalIssues: totalCount,
+      rulesMode,
+      rulesBlocked: false,
+      ruleViolations: rulesReport.violations.length,
+      report,
+      rulesReport,
+      render: renderInfo,
+      checkedAt: new Date().toISOString(),
+    };
+    fs.writeFileSync(reviewPath, JSON.stringify(reviewObj, null, 2) + '\n', { mode: 0o600 });
+
+    const manifest = {
+      version: 3,
+      name: scene.name,
+      width: scene.width,
+      height: scene.height,
+      font: scene.font,
+      gateMode: brief.mode,
+      gateToken: brief.gateToken,
+      skeletonAnchor: ready.attribution?.skeleton || null,
+      role: brief.role,
+      layoutPickIds: (brief.layoutPicks || []).map(p => p.id),
+      referenceIds: (brief.picks || []).map(p => p.id),
+      palette: brief.palette,
+      rulesMode,
+      rulesChecked: rulesReport.checked,
+      files: ['final.svg', 'final.png', 'final.pptx', 'final.scene.json', 'review.json'],
+      svgSha256: sha256(svgText),
+      deliveredAt: new Date().toISOString(),
+    };
+    fs.writeFileSync(path.join(absWork, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', { mode: 0o600 });
+
+    const nextState = Workflow.recordStageComplete(absWork, 3, { svg: svgPath, png: pngPath });
+    const footer = Workflow.guidance(absWork, nextState.currentState, brief);
+    console.log(JSON.stringify({
+      ok: true,
+      stage: 3,
+      hardIssues: 0,
+      warnings: totalCount,
+      rulesMode,
+      ruleViolations: rulesReport.violations.length,
+      rulesReport,
+      files: { svg: svgPath, png: pngPath, pptx: pptxPath, scene: scenePath, review: reviewPath },
+      render: renderInfo,
+      nextStep: '终稿已导出 SVG / PNG / PPTX / Figma 图层 JSON。请务必肉眼再看一遍 final.png 确认无误后再交付给作者。',
+      ...footer,
+    }, null, 2));
+    return;
+  }
+
+  // Stage 1 or Stage 2
+  const prefix = `stage${stage}`;
   const svgPath = path.join(absWork, `${prefix}.svg`);
   const pngPath = path.join(absWork, `${prefix}.png`);
   const scenePath = path.join(absWork, `${prefix}.scene.json`);
-  const reviewPath = path.join(absWork, stage === 3 ? 'review.json' : `review-stage${stage}.json`);
+  const reviewPath = path.join(absWork, `review-stage${stage}.json`);
 
-  const svgText = S.svg(scene);
   fs.writeFileSync(svgPath, svgText, { mode: 0o600 });
   fs.writeFileSync(scenePath, JSON.stringify(scene, null, 2) + '\n', { mode: 0o600 });
   const renderInfo = renderSvgToPng(svgPath, pngPath, Number(flags.scale || 2));
@@ -799,55 +1035,12 @@ function cmdBuild(pos, flags) {
     checkedAt: new Date().toISOString(),
   };
   fs.writeFileSync(reviewPath, JSON.stringify(reviewObj, null, 2) + '\n', { mode: 0o600 });
-
-  if (stage === 3) {
-    if (hardCount > 0) {
-      console.log(JSON.stringify({
-        ok: false,
-        stage: 3,
-        blocked: true,
-        hardIssues: hardCount,
-        report,
-        previewPng: pngPath,
-        reason: '终稿自检未通过：存在文字溢出、重叠、越界、对比度不足或缺失必留术语，请修复后再运行 --stage 3。',
-      }, null, 2));
-      process.exitCode = 3;
-      return;
-    }
-    const pptxPath = path.join(absWork, 'final.pptx');
-    fs.writeFileSync(pptxPath, PPTX.encode(scene), { mode: 0o600 });
-    const manifest = {
-      version: 2,
-      name: scene.name,
-      width: scene.width,
-      height: scene.height,
-      font: scene.font,
-      gateMode: brief.mode,
-      gateToken: brief.gateToken,
-      role: brief.role,
-      layoutPickIds: (brief.layoutPicks || []).map(p => p.id),
-      referenceIds: (brief.picks || []).map(p => p.id),
-      palette: brief.palette,
-      files: ['final.svg', 'final.png', 'final.pptx', 'final.scene.json', 'review.json'],
-      svgSha256: sha256(svgText),
-      deliveredAt: new Date().toISOString(),
-    };
-    fs.writeFileSync(path.join(absWork, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', { mode: 0o600 });
-    console.log(JSON.stringify({
-      ok: true,
-      stage: 3,
-      hardIssues: 0,
-      warnings: totalCount,
-      files: { svg: svgPath, png: pngPath, pptx: pptxPath, scene: scenePath, review: reviewPath },
-      render: renderInfo,
-      nextStep: '终稿已导出 SVG / PNG / PPTX / Figma 图层 JSON。请务必肉眼再看一遍 final.png 确认无误后再交付给作者。',
-    }, null, 2));
-    return;
-  }
+  const nextState = Workflow.recordStageComplete(absWork, stage, { svg: svgPath, png: pngPath });
+  const footer = Workflow.guidance(absWork, nextState.currentState, brief);
 
   const nextHint = stage === 1
-    ? `Stage 1 线框已渲染到 ${pngPath}。请立刻用看图工具查看 stage1.png，检查构图是否真正吸收了 layoutPicks 的非对称结构，再进 --stage 2。`
-    : `Stage 2 全彩版已渲染到 ${pngPath}。请立刻用看图工具核验 stage2.png（零多余边框、无小号灰字、箭头精致、对齐无重叠），修完瑕疵再跑 --stage 3。`;
+    ? 'Stage 1 线框已渲染。请用看图工具核验 stage1.png 是否真正还原了选中的非对称骨架与留白节奏，再跑 --stage 2。'
+    : 'Stage 2 全彩版已渲染。请用看图工具核验 stage2.png（无多余边框、无灰字、箭头有力、对齐无重叠），修完瑕疵再跑 --stage 3。';
 
   console.log(JSON.stringify({
     ok: true,
@@ -859,6 +1052,7 @@ function cmdBuild(pos, flags) {
     files: { svg: svgPath, png: pngPath, scene: scenePath, review: reviewPath },
     render: renderInfo,
     nextStep: nextHint,
+    ...footer,
   }, null, 2));
 }
 
@@ -866,10 +1060,16 @@ function cmdCompare(pos, flags) {
   const [inputPath, workDir] = pos;
   const themes = splitList(flags.themes);
   if (!inputPath || !workDir || themes.length < 2) {
-    throw Error('用法: node tools/studio-draw.js compare <script.js> <workDir> --themes "t1,t2,t3"');
+    throw new CliError('用法: node tools/figureatlas.js compare <script.js> <workDir> --themes "t1,t2,t3"', 1);
   }
   const absWork = path.resolve(workDir);
-  const brief = checkGate(absWork);
+  let ready;
+  try {
+    ready = Workflow.assertStageReady(absWork, 1);
+  } catch (err) {
+    throw new CliError(err.message, 2);
+  }
+  const { pack: brief, state } = ready;
   const rendered = [];
   const prevEnv = process.env.FIGUREATLAS_THEME;
   try {
@@ -897,25 +1097,129 @@ function cmdCompare(pos, flags) {
   </style></head><body>${rendered.map(r => `<div class="c"><div class="t">Theme: ${esc(r.theme)}</div><img src="${esc(pathToFileURL(r.png).href)}"></div>`).join('')}</body></html>`;
   const cmpPath = path.join(absWork, 'themes-compare.png');
   const stitched = renderHtmlToPng(html, cmpPath, 1320, Math.min(3600, totalH), 1);
-  console.log(JSON.stringify({ ok: true, themes: rendered, compareSheet: stitched ? cmpPath : null }, null, 2));
+  const footer = Workflow.guidance(absWork, state.currentState, brief);
+  console.log(JSON.stringify({ ok: true, themes: rendered, compareSheet: stitched ? cmpPath : null, ...footer }, null, 2));
+}
+
+function cmdRules(pos, flags) {
+  const [sub, ...rest] = pos;
+  const rulesOpts = { file: flags['rules-file'], project: flags.project || null };
+  if (!sub || !['list', 'add', 'remove', 'check'].includes(sub)) {
+    throw new CliError('用法: node tools/figureatlas.js rules <list|add|remove|check> [args...]', 1);
+  }
+  if (sub === 'list') {
+    const out = Rules.brief(rulesOpts);
+    console.log(JSON.stringify({ ok: true, ...out }, null, 2));
+    return;
+  }
+  if (sub === 'add') {
+    const text = rest.join(' ').trim();
+    if (!text) throw new CliError('用法: node tools/figureatlas.js rules add "<规则说明>" [--kind <kind>] [--project <name>]', 1);
+    const kinds = flags._multi?.kind ? splitList(flags._multi.kind) : splitList(flags.kind);
+    const rule = Rules.add(text, {
+      ...rulesOpts,
+      kinds: kinds.length ? kinds : undefined,
+    });
+    console.log(JSON.stringify({ ok: true, rule }, null, 2));
+    return;
+  }
+  if (sub === 'remove') {
+    const id = rest[0];
+    if (!id) throw new CliError('用法: node tools/figureatlas.js rules remove <ruleId>', 1);
+    const rule = Rules.remove(id, rulesOpts);
+    console.log(JSON.stringify({ ok: true, removed: rule }, null, 2));
+    return;
+  }
+  // sub === 'check'
+  const svgFile = rest[0];
+  if (!svgFile) throw new CliError('用法: node tools/figureatlas.js rules check <file.svg> [--kinds all|k1,k2] [--width px]', 1);
+  const summary = Rules.brief(rulesOpts);
+  let kinds, source;
+  if (flags.kinds === 'all') {
+    kinds = Object.keys(Rules.KINDS);
+    source = 'explicit-all';
+  } else if (flags.kinds) {
+    kinds = splitList(flags.kinds);
+    for (const k of kinds) {
+      if (!Object.hasOwn(Rules.KINDS, k)) throw new CliError(`未知规则类型: ${k}`, 1);
+    }
+    source = 'explicit-kinds';
+  } else if (summary.checks.length > 0) {
+    kinds = summary.checks.map(c => c.kind);
+    source = 'active-rules';
+  } else {
+    kinds = Object.keys(Rules.KINDS);
+    source = 'builtin-all';
+  }
+  const result = Rules.check(svgFile, kinds, {
+    width: flags.width ? Number(flags.width) : null,
+  });
+  result.source = source;
+  result.unchecked = summary.rules.filter(r => !r.kinds?.length).map(r => r.text);
+  console.log(JSON.stringify({ ok: result.passed, ...result }, null, 2));
+  if (!result.passed) process.exitCode = 1;
+}
+
+function cmdAccept(pos, flags) {
+  const [workDir] = pos;
+  if (!workDir) {
+    throw new CliError('用法: node tools/figureatlas.js accept <workDir> --author-confirm "<作者明确确认原话>" [--scope "layout,palette,font"] [--name "<风格名>"]', 1);
+  }
+  const absWork = path.resolve(workDir);
+  let res;
+  try {
+    res = Workflow.acceptStyle(absWork, {
+      authorConfirm: flags['author-confirm'],
+      scope: flags.scope,
+      name: flags.name,
+      stylesFile: flags['styles-file'],
+    });
+  } catch (err) {
+    throw new CliError(err.message, 2);
+  }
+  const pack = JSON.parse(fs.readFileSync(path.join(absWork, 'brief-pack.json'), 'utf8'));
+  const footer = Workflow.guidance(absWork, res.state.currentState, pack);
+  console.log(JSON.stringify({
+    ok: true,
+    style: res.record,
+    stylesFile: res.stylesFile,
+    ...footer,
+  }, null, 2));
+}
+
+function cmdForgetStyle(pos, flags) {
+  const [styleId] = pos;
+  if (!styleId) throw new CliError('用法: node tools/figureatlas.js forget-style <styleId>', 1);
+  const revoked = Workflow.forgetStyle(styleId, { file: flags['styles-file'] });
+  console.log(JSON.stringify({ ok: true, revoked }, null, 2));
+}
+
+function cmdStyles(flags) {
+  const styles = Workflow.loadApprovedStyles({ file: flags['styles-file'] });
+  console.log(JSON.stringify({ ok: true, count: styles.length, styles }, null, 2));
 }
 
 function cmdRender(pos, flags) {
   const [svgPath, pngPath] = pos;
-  if (!svgPath || !pngPath) throw Error('用法: node tools/studio-draw.js render <input.svg> <output.png> [--scale 2]');
+  if (!svgPath || !pngPath) throw new CliError('用法: node tools/figureatlas.js render <input.svg> <output.png> [--scale 2]', 1);
   const info = renderSvgToPng(svgPath, pngPath, Number(flags.scale || 2));
   console.log(JSON.stringify({ ok: true, output: path.resolve(pngPath), ...info }, null, 2));
 }
 
-function cmdCheck(pos) {
+function cmdStatus(pos, flags) {
   const [workDir] = pos;
-  if (!workDir) throw Error('用法: node tools/studio-draw.js check <workDir>');
+  if (!workDir) throw new CliError('用法: node tools/figureatlas.js status <workDir>', 1);
   const absWork = path.resolve(workDir);
   const exists = f => fs.existsSync(path.join(absWork, f));
   const pack = exists('brief-pack.json') ? JSON.parse(fs.readFileSync(path.join(absWork, 'brief-pack.json'), 'utf8')) : null;
+  const attr = exists('attribution.json') ? JSON.parse(fs.readFileSync(path.join(absWork, 'attribution.json'), 'utf8')) : null;
   const review = exists('review.json') ? JSON.parse(fs.readFileSync(path.join(absWork, 'review.json'), 'utf8')) : null;
+  const state = Workflow.readState(absWork);
+  const activeRules = Rules.brief({ project: flags.project || null, file: flags['rules-file'] });
+  const footer = Workflow.guidance(absWork, state?.currentState || null, pack);
   console.log(JSON.stringify({
     workDir: absWork,
+    ...footer,
     pickerRunning: exists('picker.json'),
     gatePassed: !!pack?.gateToken,
     gateMode: pack?.mode || null,
@@ -923,10 +1227,16 @@ function cmdCheck(pos) {
     skipped: pack?.skipped?.length || 0,
     layoutPicks: pack?.layoutPicks?.length || 0,
     keepVsSkipSheet: exists('keep-vs-skip.png'),
-    stage1Done: exists('stage1.png'),
-    stage2Done: exists('stage2.png'),
+    attributionDone: !!attr && attr.gateToken === pack?.gateToken,
+    skeletonAnchor: attr?.skeleton || null,
+    stage1Done: exists('stage1.png') && exists('stage1.svg'),
+    stage2Done: exists('stage2.png') && exists('stage2.svg'),
     finalDelivered: exists('final.pptx') && exists('final.svg') && exists('final.scene.json'),
     finalHardIssues: review?.hardIssues ?? null,
+    activeRulesCount: activeRules.count,
+    ruleViolations: review?.ruleViolations ?? null,
+    acceptedStyleId: state?.acceptance?.styleId || null,
+    digests: state?.digests || {},
   }, null, 2));
 }
 
@@ -941,15 +1251,20 @@ async function main() {
   else if (cmd === 'start') await cmdStart(pos, flags);
   else if (cmd === 'stop') cmdStop(pos);
   else if (cmd === 'gate') await cmdGate(pos, flags);
+  else if (cmd === 'attest') cmdAttest(pos, flags);
   else if (cmd === 'icons') cmdIcons(pos, flags);
   else if (cmd === 'build') cmdBuild(pos, flags);
   else if (cmd === 'compare') cmdCompare(pos, flags);
+  else if (cmd === 'rules') cmdRules(pos, flags);
+  else if (cmd === 'accept' || cmd === 'save-style') cmdAccept(pos, flags);
+  else if (cmd === 'forget-style') cmdForgetStyle(pos, flags);
+  else if (cmd === 'styles') cmdStyles(flags);
   else if (cmd === 'render') cmdRender(pos, flags);
-  else if (cmd === 'check') cmdCheck(pos);
-  else throw Error(`未知子命令: ${cmd}\n${usage}`);
+  else if (cmd === 'status' || cmd === 'check') cmdStatus(pos, flags);
+  else throw new CliError(`未知子命令: ${cmd}\n${usage}`, 1);
 }
 
 main().catch(err => {
   console.error(err.message || String(err));
-  process.exitCode = 1;
+  process.exitCode = err.exitCode || 1;
 });
