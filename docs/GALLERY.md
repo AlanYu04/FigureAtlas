@@ -1,6 +1,6 @@
 # 可编辑作品画廊
 
-[返回首页](../README.md) · [在线对比页](https://alanyu04.github.io/FigureAtlas/showcase.html) · [导入 Figma](../figma/README.md)
+[返回首页](../README.md) · [项目官网](https://alanyu04.github.io/FigureAtlas/) · [导入 Figma](../figma/README.md)
 
 ## FigureAtlas 方法总览
 

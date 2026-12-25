@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FigureAtlas — 按你的品味，画出能直接改的科研图</title>
+  <meta name="description" content="FigureAtlas：先从顶会原图里挑出合眼缘的画法，用 5 轮真实人机改稿把 AI 套框打磨成 0 告警顶会方法图，直接输出可编辑 SVG、PPTX 与 Figma 图层。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' fill='none'%3E%3Cpath d='M10 42 L36 55.5 L62 42 M10 52 L36 65.5 L62 52 M10 31.5 L36 18 L62 31.5 L36 45 Z' stroke='%23184C37' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='36' cy='31.5' r='5.8' fill='%23D96B38'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FigureAtlas">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          <path d="M10 42 L36 55.5 L62 42 M10 52 L36 65.5 L62 52 M10 31.5 L36 18 L62 31.5 L36 45 Z" stroke="#184C37" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="36" cy="31.5" r="5.6" fill="#D96B38"/>
+        </svg>
+        <span class="brand-name">FigureAtlas</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="页面导航">
+        <a href="#film" data-i18n="nav.film">宣传片</a>
+        <a href="#evolution" data-i18n="nav.evolution">改图实录</a>
+        <a href="#rules" data-i18n="nav.rules">规矩与口诀</a>
+        <a href="#scale" data-i18n="nav.scale">图库规模</a>
+        <a href="#quickstart" data-i18n="nav.quickstart">验货与上手</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="切换到英文">
+          <span class="lang-opt is-current" data-lang-label="zh">中</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-label="en">EN</span>
+        </button>
+
+        <a class="header-github" href="https://github.com/AlanYu04/FigureAtlas" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <svg class="icon-inline" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5 11L11 5M6.5 5H11V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="展开导航菜单">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero & 110s Promo Film Stage -->
+    <section class="band band-hero" id="film">
+      <div class="container">
+        <div class="hero-masthead">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="hero.title">按你的品味，画出能直接改的科研图</h1>
+            <p class="hero-lede" data-i18n="hero.lede">先从顶会原图里挑出合眼缘的画法，再用原话定下改稿规矩，直接导出分层 SVG、PPTX 与 Figma 文件。</p>
+          </div>
+
+          <div class="hero-actions">
+            <div class="hero-btn-row">
+              <button type="button" class="btn btn-primary" id="play-promo-btn">
+                <svg class="icon-inline" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 3.2L12.5 8L4.5 12.8V3.2Z" fill="currentColor"/>
+                </svg>
+                <span data-i18n="hero.play">播放 120 秒宣传片</span>
+              </button>
+              <a class="btn btn-secondary" href="https://github.com/AlanYu04/FigureAtlas" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="hero.github">GitHub 仓库</span>
+                <svg class="icon-inline" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 11L11 5M6.5 5H11V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <a class="hero-download" href="./media/promo-120s-web.mp4" download="FigureAtlas-promo-120s.mp4">
+              <svg class="icon-inline" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M3 13H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="hero.download">下载 1080p 原片</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-frame" id="video-frame">
+            <video id="promo-video" controls playsinline preload="metadata" poster="./media/promo-poster.jpg">
+              <source src="./media/promo-120s-web.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="video-overlay-play" id="video-overlay-play" aria-label="播放 120 秒宣传片">
+              <span class="play-disc">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M8 5.5L19 12L8 18.5V5.5Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="play-duration">2:00</span>
+            </button>
+          </div>
+
+          <div class="chapter-strip" role="group" aria-label="宣传片章节导航">
+            <button type="button" class="chapter-btn is-active" data-time="5" aria-pressed="true">
+              <span class="chapter-time">0:05</span>
+              <span class="chapter-label" data-i18n="ch.0">真实规模</span>
+            </button>
+            <button type="button" class="chapter-btn" data-time="17" aria-pressed="false">
+              <span class="chapter-time">0:17</span>
+              <span class="chapter-label" data-i18n="ch.1">选图与反向检索</span>
+            </button>
+            <button type="button" class="chapter-btn" data-time="37" aria-pressed="false">
+              <span class="chapter-time">0:37</span>
+              <span class="chapter-label" data-i18n="ch.2">绘制成稿</span>
+            </button>
+            <button type="button" class="chapter-btn" data-time="52" aria-pressed="false">
+              <span class="chapter-time">0:52</span>
+              <span class="chapter-label" data-i18n="ch.3">原话改稿</span>
+            </button>
+            <button type="button" class="chapter-btn" data-time="74" aria-pressed="false">
+              <span class="chapter-time">1:14</span>
+              <span class="chapter-label" data-i18n="ch.4">记住规矩 · 零违规</span>
+            </button>
+            <button type="button" class="chapter-btn" data-time="95" aria-pressed="false">
+              <span class="chapter-time">1:35</span>
+              <span class="chapter-label" data-i18n="ch.5">四大图种成品</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Real 5-Round Revision Journey (v1 -> v2 -> v3 -> v4 -> v4.1) -->
+    <section class="band band-paper" id="evolution">
+      <div class="container">
+        <div class="evo-head">
+          <div class="evo-head-copy">
+            <h2 class="section-title" data-i18n="evo.title">从“AI 味丑图”到顶会方法图：真实 5 轮演进实录</h2>
+            <p class="section-sub" data-i18n="evo.sub">不藏拙、不跳过中间废稿——点击上方版本或拖动对比滑块，看一次真实人机协作如何靠纯图选图门禁与 4 轮精准改稿，把四平八稳套框变成 0 告警、四格式可编辑的顶会方法图。</p>
+          </div>
+          <div class="mode-switch" role="tablist" aria-label="查看模式">
+            <button type="button" class="mode-btn is-active" id="mode-step" role="tab" aria-selected="true" data-i18n="evo.modeStep">逐版演进 (01–05)</button>
+            <button type="button" class="mode-btn" id="mode-compare" role="tab" aria-selected="false" data-i18n="evo.modeCompare">拖动对比 (v1 vs v4.1)</button>
+          </div>
+        </div>
+
+        <div class="stepper-row" id="stepper-row">
+          <div class="step-tabs" id="step-tabs" role="tablist" aria-label="演进版本"></div>
+          <div class="kbd-hint">
+            <kbd>←</kbd><kbd>→</kbd>
+            <span data-i18n="evo.kbdHint">键切换版本</span>
+          </div>
+        </div>
+
+        <div class="evo-grid">
+          <div class="proof-frame">
+            <div class="proof-meta">
+              <div class="proof-title-row">
+                <span class="proof-index" id="proof-index">05 / 05</span>
+                <h3 class="proof-name" id="proof-name">v4.1 · 鲜活又克制的顶会定稿</h3>
+                <span class="status-badge status-good" id="proof-badge">0 告警 · 已定稿</span>
+              </div>
+              <div class="proof-tools">
+                <button type="button" class="wf-toggle is-visible" id="wf-toggle" aria-pressed="false" data-i18n="evo.wfToggle">查看 Stage 1 黑白线框</button>
+              </div>
+            </div>
+
+            <!-- Stepper Stage Canvas -->
+            <div class="evo-canvas-wrap" id="evo-canvas-wrap">
+              <button type="button" class="evo-zoom-trigger" id="evo-zoom-trigger" aria-label="放大查看当前版本原图">
+                <img class="evo-stage-img" id="evo-stage-img" src="./media/showcase/v4_1-final.png" alt="v4.1 · 鲜活又克制的顶会定稿" width="2880" height="1640">
+                <span class="zoom-cue" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <!-- Drag Compare Panel (v1 vs v4.1) -->
+            <div class="compare-panel is-hidden" id="evo-compare-panel">
+              <div class="compare-stage" id="compare-stage" style="--pos: 50%;" data-position="50">
+                <img class="compare-img compare-img-after" src="./media/showcase/v4_1-final.png" alt="v4.1 · 顶会定稿" width="2880" height="1640">
+                <img class="compare-img compare-img-before" id="compare-before-img" src="./media/showcase/v1-ai-default.png" alt="v1 · AI 惯性初稿" width="2800" height="1380">
+
+                <span class="compare-label compare-label-before" data-i18n="evo.cmpLeft">v1 · AI 惯性初稿</span>
+                <span class="compare-label compare-label-after" data-i18n="evo.cmpRight">v4.1 · 顶会定稿</span>
+
+                <div class="compare-divider" id="compare-divider" aria-hidden="true">
+                  <span class="compare-handle">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M5.5 4.5L2.5 8L5.5 11.5M10.5 4.5L13.5 8L10.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+
+                <input type="range" id="compare-range" class="compare-range" min="0" max="100" value="50" step="1" aria-label="拖动对比 v1 初稿与 v4.1 定稿">
+              </div>
+
+              <div class="compare-controls">
+                <div class="compare-presets" role="group" aria-label="快速切换对比视角">
+                  <button type="button" class="preset-btn" data-preset="100" data-i18n="evo.btnV1">看 v1 初稿</button>
+                  <button type="button" class="preset-btn is-active" data-preset="50" data-i18n="evo.btnSplit">对半对比</button>
+                  <button type="button" class="preset-btn" data-preset="0" data-i18n="evo.btnV41">看 v4.1 定稿</button>
+                </div>
+                <span class="compare-readout" id="compare-readout" aria-live="polite">50%</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector" aria-live="polite">
+            <blockquote class="quote-block">
+              <div class="quote-label" data-i18n="evo.lblQuote">本轮作者反馈</div>
+              <p class="quote-text" id="insp-quote"></p>
+            </blockquote>
+
+            <div class="insp-section">
+              <h4 class="insp-heading" data-i18n="evo.lblDiag">核心问题诊断</h4>
+              <ul class="insp-list" id="insp-diag"></ul>
+            </div>
+
+            <div class="insp-section">
+              <h4 class="insp-heading" data-i18n="evo.lblChange">本轮关键动作</h4>
+              <ul class="insp-list" id="insp-change"></ul>
+            </div>
+
+            <div class="rule-distill">
+              <strong class="rule-distill-label" data-i18n="evo.lblRule">沉淀进系统的硬规矩</strong>
+              <p class="rule-distill-text" id="insp-rule"></p>
+            </div>
+
+            <div class="step-nav" id="step-nav">
+              <button type="button" class="nav-step-btn" id="prev-step-btn" data-i18n="evo.prevBtn">← 上一版</button>
+              <button type="button" class="nav-step-btn" id="next-step-btn" data-i18n="evo.nextBtn">下一版 →</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Stage 0 Taste Attribution · 6 Hard Anti-AI Rules · Playbook -->
+    <section class="band band-white" id="rules">
+      <div class="container">
+        <!-- Part A: Stage 0 Taste Attribution -->
+        <div class="sub-block">
+          <div class="section-head section-head-stacked">
+            <h2 class="section-title" data-i18n="taste.title">第 0 幕：为什么动笔前先刷 2 分钟纯图？</h2>
+            <p class="section-sub" data-i18n="taste.sub">对比「留下的」与「跳过的」，比写 500 字审美要求更准确</p>
+          </div>
+
+          <div class="taste-grid">
+            <div class="taste-stats">
+              <div class="taste-stat">
+                <span class="taste-stat-label" data-i18n="taste.s1Lbl">纯图刷卡样本</span>
+                <span class="taste-stat-val">65</span>
+                <span class="taste-stat-sub" data-i18n="taste.s1Sub">隐藏图注干扰，纯凭视觉留 29 张 / 弃 36 张</span>
+              </div>
+              <div class="taste-stat">
+                <span class="taste-stat-label" data-i18n="taste.s2Lbl">留白率实测差异</span>
+                <span class="taste-stat-val is-accent">46% vs 55%</span>
+                <span class="taste-stat-sub" data-i18n="taste.s2Sub">留下图平均留白更低，直接否掉空荡海报风</span>
+              </div>
+              <div class="taste-stat">
+                <span class="taste-stat-label" data-i18n="taste.s3Lbl">库内原生矢量调用</span>
+                <span class="taste-stat-val">9</span>
+                <span class="taste-stat-sub" data-i18n="taste.s3Sub">含 5 个彩色卡通角色，可无损进 PPT / Figma 编辑</span>
+              </div>
+              <div class="taste-stat">
+                <span class="taste-stat-label" data-i18n="taste.s4Lbl">终稿门禁自检</span>
+                <span class="taste-stat-val">0</span>
+                <span class="taste-stat-sub" data-i18n="taste.s4Sub">0 重叠 · 0 对比度告警 · 338/338 自动化测试通过</span>
+              </div>
+            </div>
+
+            <div class="skeleton-card">
+              <div class="skeleton-copy">
+                <h3 class="skeleton-title" data-i18n="taste.skTitle">留弃归因锁定的构图跃迁（抽象骨架对照）</h3>
+                <p class="skeleton-desc" data-i18n="taste.skDesc">为尊重第三方论文版权，公开展示用抽象几何骨架对比「AI 默认套框」与「本次点名复刻的非对称顺时针闭环」。</p>
+              </div>
+              <svg class="skeleton-svg" viewBox="0 0 680 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 默认套框与非对称顺时针闭环骨架对比">
+                <!-- Left: AI Default (Rejected) -->
+                <rect x="4" y="8" width="302" height="202" rx="12" fill="#FFFFFF"/>
+                <text id="svg-left-lbl" x="20" y="34" font-size="13" font-weight="700" fill="#9E3524">AI 默认模板 · 作者跳过</text>
+                <rect x="20" y="50" width="58" height="122" rx="6" fill="#F6F7F5" stroke="#9AA8A3" stroke-width="1.5"/>
+                <rect x="27" y="64" width="44" height="36" rx="4" fill="#FFFFFF" stroke="#BCC7C3"/>
+                <rect x="27" y="108" width="44" height="50" rx="4" fill="#FFFFFF" stroke="#BCC7C3"/>
+                <rect x="92" y="50" width="58" height="122" rx="6" fill="#F6F7F5" stroke="#9AA8A3" stroke-width="1.5"/>
+                <rect x="99" y="64" width="44" height="36" rx="4" fill="#FFFFFF" stroke="#BCC7C3"/>
+                <rect x="99" y="108" width="44" height="50" rx="4" fill="#FFFFFF" stroke="#BCC7C3"/>
+                <rect x="164" y="50" width="58" height="122" rx="6" fill="#F6F7F5" stroke="#9AA8A3" stroke-width="1.5"/>
+                <rect x="171" y="64" width="44" height="36" rx="4" fill="#FFFFFF" stroke="#BCC7C3"/>
+                <rect x="171" y="108" width="44" height="50" rx="4" fill="#FFFFFF" stroke="#BCC7C3"/>
+                <rect x="236" y="50" width="58" height="122" rx="6" fill="#F6F7F5" stroke="#9AA8A3" stroke-width="1.5"/>
+                <rect x="243" y="64" width="44" height="36" rx="4" fill="#FFFFFF" stroke="#BCC7C3"/>
+                <rect x="243" y="108" width="44" height="50" rx="4" fill="#FFFFFF" stroke="#BCC7C3"/>
+                <path d="M80 111 H90 M152 111 H162 M224 111 H234" stroke="#8C9B96" stroke-width="2"/>
+                <text id="svg-left-cap" x="155" y="195" text-anchor="middle" font-size="12" font-weight="600" fill="#2F4A45">1-2-3-4 等宽套框、边框套娃</text>
+
+                <!-- Center Shift Arrow -->
+                <path d="M320 105 H344 V98 L360 109 L344 120 V113 H320 Z" fill="#184C37"/>
+
+                <!-- Right: Adopted Asymmetric Loop -->
+                <rect x="374" y="8" width="302" height="202" rx="12" fill="#FFFFFF"/>
+                <text id="svg-right-lbl" x="390" y="34" font-size="13" font-weight="700" fill="#184C37">选中构图骨架 · 点名复刻</text>
+                <rect x="390" y="48" width="122" height="68" rx="10" fill="#E6F2EC"/>
+                <text x="451" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#184C37">A · Gate</text>
+                <rect x="532" y="48" width="128" height="68" rx="10" fill="#FBEDE3"/>
+                <text x="596" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A3F16">B · Craft &amp; Critics</text>
+                <rect x="390" y="132" width="270" height="44" rx="10" fill="#ECEFEA"/>
+                <text x="525" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14302B">C · Memory &amp; 3-Stage Loop</text>
+
+                <path d="M514 82 H524" stroke="#184C37" stroke-width="3.2" stroke-linecap="round"/>
+                <polygon points="523,77 531,82 523,87" fill="#184C37"/>
+                <path d="M596 118 V124" stroke="#D96B38" stroke-width="3.2" stroke-linecap="round"/>
+                <polygon points="591,123 596,131 601,123" fill="#D96B38"/>
+                <path d="M446 130 V124" stroke="#184C37" stroke-width="3.2" stroke-linecap="round"/>
+                <polygon points="441,125 446,117 451,125" fill="#184C37"/>
+                <text id="svg-right-cap" x="525" y="195" text-anchor="middle" font-size="12" font-weight="600" fill="#2F4A45">无边框上二下一顺时针闭环</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Six Hard Anti-AI Rules -->
+        <div class="sub-block">
+          <div class="section-head section-head-stacked">
+            <h3 class="sub-section-title" data-i18n="hardRules.title">沉淀进 FigureAtlas 的六条反 AI 味硬规矩</h3>
+            <p class="section-sub" data-i18n="hardRules.sub">每一条都来自本轮真实吐槽，已写入默认画图积木、门禁与双机技能</p>
+          </div>
+          <div class="anti-rules-grid" id="anti-rules-grid"></div>
+        </div>
+
+        <!-- Part C: High-Leverage Revision Playbook -->
+        <div class="sub-block sub-block-last">
+          <div class="section-head section-head-stacked">
+            <h3 class="sub-section-title" data-i18n="play.title">读者可直接抄的「高杠杆改图口诀」</h3>
+            <p class="section-sub" data-i18n="play.sub">改图不要泛泛说“再高级一点”，直接点破构图、边框、字阶和色比，往往 3 轮就能定稿</p>
+          </div>
+
+          <div class="playbook-sheet">
+            <div class="playbook-head" aria-hidden="true">
+              <span data-i18n="play.thBad">容易白改的模糊说法</span>
+              <span data-i18n="play.thGood">一改就见效的高杠杆指令</span>
+              <span data-i18n="play.thAction">直接套用</span>
+            </div>
+            <div class="playbook-rows" id="playbook-rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Real Library Scale -->
+    <section class="band band-paper" id="scale">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="scale.title">万张顶会图库，按科研图种整理</h2>
+          <p class="venue-line">NeurIPS · ICML · ICLR · CVPR · ICCV</p>
+        </div>
+
+        <dl class="numerals-grid">
+          <div class="numeral-item">
+            <dt class="numeral-value">11,900+</dt>
+            <dd class="numeral-label" data-i18n="scale.stat0">顶会论文原图</dd>
+          </div>
+          <div class="numeral-item">
+            <dt class="numeral-value">5,100+</dt>
+            <dd class="numeral-label" data-i18n="scale.stat1">矢量图标与角色（27 类）</dd>
+          </div>
+          <div class="numeral-item">
+            <dt class="numeral-value">360</dt>
+            <dd class="numeral-label" data-i18n="scale.stat2">顶会配色</dd>
+          </div>
+          <div class="numeral-item">
+            <dt class="numeral-value">24</dt>
+            <dd class="numeral-label" data-i18n="scale.stat3">字体样张</dd>
+          </div>
+        </dl>
+
+        <aside class="disclosure-note">
+          <p data-i18n="scale.disclosure">开源说明：开源仓库自带精选画风模板、顶会配色、字体样张与开源矢量素材，并支持接入本机整理的 11,900+ 顶会论文原图库（论文原图版权归原作者所有，不随公开仓库分发）。</p>
+        </aside>
+
+        <div class="specimen-grid">
+          <figure class="specimen-card">
+            <button type="button" class="specimen-trigger" data-zoom-src="./media/gallery/spec-method.webp" data-zoom-title-key="spec.0.role" data-zoom-meta-key="spec.0.paper">
+              <span class="specimen-plate">
+                <img src="./media/gallery/spec-method.webp" alt="方法图样张：Multiplayer Nash Preference Optimization" width="1400" height="779">
+              </span>
+              <span class="zoom-cue" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <figcaption class="specimen-caption">
+              <div class="specimen-meta-row">
+                <span class="specimen-role" data-i18n="spec.0.role">方法图</span>
+                <span class="specimen-count" data-i18n="spec.0.count">5,500+</span>
+              </div>
+              <p class="specimen-paper" data-i18n="spec.0.paper">ICLR 2026 · 多智能体纳什策略优化</p>
+            </figcaption>
+          </figure>
+
+          <figure class="specimen-card">
+            <button type="button" class="specimen-trigger" data-zoom-src="./media/gallery/spec-teaser.webp" data-zoom-title-key="spec.1.role" data-zoom-meta-key="spec.1.paper">
+              <span class="specimen-plate">
+                <img src="./media/gallery/spec-teaser.webp" alt="宣传首图样张：TokSuite" width="1400" height="884">
+              </span>
+              <span class="zoom-cue" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <figcaption class="specimen-caption">
+              <div class="specimen-meta-row">
+                <span class="specimen-role" data-i18n="spec.1.role">宣传首图</span>
+                <span class="specimen-count" data-i18n="spec.1.count">2,600+</span>
+              </div>
+              <p class="specimen-paper" data-i18n="spec.1.paper">ICML 2026 · 多语种分词器行为评估套件</p>
+            </figcaption>
+          </figure>
+
+          <figure class="specimen-card">
+            <button type="button" class="specimen-trigger" data-zoom-src="./media/gallery/spec-motivation.webp" data-zoom-title-key="spec.2.role" data-zoom-meta-key="spec.2.paper">
+              <span class="specimen-plate">
+                <img src="./media/gallery/spec-motivation.webp" alt="动机图样张：ProcMEM" width="1400" height="782">
+              </span>
+              <span class="zoom-cue" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <figcaption class="specimen-caption">
+              <div class="specimen-meta-row">
+                <span class="specimen-role" data-i18n="spec.2.role">动机图</span>
+                <span class="specimen-count" data-i18n="spec.2.count">1,300+</span>
+              </div>
+              <p class="specimen-paper" data-i18n="spec.2.paper">ICML 2026 · 情景记忆与可执行程序记忆</p>
+            </figcaption>
+          </figure>
+
+          <figure class="specimen-card">
+            <button type="button" class="specimen-trigger" data-zoom-src="./media/gallery/spec-experiment.webp" data-zoom-title-key="spec.3.role" data-zoom-meta-key="spec.3.paper">
+              <span class="specimen-plate">
+                <img src="./media/gallery/spec-experiment.webp" alt="实验图样张：UIS-Digger" width="1400" height="867">
+              </span>
+              <span class="zoom-cue" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <figcaption class="specimen-caption">
+              <div class="specimen-meta-row">
+                <span class="specimen-role" data-i18n="spec.3.role">实验图</span>
+                <span class="specimen-count" data-i18n="spec.3.count">900+ · 20 种图表</span>
+              </div>
+              <p class="specimen-paper" data-i18n="spec.3.paper">ICLR 2026 · 研究智能体检索归因分析</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Real Source Deliverables · Additional Samples · 3-Step Quickstart -->
+    <section class="band band-white" id="quickstart">
+      <div class="container">
+        <!-- Part A: Real Editable Deliverables Bar -->
+        <div class="deliverables-sheet">
+          <div class="deliverables-head">
+            <div>
+              <h2 class="section-title" data-i18n="dl.title">真源文件现场验货：下载本图的真实可编辑源稿</h2>
+              <p class="section-sub" data-i18n="dl.desc">彻底打消“是不是贴假图”的疑虑——全部文字、色岛、箭头与 9 个开源彩色矢量图标均为独立具名图层，下载后即可直接二次编辑。</p>
+            </div>
+          </div>
+
+          <div class="deliverables-grid">
+            <a class="dl-card dl-card-primary" href="./media/showcase/figureatlas-method.pptx" download="figureatlas-method.pptx">
+              <span class="dl-ext">.pptx</span>
+              <span class="dl-name" data-i18n="dl.pptx">原生 PowerPoint (.pptx)</span>
+              <span class="dl-hint" data-i18n="dl.pptxHint">独立文本框与矢量形状，双击即改</span>
+            </a>
+            <a class="dl-card" href="./media/showcase/figureatlas-method.svg" download="figureatlas-method.svg">
+              <span class="dl-ext">.svg</span>
+              <span class="dl-name" data-i18n="dl.svg">可编辑矢量图 (.svg)</span>
+              <span class="dl-hint" data-i18n="dl.svgHint">按语义编组命名，直入 LaTeX / AI</span>
+            </a>
+            <a class="dl-card" href="./media/showcase/figureatlas-method.scene.json" download="figureatlas-method.scene.json">
+              <span class="dl-ext">.json</span>
+              <span class="dl-name" data-i18n="dl.figma">Figma 具名图层 (.json)</span>
+              <span class="dl-hint" data-i18n="dl.figmaHint">配套插件一键还原完整图层树</span>
+            </a>
+            <a class="dl-card" id="walkthrough-link" href="./docs/WALKTHROUGH_ZH.md" download="WALKTHROUGH_ZH.md">
+              <span class="dl-ext">.md</span>
+              <span class="dl-name" data-i18n="dl.log">完整画图实录 (.md)</span>
+              <span class="dl-hint" data-i18n="dl.logHint">全过程 5 轮对话记录与复盘笔记</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Part B: Filterable 5-Figure Real Output Gallery -->
+        <div class="samples-block" id="gallery">
+          <div class="works-head">
+            <div class="works-head-copy">
+              <h3 class="sub-section-title" data-i18n="works.title">四大顶会图种 · 实画成品画廊</h3>
+              <p class="section-sub" data-i18n="works.sub">全部由 FigureAtlas 实画并经 6 条规矩校验；点击任意图稿放大，矢量成品附原生源稿直下。</p>
+            </div>
+            <div class="filter-bar" role="tablist" aria-label="按科研图种筛选成品">
+              <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all" data-i18n="works.fAll">全部 5 张</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="method" data-i18n="works.fMethod">方法架构</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="motivation" data-i18n="works.fMotivation">动机对比</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="teaser" data-i18n="works.fTeaser">宣传首图</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="experiment" data-i18n="works.fExperiment">实验结果</button>
+            </div>
+          </div>
+
+          <div class="works-grid" id="works-grid" data-active-filter="all">
+            <!-- Work 1: Method v4.1 Final (Featured) -->
+            <figure class="work-card work-card-featured" data-role="method">
+              <button type="button" class="plate-zoom work-plate work-plate-wide" data-zoom-src="./media/showcase/v4_1-final.png" data-zoom-title-key="works.w0.title" data-zoom-meta-key="works.w0.desc">
+                <img src="./media/showcase/v4_1-final.png" alt="FigureAtlas 闭环架构定稿 v4.1" width="2880" height="1640">
+                <span class="zoom-cue" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <figcaption class="work-body">
+                <div class="work-meta">
+                  <span class="work-role-tag" data-i18n="works.tagMethod">方法架构</span>
+                  <span class="work-check-tag" data-i18n="works.w0.badge">0 告警 · 定稿</span>
+                </div>
+                <strong class="work-title" data-i18n="works.w0.title">FigureAtlas 闭环架构定稿 (v4.1)</strong>
+                <p class="work-desc" data-i18n="works.w0.desc">上二下一顺时针无边框闭环，调入 9 枚原生彩色矢量图标，经 5 轮真实改稿定型。</p>
+                <div class="work-downloads">
+                  <a class="file-chip file-chip-primary" href="./media/showcase/figureatlas-method.pptx" download="figureatlas-method.pptx">PPTX</a>
+                  <a class="file-chip" href="./media/showcase/figureatlas-method.svg" download="figureatlas-method.svg">SVG</a>
+                  <a class="file-chip" href="./media/showcase/figureatlas-method.scene.json" download="figureatlas-method.scene.json">Figma JSON</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Work 2: 3-Column Retrieval & Verification Method -->
+            <figure class="work-card" data-role="method">
+              <button type="button" class="plate-zoom work-plate" data-zoom-src="./media/gallery/clean-method.svg" data-zoom-title-key="works.w1.title" data-zoom-meta-key="works.w1.desc">
+                <img src="./media/gallery/clean-method.svg" alt="多阶段检索与核验流程三栏方法图" width="1620" height="768">
+                <span class="zoom-cue" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <figcaption class="work-body">
+                <div class="work-meta">
+                  <span class="work-role-tag" data-i18n="works.tagMethod">方法架构</span>
+                  <span class="work-check-tag" data-i18n="works.zeroBadge">6 条规矩 0 违规</span>
+                </div>
+                <strong class="work-title" data-i18n="works.w1.title">多阶段检索与核验流程（三栏）</strong>
+                <p class="work-desc" data-i18n="works.w1.desc">开启改稿规矩后首稿直接过审；对照未启用规矩时同类方法图检出 10 处问题。</p>
+                <div class="work-downloads">
+                  <a class="file-chip file-chip-primary" href="./media/gallery/clean-method.svg" download="clean-method.svg">SVG</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Work 3: Motivation Paradox Figure -->
+            <figure class="work-card" data-role="motivation">
+              <button type="button" class="plate-zoom work-plate" data-zoom-src="./media/gallery/gallery-motivation.png" data-zoom-title-key="works.w2.title" data-zoom-meta-key="works.w2.desc">
+                <img src="./media/gallery/gallery-motivation.png" alt="上下文干扰悖论与破局框架动机对比图" width="3200" height="1880">
+                <span class="zoom-cue" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <figcaption class="work-body">
+                <div class="work-meta">
+                  <span class="work-role-tag" data-i18n="works.tagMotivation">动机对比</span>
+                  <span class="work-check-tag" data-i18n="works.zeroBadge">6 条规矩 0 违规</span>
+                </div>
+                <strong class="work-title" data-i18n="works.w2.title">上下文干扰悖论与破局框架</strong>
+                <p class="work-desc" data-i18n="works.w2.desc">双曲线检索悖论（召回 +57 pp vs 准确率 −27 pp）、三类失效模式与选择性核验流水线。</p>
+                <div class="work-downloads">
+                  <a class="file-chip file-chip-primary" href="./media/gallery/gallery-motivation.pptx" download="gallery-motivation.pptx">PPTX</a>
+                  <a class="file-chip" href="./media/gallery/gallery-motivation.svg" download="gallery-motivation.svg">SVG</a>
+                  <a class="file-chip" href="./media/gallery/gallery-motivation.scene.json" download="gallery-motivation.scene.json">Figma JSON</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Work 4: Experiment Dumbbell & Heatmap Matrix -->
+            <figure class="work-card" data-role="experiment">
+              <button type="button" class="plate-zoom work-plate" data-zoom-src="./media/gallery/gallery-experiment.png" data-zoom-title-key="works.w3.title" data-zoom-meta-key="works.w3.desc">
+                <img src="./media/gallery/gallery-experiment.png" alt="多基准自适应核验增益矩阵实验结果图" width="3200" height="1520">
+                <span class="zoom-cue" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <figcaption class="work-body">
+                <div class="work-meta">
+                  <span class="work-role-tag" data-i18n="works.tagExperiment">实验结果</span>
+                  <span class="work-check-tag" data-i18n="works.zeroBadge">6 条规矩 0 违规</span>
+                </div>
+                <strong class="work-title" data-i18n="works.w3.title">多基准自适应核验增益矩阵</strong>
+                <p class="work-desc" data-i18n="works.w3.desc">左栏 8 基准哑铃增益（Mean Δ +2.40 pp）配右栏 5 骨干标注热力矩阵与对照组。</p>
+                <div class="work-downloads">
+                  <a class="file-chip file-chip-primary" href="./media/gallery/gallery-experiment.pptx" download="gallery-experiment.pptx">PPTX</a>
+                  <a class="file-chip" href="./media/gallery/gallery-experiment.svg" download="gallery-experiment.svg">SVG</a>
+                  <a class="file-chip" href="./media/gallery/gallery-experiment.scene.json" download="gallery-experiment.scene.json">Figma JSON</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Work 5: Hand-Drawn Bear Teaser Poster -->
+            <figure class="work-card" data-role="teaser">
+              <button type="button" class="plate-zoom work-plate" data-zoom-src="./media/gallery/bear-poster.png" data-zoom-title-key="works.w4.title" data-zoom-meta-key="works.w4.desc">
+                <img src="./media/gallery/bear-poster.png" alt="小熊、松鼠、翠鸟分层工作流海图宣传首图" width="1774" height="887">
+                <span class="zoom-cue" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                    <path d="M6.5 2.5H2.5V6.5M9.5 13.5H13.5V9.5M2.5 2.5L6 6M13.5 13.5L10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <figcaption class="work-body">
+                <div class="work-meta">
+                  <span class="work-role-tag" data-i18n="works.tagTeaser">宣传首图</span>
+                  <span class="work-note-tag" data-i18n="works.w4.badge">手绘分层示例</span>
+                </div>
+                <strong class="work-title" data-i18n="works.w4.title">小熊·松鼠·翠鸟分层工作流海图</strong>
+                <p class="work-desc" data-i18n="works.w4.desc">规划小熊、绘图松鼠与审稿翠鸟围绕同一份分层场景协作，文字、角色与路线均可独立修改。</p>
+                <div class="work-downloads">
+                  <a class="file-chip" href="./media/gallery/bear-poster.png" download="bear-poster.png">PNG (2×)</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Part C: 3-Step Quickstart -->
+        <div class="quickstart-box">
+          <div class="quickstart-top">
+            <div>
+              <h3 class="quickstart-title" data-i18n="qs.title">三步快速上手</h3>
+              <p class="quickstart-note" data-i18n="qs.note">需要 Node.js 22+，无需外部密钥，偏好与稿件默认留在本机。</p>
+            </div>
+            <div class="clone-bar">
+              <code class="clone-code" id="clone-cmd">git clone https://github.com/AlanYu04/FigureAtlas.git</code>
+              <button type="button" class="copy-btn" id="copy-clone-btn" data-copy-target="clone-cmd">
+                <svg class="icon-inline" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M10.5 5.5V3.5C10.5 2.95 10.05 2.5 9.5 2.5H3.5C2.95 2.5 2.5 2.95 2.5 3.5V9.5C2.5 10.05 2.95 10.5 3.5 10.5H5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span data-i18n="qs.copy">复制命令</span>
+              </button>
+            </div>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-item">
+              <span class="step-num">01</span>
+              <h4 class="step-title" data-i18n="qs.s0.title">克隆并启动选图台</h4>
+              <p class="step-desc" data-i18n="qs.s0.desc">进入仓库根目录运行本地选图服务，默认自带示例、色板、字体与开源矢量素材。</p>
+              <code class="step-cmd">node tools/agent.js start .private/studio</code>
+            </li>
+            <li class="step-item">
+              <span class="step-num">02</span>
+              <h4 class="step-title" data-i18n="qs.s1.title">方向键挑选风格并存偏好</h4>
+              <p class="step-desc" data-i18n="qs.s1.desc">一屏一张看图，按直觉留下合眼缘的构图、配色、图标与字体：</p>
+              <div class="keycap-row" aria-label="选图台快捷键">
+                <span class="key-pair"><kbd>←</kbd><span data-i18n="qs.keyKeep">留下</span></span>
+                <span class="key-pair"><kbd>→</kbd><span data-i18n="qs.keySkip">跳过</span></span>
+                <span class="key-pair"><kbd>Z</kbd><span data-i18n="qs.keyUndo">撤销</span></span>
+                <span class="key-pair"><kbd>Space</kbd><span data-i18n="qs.keyZoom">放大</span></span>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">03</span>
+              <h4 class="step-title" data-i18n="qs.s2.title">对话出稿与自动守规矩</h4>
+              <p class="step-desc" data-i18n="qs.s2.desc">在常用的 AI 对话里直接描述修改意见。确认定稿后记下规矩，下一张图自动按规则自检。</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-bear" src="./media/gallery/bear-cutout.png" alt="FigureAtlas 手绘小熊规划师" width="322" height="290">
+        <div class="footer-copy">
+          <div class="footer-lockup">
+            <svg class="brand-mark" width="24" height="24" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+              <path d="M10 42 L36 55.5 L62 42 M10 52 L36 65.5 L62 52 M10 31.5 L36 18 L62 31.5 L36 45 Z" stroke="#184C37" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="36" cy="31.5" r="5.6" fill="#D96B38"/>
+            </svg>
+            <span class="brand-name">FigureAtlas</span>
+          </div>
+          <p class="footer-tagline" data-i18n="footer.tagline">越用，越像你自己画的</p>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span class="footer-runtime" data-i18n="footer.runtime">Node.js 22+ · 本地运行</span>
+        <a class="footer-link" href="https://github.com/AlanYu04/FigureAtlas" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <svg class="icon-inline" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5 11L11 5M6.5 5H11V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="footer-link" href="#top" data-i18n="footer.top">回到顶部</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-surface">
+      <div class="lightbox-bar">
+        <div class="lightbox-titles">
+          <strong class="lightbox-title" id="lightbox-title"></strong>
+          <span class="lightbox-meta" id="lightbox-meta"></span>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图预览">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

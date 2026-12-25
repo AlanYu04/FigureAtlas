@@ -7,7 +7,7 @@
 <p><strong>在你常用的 AI 对话里画科研图：先刷两分钟纯图定画法，再出可编辑的 SVG、PowerPoint 与 Figma 图层。</strong></p>
 
 <p>
-  <a href="https://alanyu04.github.io/FigureAtlas/showcase.html"><img src="https://img.shields.io/badge/Website-在线交互演示-1E5BB8?style=for-the-badge" alt="Website"/></a>
+  <a href="https://alanyu04.github.io/FigureAtlas/"><img src="https://img.shields.io/badge/Website-项目官网与宣传片-1E5BB8?style=for-the-badge" alt="Website"/></a>
   <a href="docs/WALKTHROUGH_ZH.md"><img src="https://img.shields.io/badge/Walkthrough-4轮改图实录-33465B?style=for-the-badge" alt="Walkthrough"/></a>
   <a href="README_EN.md"><img src="https://img.shields.io/badge/Language-English-156A5D?style=for-the-badge" alt="English"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-485B70?style=for-the-badge" alt="MIT"/></a>
@@ -55,7 +55,7 @@
 ![FigureAtlas 4 轮改图演进对比](media/showcase/evolution-banner.png)
 
 <p align="center">
-  <a href="https://alanyu04.github.io/FigureAtlas/showcase.html"><strong>打开在线滑块对比页</strong></a> &nbsp;·&nbsp;
+  <a href="https://alanyu04.github.io/FigureAtlas/"><strong>打开项目官网（含 2 分钟宣传片与滑块对比）</strong></a> &nbsp;·&nbsp;
   <a href="docs/WALKTHROUGH_ZH.md">中文改图实录</a> &nbsp;·&nbsp;
   <a href="docs/WALKTHROUGH.md">English Walkthrough</a>
 </p>
