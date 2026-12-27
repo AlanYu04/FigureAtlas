@@ -9,16 +9,9 @@ __pycache__/
 .env.*
 !.env.example
 .private/*
-# Reference library and material catalogue are versioned with the code
-!.private/atlas/
-.private/atlas/*
-!.private/atlas/releases/
-.private/atlas/releases/*
-!.private/atlas/releases/v3.2/
-.private/atlas/releases/v3.2/studio/
+# Keep lightweight curated palette metadata (~726 KB); the 908 MB reference atlas lives on Hugging Face
 !.private/style4/
 .private/style4/*
-!.private/style4/FigureAtlas-Materials/
 !.private/style4/palettes.json
 !.private/style4/palette-map.json
 private/

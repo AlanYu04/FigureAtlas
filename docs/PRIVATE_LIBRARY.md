@@ -4,6 +4,20 @@
 
 已有本地图库索引（JSON 或 CSV）与对应预览图目录时，可直接传给 `tools/figureatlas.js start` 或 `tools/agent.js start`。原始论文、缩略图、历史选票和工作目录均放在 `.private/` 下由作者自行保管，不提交到 Git。
 
+## 0. 一键下载官方 11,961 张参考图库（Hugging Face）
+
+官方整理好的 11,961 张去图注顶会参考图库（`v3.2`，约 908 MB）托管在 [Hugging Face Datasets (`Xiaoguanbx/FigureAtlas-Assets`)](https://huggingface.co/datasets/Xiaoguanbx/FigureAtlas-Assets)，一条命令自动下载、校验 SHA-256 并解压到 `.private/atlas/releases/v3.2/`：
+
+```sh
+# 国际网络
+node tools/figureatlas.js download-atlas
+
+# 国内网络推荐（走 hf-mirror.com 加速，免代理）
+node tools/figureatlas.js download-atlas --mirror
+```
+
+查看本机是否已就绪：`node tools/figureatlas.js download-atlas --check`。
+
 ## 1. 索引字段格式
 
 支持 UTF-8 JSON 数组或 CSV，每条记录至少包含安全的 `id` 和 `title`：

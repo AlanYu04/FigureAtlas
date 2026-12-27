@@ -661,9 +661,9 @@
           <ol class="steps-grid">
             <li class="step-item">
               <span class="step-num">01</span>
-              <h4 class="step-title" data-i18n="qs.s0.title">克隆并启动选图台</h4>
-              <p class="step-desc" data-i18n="qs.s0.desc">进入仓库根目录运行本地选图服务，默认自带示例、色板、字体与开源矢量素材。</p>
-              <code class="step-cmd">node tools/agent.js start .private/studio</code>
+              <h4 class="step-title" data-i18n="qs.s0.title">克隆并一键下载参考图库</h4>
+              <p class="step-desc" data-i18n="qs.s0.desc">仓库保持轻量（含 5,120 矢量图标与色板），完整 11,961 张去图注参考图托管在 Hugging Face，一条命令拉取（国内加 --mirror）：</p>
+              <code class="step-cmd">node tools/figureatlas.js download-atlas</code>
             </li>
             <li class="step-item">
               <span class="step-num">02</span>

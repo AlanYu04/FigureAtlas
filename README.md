@@ -8,6 +8,7 @@
 
 <p>
   <a href="https://alanyu04.github.io/FigureAtlas/"><img src="https://img.shields.io/badge/Website-项目官网与宣传片-1E5BB8?style=for-the-badge" alt="Website"/></a>
+  <a href="https://huggingface.co/datasets/Xiaoguanbx/FigureAtlas-Assets"><img src="https://img.shields.io/badge/Hugging_Face-11961张参考图库-C85E18?style=for-the-badge" alt="Hugging Face Dataset"/></a>
   <a href="docs/WALKTHROUGH_ZH.md"><img src="https://img.shields.io/badge/Walkthrough-4轮改图实录-33465B?style=for-the-badge" alt="Walkthrough"/></a>
   <a href="README_EN.md"><img src="https://img.shields.io/badge/Language-English-156A5D?style=for-the-badge" alt="English"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-485B70?style=for-the-badge" alt="MIT"/></a>
@@ -17,7 +18,7 @@
 
 用文字跟 AI 形容“要什么画风”往往说不清楚，直接生图出来的又是没法改字换线的位图。FigureAtlas 把这件事拆成两步：先在本地浏览器里只看纯图左右划选，让助手对照你留下和跳过的图弄明白你要什么；再用具名图层画出结构化矢量图，一次导出 **SVG、2× PNG、原生 PPTX 和 Figma 图层**。
 
-仓库自带 **11,961 张去图注论文参考图**、**5,120 个开源矢量图标**（其中 5,038 个支持原生分层导出）、**360 套色板**和 **24 套字体样张**。只需要 **Node.js 22+** 和本机浏览器（Chrome / Chromium / Edge），不用配 API Key，也不用装 npm 依赖。
+GitHub 仓库本身保持轻量（含全部源码、**5,120 个开源矢量图标**（其中 5,038 个支持原生分层导出）、**360 套色板**与 **24 套字体样张**），克隆完就能直接用；完整的 **11,961 张去图注顶会论文参考图库（~908 MB）** 托管在 [Hugging Face](https://huggingface.co/datasets/Xiaoguanbx/FigureAtlas-Assets)，按需一条命令自动下载解压（国内支持镜像加速）。只需要 **Node.js 22+** 和本机浏览器（Chrome / Chromium / Edge），不用配 API Key，也不用装 npm 依赖。
 
 ---
 
@@ -64,16 +65,20 @@
 
 ## 怎么用
 
-### 1. 拉取代码
-
-仓库打包了完整的 11,961 张离线参考图（约 920 MB），建议浅克隆：
+### 1. 拉取代码 & 下载参考图库
 
 ```sh
-git clone --depth 1 https://github.com/AlanYu04/FigureAtlas.git
+git clone https://github.com/AlanYu04/FigureAtlas.git
 cd FigureAtlas
+
+# 下载 11,961 张去图注顶会参考图库（Hosted on Hugging Face，约 908 MB，含 SHA-256 校验）
+node tools/figureatlas.js download-atlas
+
+# 国内网络推荐加 --mirror（自动走 hf-mirror.com 满速下载，免代理）
+node tools/figureatlas.js download-atlas --mirror
 ```
 
-支持 macOS、Windows 和 Linux，本地有 Node.js 22+ 与 Chrome / Chromium / Edge 即可运行。
+也可以先不下载参考图库直接试用内置示例；支持 macOS、Windows 和 Linux，本地有 Node.js 22+ 与 Chrome / Chromium / Edge 即可运行。
 
 ### 2. 在 AI 助手里开画
 
@@ -120,6 +125,7 @@ cd FigureAtlas
 - **运行自检**：`node --test tests/*.test.js`（全部 214 项核心与门禁回归测试）
 - **统一命令行（状态机硬门禁）**：
   ```sh
+  node tools/figureatlas.js download-atlas --mirror   # 下载 11,961 张参考图库
   node tools/figureatlas.js presets
   node tools/figureatlas.js start .private/my-fig --role "方法" --brief "..."
   node tools/figureatlas.js gate .private/my-fig

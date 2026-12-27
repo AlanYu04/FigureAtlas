@@ -8,6 +8,7 @@
 
 <p>
   <a href="https://alanyu04.github.io/FigureAtlas/"><img src="https://img.shields.io/badge/Website-Official_Site_%26_Film-1E5BB8?style=for-the-badge" alt="Website"/></a>
+  <a href="https://huggingface.co/datasets/Xiaoguanbx/FigureAtlas-Assets"><img src="https://img.shields.io/badge/Hugging_Face-11.9k_Reference_Atlas-C85E18?style=for-the-badge" alt="Hugging Face Dataset"/></a>
   <a href="docs/WALKTHROUGH.md"><img src="https://img.shields.io/badge/Walkthrough-4--Round_Log-33465B?style=for-the-badge" alt="Walkthrough"/></a>
   <a href="README.md"><img src="https://img.shields.io/badge/语言-简体中文-156A5D?style=for-the-badge" alt="简体中文"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-485B70?style=for-the-badge" alt="MIT"/></a>
@@ -17,7 +18,7 @@
 
 Describing visual taste to an AI in plain text rarely works, and image generators output flat bitmaps you cannot edit. FigureAtlas splits the job in two: first you swipe pure-image references in a local browser so the agent learns from both what you keep and what you skip; then it writes structured, named vector layers and exports **SVG, 2× PNG, native PPTX, and Figma JSON** together.
 
-The repository bundles **11,961 caption-free paper figures**, **5,120 open-license vector icons** (5,038 export natively as editable vector shapes), **360 palettes**, and **24 font specimens**. It runs locally on **Node.js 22+** with Chrome, Chromium, or Edge—no API keys and no `npm install`.
+The GitHub repo stays lightweight—bundling all code, **5,120 open-license vector icons** (5,038 export natively as editable shapes), **360 palettes**, and **24 font specimens**. The full **11,961 caption-free paper reference atlas (~908 MB)** is hosted separately on [Hugging Face Datasets](https://huggingface.co/datasets/Xiaoguanbx/FigureAtlas-Assets) and installs in one command (with `--mirror` for fast China downloads). Runs locally on **Node.js 22+** with Chrome, Chromium, or Edge—no API keys and no `npm install`.
 
 ---
 
@@ -64,16 +65,20 @@ The full conversation and intermediate drafts from first attempt to final delive
 
 ## How to Use
 
-### 1. Clone the Repo
-
-Because the 11,961 offline reference thumbnails are bundled (~920 MB), use a shallow clone:
+### 1. Clone & Download the Reference Atlas
 
 ```sh
-git clone --depth 1 https://github.com/AlanYu04/FigureAtlas.git
+git clone https://github.com/AlanYu04/FigureAtlas.git
 cd FigureAtlas
+
+# Download the 11,961-figure caption-free reference atlas from Hugging Face (~908 MB, SHA-256 verified)
+node tools/figureatlas.js download-atlas
+
+# Mainland China mirror (fast via hf-mirror.com)
+node tools/figureatlas.js download-atlas --mirror
 ```
 
-Works on macOS, Windows, and Linux with Node.js 22+ and Chrome / Chromium / Edge.
+You can also try the built-in examples first before downloading the full atlas. Works on macOS, Windows, and Linux with Node.js 22+ and Chrome / Chromium / Edge.
 
 ### 2. Start in Your AI Chat
 
@@ -120,6 +125,7 @@ Every label, shape, arrow, and icon is a named layer. Try a single-layer edit on
 - **Run tests:** `node --test tests/*.test.js` (214 core & harness tests)
 - **Unified CLI (state-machine enforced):**
   ```sh
+  node tools/figureatlas.js download-atlas
   node tools/figureatlas.js presets
   node tools/figureatlas.js start .private/my-fig --role "方法" --brief "..."
   node tools/figureatlas.js gate .private/my-fig

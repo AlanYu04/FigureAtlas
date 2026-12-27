@@ -366,6 +366,7 @@ async function cmdStart(pos, flags) {
     port,
     pid: child.pid,
     libraryMode: lib.library ? 'local-atlas' : 'builtin-examples',
+    ...(lib.library ? {} : { downloadHint: '当前使用内置示例图库；如需完整 11,961 张论文参考图库，请运行 node tools/figureatlas.js download-atlas（国内可加 --mirror）。' }),
     role,
     axes: axesArg,
     perAxis,

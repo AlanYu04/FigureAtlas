@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 // Unified FigureAtlas CLI entrypoint:
-//   start | gate | attest | build | compare | rules | accept | save-style | forget-style |
-//   styles | status | check | icons | presets | render | stop | edit | deliver
+//   download-atlas | start | gate | attest | build | compare | rules | accept |
+//   save-style | forget-style | styles | status | check | icons | presets | render | stop | edit | deliver
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
@@ -21,6 +21,7 @@ if (!cmd || cmd === '--help' || cmd === '-h') {
     'State Flow: PICKING -> GATED -> ATTRIBUTED -> STAGE1 -> STAGE2 -> STAGE3 -> ACCEPTED',
     '',
     'Commands:',
+    '  download-atlas [--mirror]       Download 11,961 caption-free paper figures from Hugging Face (~908 MB)',
     '  presets                         List optional author reference style presets',
     '  start <workDir> ...             Launch isolated compact picker (state: PICKING)',
     '  gate <workDir> ...              Close picker & emit brief-pack.json + keep-vs-skip.png (state: GATED)',
@@ -46,6 +47,9 @@ let targetArgs;
 if (STUDIO_COMMANDS.has(cmd)) {
   targetScript = path.join(toolsDir, 'studio-draw.js');
   targetArgs = [cmd, ...rest];
+} else if (cmd === 'download-atlas') {
+  targetScript = path.join(toolsDir, 'download-atlas.js');
+  targetArgs = rest;
 } else if (cmd === 'edit') {
   targetScript = path.join(toolsDir, 'edit.js');
   targetArgs = rest;
