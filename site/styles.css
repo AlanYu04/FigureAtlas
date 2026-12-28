@@ -224,6 +224,28 @@ a {
   opacity: 0.35;
 }
 
+.header-hf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-apricot-soft);
+  color: var(--apricot-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 150ms var(--ease), transform 140ms var(--ease);
+}
+
+.header-hf:hover {
+  background-color: #f8e2d3;
+}
+
+.header-hf:active {
+  transform: scale(0.98);
+}
+
 .header-github {
   display: inline-flex;
   align-items: center;
@@ -418,6 +440,16 @@ a {
 .btn-secondary:hover {
   background-color: var(--bg-pine-soft);
   color: var(--pine);
+}
+
+.btn-hf {
+  background-color: var(--bg-apricot-soft);
+  color: var(--apricot-ink);
+}
+
+.btn-hf:hover {
+  background-color: #f8e2d3;
+  color: #8f3a12;
 }
 
 .hero-download {
@@ -1334,10 +1366,34 @@ a {
 
 .disclosure-note {
   margin-bottom: 36px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   border-radius: var(--radius-md);
   background-color: var(--bg-white);
-  box-shadow: inset 4px 0 0 var(--pine);
+  box-shadow: inset 4px 0 0 var(--apricot);
+}
+
+.hf-dataset-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hf-dataset-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hf-dataset-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.hf-dataset-btn {
+  flex-shrink: 0;
 }
 
 .disclosure-note p {
@@ -1345,6 +1401,21 @@ a {
   font-size: 14px;
   line-height: 1.65;
   color: var(--ink-secondary);
+}
+
+.step-hf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--apricot-ink);
+  transition: opacity 150ms var(--ease);
+}
+
+.step-hf-link:hover {
+  opacity: 0.78;
 }
 
 .specimen-grid {
@@ -2330,6 +2401,15 @@ kbd {
 }
 
 @media (max-width: 640px) {
+  .header-hf {
+    display: none;
+  }
+
+  .hf-dataset-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .compare-label {
     bottom: 6px;
     padding: 3px 7px;
